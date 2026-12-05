@@ -1,0 +1,6 @@
+{
+  "data": [
+    {"id": "solana_pool1", "relationships": {"base_token": {"data": {"id": "solana_tokenmint"}}, "quote_token": {"data": {"id": "solana_solmint"}}, "dex": {"data": {"id": "orca"}}, "network": {"data": {"id": "solana"}}}, "attributes": {"address": "gt-pool", "name": "TEST / SOL", "reserve_in_usd": "18000", "volume_usd": {"h24": "625"}, "pool_created_at": "2026-06-01T00:00:00Z", "base_token_price_usd": "1.2", "quote_token_price_usd": "150"}}
+  ],
+  "included": []
+}

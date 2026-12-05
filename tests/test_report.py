@@ -1,0 +1,221 @@
+import unittest
+
+from realexit.cache import TtlCache
+from realexit.config import SOL_MINT, USDC_MINT
+from realexit.http import HttpError
+from realexit.report import Dependencies, ReportError, build_report
+
+WALLET = "11111111111111111111111111111111"
+
+
+class FakeRpc:
+    def __init__(self, balances, sol=None, error=None):
+        self.balances, self.sol, self.error = balances, sol, error
+
+    def token_balances(self, wallet):
+        if self.error:
+            raise self.error
+        return list(self.balances)
+
+    def sol_balance(self, wallet):
+        return self.sol
+
+
+class FakeGecko:
+    def __init__(self, market, fail=None):
+        self.market, self.fail = market, fail
+        self.public_lookups = 0
+
+    def tokens_multi(self, mints):
+        return {mint: {"mint": mint, **data} for mint, data in self.market.items() if mint in mints}
+
+    def pools(self, mint):
+        if self.fail == mint:
+            raise HttpError(503, "offline")
+        # A $100k pool quoted in SOL and priced at the token's own price.
+        return [{"name": mint + " / SOL", "address": mint, "reserve_usd": 100_000,
+                 "price_usd": self.market[mint]["price_usd"], "volume_h24_usd": 10_000,
+                 "created_at": None, "quote_mint": SOL_MINT}]
+
+    def token_info(self, mint):
+        return {"mint_authority": False, "freeze_authority": False, "top10_pct": 20,
+                "holders": 500, "honeypot": "unknown"}
+
+    def top_holders(self, mint):
+        return None
+
+    def simple_price(self, ids, currencies):
+        return {}
+
+    def token_meta_public(self, mint):
+        self.public_lookups += 1
+        return {"symbol": "PUB", "name": "Public", "price_usd": None}
+
+
+class FakeHttp:
+    calls = 0
+
+    def __init__(self, quote_for=("MintA",), sizes=(25, 50, 100)):
+        self.quote_for, self.sizes = set(quote_for), sizes
+
+    def get(self, url, headers=None):
+        self.calls += 1
+        if any(mint in url for mint in self.quote_for):
+            amount = int(url.rsplit("amount=", 1)[-1].split("&")[0])
+            return {"outAmount": str(int(amount * 0.95)), "priceImpactPct": "0.01",
+                    "routePlan": [{"swapInfo": {"label": "Example"}}]}
+        raise HttpError(503, "offline")
+
+
+def make_deps(balances, market, *, cap=12, jup=6, fail=None, sol_amount=1, http=None):
+    cache = TtlCache(":memory:")
+    return Dependencies(FakeRpc(balances, {"mint": SOL_MINT, "amount": sol_amount, "decimals": 9, "program": "native"}),
+                        FakeGecko(market, fail), http or FakeHttp(), cache,
+                        jupiter_base="https://jup.test", analyze_max=cap, jupiter_max=jup)
+
+
+def token(mint, amount=1, **extra):
+    return {"mint": mint, "amount": amount, "decimals": 6, "program": "spl-token", **extra}
+
+
+class HeadlineTests(unittest.TestCase):
+    def test_mixed_methods_sol_row_haircut_and_headline_sentence(self):
+        a, b = "MintA", "MintB"
+        balances = [token(a), token(b, 2)]
+        market = {a: {"symbol": "A", "name": "Token A", "price_usd": 1},
+                  b: {"symbol": "B", "name": "Token B", "price_usd": 2},
+                  SOL_MINT: {"symbol": "SOL", "name": "Solana", "price_usd": 150}}
+        report = build_report(WALLET, make_deps(balances, market))
+        self.assertEqual(report["token_count"], 3)
+        self.assertEqual(report["headline"]["method"], "mixed")
+        self.assertIn("$", report["headline"]["sentence"])
+        row_a = next(row for row in report["rows"] if row["mint"] == a)
+        self.assertEqual(row_a["method"], "router")
+        # 5% below spot: the fake quote returns 95% of the sold amount.
+        self.assertAlmostEqual(row_a["haircut_pct"], 5, places=1)
+        self.assertEqual(row_a["realizable_usd"], row_a["ladder"][-1]["out_usd"])
+        self.assertEqual(next(r for r in report["rows"] if r["mint"] == SOL_MINT)["symbol"], "SOL")
+
+    def test_row_exit_equals_the_last_rung_of_its_own_ladder(self):
+        market = {"MintB": {"symbol": "B", "name": "B", "price_usd": 1}}
+        report = build_report(WALLET, make_deps([token("MintB", 100)], market, sol_amount=0), )
+        row = report["rows"][0]
+        self.assertEqual(row["realizable_usd"], row["ladder"][-1]["out_usd"])
+        self.assertEqual(row["ladder"][-1]["sell_pct"], 100)
+
+    def test_ladder_is_monotonic_even_when_the_router_disagrees_with_the_model(self):
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1}}
+        # A router that returns less for a bigger sale than the pool model does.
+        report = build_report(WALLET, make_deps([token("MintA", 1_000)], market, sol_amount=0))
+        outs = [leg["out_usd"] for leg in report["rows"][0]["ladder"]]
+        self.assertLessEqual(outs[0], outs[1])
+        self.assertLessEqual(outs[1], outs[2])
+
+    def test_headline_covers_the_whole_wallet_including_the_tail(self):
+        balances = [{"mint": f"M{i}", "amount": 1, "decimals": 6, "program": "spl-token"} for i in range(3)]
+        market = {f"M{i}": {"symbol": f"T{i}", "name": f"T{i}", "price_usd": 100,
+                            "reserve_usd": 1_000_000, "volume_h24_usd": 50_000} for i in range(3)}
+        report = build_report(WALLET, make_deps(balances, market, cap=1, jup=0, sol_amount=0))
+        self.assertEqual(report["analyzed_count"], 1)
+        self.assertEqual(report["unanalyzed"]["count"], 3)  # two tokens plus the native SOL row
+        self.assertEqual(report["unanalyzed"]["priced_count"], 2)
+        self.assertGreater(report["unanalyzed"]["realizable_usd"], 0)
+        self.assertAlmostEqual(report["headline"]["nominal_usd"], 300, places=2)
+
+    def test_a_priced_position_with_no_pool_is_excluded_not_counted_as_zero(self):
+        balances = [token("MintA", 1), token("MintB", 1)]
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 100},
+                  "MintB": {"symbol": "B", "name": "B", "price_usd": 50, "reserve_usd": 0}}
+        report = build_report(WALLET, make_deps(balances, market, cap=1, jup=0, sol_amount=0))
+        coverage = report["headline"]["coverage"]
+        self.assertEqual(coverage["excluded_count"], 1)
+        self.assertAlmostEqual(coverage["excluded_nominal_usd"], 50)
+        self.assertAlmostEqual(report["headline"]["nominal_usd"], 100)
+        self.assertIn("could not be estimated", report["headline"]["sentence"])
+        self.assertTrue(report["incomplete"])
+
+    def test_unknown_prices_are_reported_not_zeroed(self):
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": None}}
+        report = build_report(WALLET, make_deps([token("MintA")], market, sol_amount=0))
+        self.assertEqual(report["headline"]["nominal_usd"], 0)
+        self.assertEqual(report["headline"]["unpriced_tokens"], 2)  # the token and the SOL row
+        self.assertTrue(report["incomplete"])
+
+
+class WalletShapeTests(unittest.TestCase):
+    def test_token_cap_chooses_highest_nominal_and_counts_remainder(self):
+        balances = [token(f"M{i}") for i in range(3)]
+        market = {f"M{i}": {"symbol": f"T{i}", "name": f"T{i}", "price_usd": i + 1} for i in range(3)}
+        report = build_report(WALLET, make_deps(balances, market, cap=2, jup=0, sol_amount=0))
+        self.assertEqual(report["analyzed_count"], 2)
+        self.assertEqual(report["unanalyzed"]["count"], 2)  # remaining token plus native SOL
+        self.assertEqual({row["mint"] for row in report["rows"]}, {"M1", "M2"})
+
+    def test_huge_wallet_is_capped_not_hung(self):
+        balances = [token(f"M{i}") for i in range(400)]
+        market = {f"M{i}": {"symbol": f"T{i}", "name": f"T{i}", "price_usd": 1} for i in range(400)}
+        report = build_report(WALLET, make_deps(balances, market, cap=2, jup=0, sol_amount=0))
+        self.assertEqual(report["token_count"], 401)  # 400 token accounts plus native SOL row
+        self.assertTrue(report["truncated"])
+        self.assertGreater(report["unanalyzed"]["skipped"], 0)
+
+    def test_zero_token_wallet_is_a_valid_report(self):
+        report = build_report(WALLET, make_deps([], {}, sol_amount=0))
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["headline"]["nominal_usd"], 0)
+        self.assertEqual(report["rows"], [])
+
+    def test_one_market_failure_does_not_fail_entire_report(self):
+        market = {"MintB": {"symbol": "B", "name": "B", "price_usd": 1}}
+        report = build_report(WALLET, make_deps([token("MintB")], market, jup=0, fail="MintB"))
+        self.assertEqual(report["rows"][0]["verdict"], "no-market")
+
+    def test_rpc_failure_maps_to_upstream_busy(self):
+        deps = make_deps([], {})
+        deps.solana.error = HttpError(503, "down")
+        with self.assertRaises(ReportError) as caught:
+            build_report(WALLET, deps)
+        self.assertEqual(caught.exception.code, "upstream_busy")
+
+    def test_solana_429_maps_to_rate_limited(self):
+        deps = make_deps([], {})
+        deps.solana.error = HttpError(429, "slow down")
+        with self.assertRaises(ReportError) as caught:
+            build_report(WALLET, deps)
+        self.assertEqual(caught.exception.code, "rate_limited")
+
+
+class PriceSanityTests(unittest.TestCase):
+    def test_two_coingecko_price_sources_that_disagree_are_not_turned_into_a_gain(self):
+        class DisagreeingGecko(FakeGecko):
+            def pools(self, mint):
+                rows = super().pools(mint)
+                rows[0]["price_usd"] = self.market[mint]["price_usd"] * 10
+                return rows
+
+        market = {"MintB": {"symbol": "B", "name": "B", "price_usd": 1}}
+        deps = make_deps([token("MintB", 100)], market, sol_amount=0, http=FakeHttp(quote_for=()))
+        deps.coingecko.__class__ = DisagreeingGecko
+        report = build_report(WALLET, deps)
+        row = report["rows"][0]
+        self.assertIsNone(row["realizable_usd"])
+        self.assertEqual(row["verdict"], "unknown")
+        self.assertIn("price_disagreement", [reason["code"] for reason in row["reasons"]])
+        # The disputed token plus the unpriced native SOL row are both excluded.
+        self.assertEqual(report["headline"]["coverage"]["excluded_count"], 2)
+        self.assertEqual(report["headline"]["realizable_usd"], 0)
+
+
+class QuoteBudgetTests(unittest.TestCase):
+    def test_only_the_largest_holdings_are_quoted(self):
+        balances = [token(f"M{i}", 10) for i in range(5)]
+        market = {f"M{i}": {"symbol": f"T{i}", "name": f"T{i}", "price_usd": i + 1} for i in range(5)}
+        http = FakeHttp(quote_for=[f"M{i}" for i in range(5)])
+        report = build_report(WALLET, make_deps(balances, market, cap=5, jup=2, sol_amount=0, http=http))
+        quoted = {row["mint"] for row in report["rows"] if row["router"]}
+        self.assertEqual(len(quoted), 2)
+        self.assertEqual({row["mint"] for row in report["rows"] if row["method"] == "router"}, quoted)
+
+
+if __name__ == "__main__":
+    unittest.main()

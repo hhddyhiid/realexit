@@ -1,0 +1,1 @@
+{"data": {"id": "solana_tokenmint", "attributes": {"mint_authority": "yes", "freeze_authority": "no", "holders": {"count": "1203", "distribution_percentage": {"top_10": "60.8"}}, "gt_score": "72", "is_honeypot": "unknown", "image": {"small": "https://example.test/small.png"}}}}
