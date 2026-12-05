@@ -19,7 +19,7 @@ A portfolio screen multiplies your balance by the last traded price. That price 
 
 RealExit answers one question in a few seconds: **if this wallet tried to exit today, how much money would actually come out, and why is the rest stuck on the screen?**
 
-Three real wallets, measured live on 2026-12-06 00:20 UTC+8 with the run saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (numbers move with the market; reproduce them with `ops/verify_live.py`):
+Three real wallets, measured live on 2026-12-06 00:06 UTC+8 with the run saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (numbers move with the market; reproduce them with `ops/verify_live.py`):
 
 | Demo wallet | Holdings | Screen value | Realistic exit today | Gap | Response |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Three real wallets, measured live on 2026-12-06 00:20 UTC+8 with the run saved i
 | The dust drawer `8X8ZV…xYW6` | 174 tokens | $552 | $529 | −4.1 % (66 tokens have no price at all, 70 positions are disclosed as not estimated) | 0.7 s |
 | A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$406,537,008** | **$65,095,710** | **−84.0 %** | 0.7 s |
 
-The third row is the product in one line: the wallet screen shows $407 M, and $341 M of it cannot leave today — one dSOL position alone accounts for $117 M of the haircut.
+The third row is the product in one line: the wallet screen shows $407 M, and the model finds a buyer for only $65 M of it at today's prices — one dSOL position alone accounts for $117 M of the gap.
 
 ## What a report contains
 
