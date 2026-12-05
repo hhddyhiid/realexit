@@ -32,6 +32,8 @@ class FakeGecko:
     def pools(self, mint):
         if self.fail == mint:
             raise HttpError(503, "offline")
+        if self.market.get(mint, {}).get("reserve_usd") == 0:
+            return []
         # A $100k pool quoted in SOL and priced at the token's own price.
         return [{"name": mint + " / SOL", "address": mint, "reserve_usd": 100_000,
                  "price_usd": self.market[mint]["price_usd"], "volume_h24_usd": 10_000,
@@ -117,10 +119,11 @@ class HeadlineTests(unittest.TestCase):
                             "reserve_usd": 1_000_000, "volume_h24_usd": 50_000} for i in range(3)}
         report = build_report(WALLET, make_deps(balances, market, cap=1, jup=0, sol_amount=0))
         self.assertEqual(report["analyzed_count"], 1)
-        self.assertEqual(report["unanalyzed"]["count"], 3)  # two tokens plus the native SOL row
-        self.assertEqual(report["unanalyzed"]["priced_count"], 2)
-        self.assertGreater(report["unanalyzed"]["realizable_usd"], 0)
+        # Every priced position is pool-checked now, so the two small tokens are
+        # rows too and nothing priced is left outside the headline.
+        self.assertEqual(len(report["rows"]), 4)  # three tokens plus the native SOL row
         self.assertAlmostEqual(report["headline"]["nominal_usd"], 300, places=2)
+        self.assertTrue(all(row["realizable_usd"] is not None for row in report["rows"] if row["price_usd"] is not None))
 
     def test_a_priced_position_with_no_pool_is_excluded_not_counted_as_zero(self):
         balances = [token("MintA", 1), token("MintB", 1)]
@@ -128,7 +131,7 @@ class HeadlineTests(unittest.TestCase):
                   "MintB": {"symbol": "B", "name": "B", "price_usd": 50, "reserve_usd": 0}}
         report = build_report(WALLET, make_deps(balances, market, cap=1, jup=0, sol_amount=0))
         coverage = report["headline"]["coverage"]
-        self.assertEqual(coverage["excluded_count"], 1)
+        self.assertEqual(coverage["excluded_count"], 1)  # MintB only: the SOL row is unpriced, not excluded
         self.assertAlmostEqual(coverage["excluded_nominal_usd"], 50)
         self.assertAlmostEqual(report["headline"]["nominal_usd"], 100)
         self.assertIn("could not be estimated", report["headline"]["sentence"])
@@ -138,7 +141,7 @@ class HeadlineTests(unittest.TestCase):
         market = {"MintA": {"symbol": "A", "name": "A", "price_usd": None}}
         report = build_report(WALLET, make_deps([token("MintA")], market, sol_amount=0))
         self.assertEqual(report["headline"]["nominal_usd"], 0)
-        self.assertEqual(report["headline"]["unpriced_tokens"], 2)  # the token and the SOL row
+        self.assertEqual(report["headline"]["coverage"]["unpriced_count"], 2)  # the token and the SOL row
         self.assertTrue(report["incomplete"])
 
 
@@ -148,8 +151,9 @@ class WalletShapeTests(unittest.TestCase):
         market = {f"M{i}": {"symbol": f"T{i}", "name": f"T{i}", "price_usd": i + 1} for i in range(3)}
         report = build_report(WALLET, make_deps(balances, market, cap=2, jup=0, sol_amount=0))
         self.assertEqual(report["analyzed_count"], 2)
-        self.assertEqual(report["unanalyzed"]["count"], 2)  # remaining token plus native SOL
-        self.assertEqual({row["mint"] for row in report["rows"]}, {"M1", "M2"})
+        self.assertEqual(report["not_estimated"]["count"], 0)
+        self.assertEqual(report["headline"]["coverage"]["unpriced_count"], 1)  # the native SOL row
+        self.assertEqual({row["mint"] for row in report["rows"]}, {"M2", "M1", "M0", SOL_MINT})
 
     def test_huge_wallet_is_capped_not_hung(self):
         balances = [token(f"M{i}") for i in range(400)]
@@ -157,7 +161,7 @@ class WalletShapeTests(unittest.TestCase):
         report = build_report(WALLET, make_deps(balances, market, cap=2, jup=0, sol_amount=0))
         self.assertEqual(report["token_count"], 401)  # 400 token accounts plus native SOL row
         self.assertTrue(report["truncated"])
-        self.assertGreater(report["unanalyzed"]["skipped"], 0)
+        self.assertGreater(report["not_estimated"]["skipped"], 0)
 
     def test_zero_token_wallet_is_a_valid_report(self):
         report = build_report(WALLET, make_deps([], {}, sol_amount=0))
@@ -201,8 +205,10 @@ class PriceSanityTests(unittest.TestCase):
         self.assertIsNone(row["realizable_usd"])
         self.assertEqual(row["verdict"], "unknown")
         self.assertIn("price_disagreement", [reason["code"] for reason in row["reasons"]])
-        # The disputed token plus the unpriced native SOL row are both excluded.
-        self.assertEqual(report["headline"]["coverage"]["excluded_count"], 2)
+        # The disputed token is excluded; the unpriced SOL row is counted as
+        # unpriced rather than as an excluded estimate.
+        self.assertEqual(report["headline"]["coverage"]["excluded_count"], 1)
+        self.assertEqual(report["headline"]["coverage"]["unpriced_count"], 1)
         self.assertEqual(report["headline"]["realizable_usd"], 0)
 
 

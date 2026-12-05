@@ -25,7 +25,20 @@ def load_dotenv(path: Path | None = None) -> None:
 
 
 load_dotenv()
-VERSION = "0.3.0"
+VERSION = "0.4.0"
+def _build_id():
+    """Identify the exact build that produced a report, so an evidence file can
+    be reconciled with the code and configuration that served it."""
+    env = os.getenv("REALEXIT_BUILD", "").strip()
+    if env:
+        return env
+    try:
+        return (ROOT / "BUILD").read_text(encoding="utf-8").strip() or "dev"
+    except OSError:
+        return "dev"
+
+
+BUILD_ID = _build_id()
 COINGECKO_API_KEY = os.getenv("COINGECKO_API_KEY", "").strip()
 COINGECKO_BASE = os.getenv("COINGECKO_BASE", "https://pro-api.coingecko.com/api/v3").rstrip("/")
 GECKOTERMINAL_BASE = os.getenv("GECKOTERMINAL_BASE", "https://api.geckoterminal.com/api/v2").rstrip("/")
@@ -34,6 +47,7 @@ JUPITER_BASE = os.getenv("JUPITER_BASE", "https://lite-api.jup.ag/swap/v1").rstr
 ANALYZE_MAX = max(1, int(os.getenv("ANALYZE_MAX", "12")))
 JUPITER_MAX_TOKENS = max(0, int(os.getenv("JUPITER_MAX_TOKENS", "10")))
 MAX_PRICE_TOKENS = max(10, int(os.getenv("MAX_PRICE_TOKENS", "400")))
+POOLS_CHECK_MAX = max(0, int(os.getenv("POOLS_CHECK_MAX", "36")))
 HTTP_TIMEOUT = float(os.getenv("HTTP_TIMEOUT", "12"))
 CACHE_PATH = Path(os.getenv("CACHE_PATH", str(ROOT / "data" / "cache.db")))
 TOKEN_PROGRAMS = (

@@ -1,15 +1,12 @@
 """Pure estimate functions for pool exits and token risk explanations."""
 from __future__ import annotations
 
+import math
+
 from .coingecko import pool_age_days
 from .config import SOL_MINT, USDC_MINT, USDT_MINT
 
 FEE_BPS = 30
-# One hop may take at most this share of a pool's *current* token-side reserve.
-# It is a step size for the integration below, not a hard ceiling on the sale:
-# the sale keeps going in further hops at progressively worse prices.
-STEP_SHARE = 0.30
-MAX_ROUNDS = 40
 MAX_POOLS = 3
 # CoinGecko prices a pool from both sides, so one fake-priced counterparty token
 # can inflate reserve_in_usd into the billions (we saw $8bn on a "MONERO / USDC"
@@ -34,8 +31,6 @@ def quote_asset(pool: dict) -> str:
         return "sol"
     if quote_mint:
         return "other"
-    if pool.get("aggregate"):
-        return "aggregate"  # token-level total reserve, pair composition unknown
     name = (pool.get("name") or "").upper()
     if "/" in name:
         symbol = name.rsplit("/", 1)[-1].strip()
@@ -52,7 +47,7 @@ def counts_as_usd(pool: dict) -> bool:
     # "unknown" (no pair information at all) is counted at face value rather than
     # hiding a real market; both pool parsers fill the quote side when the API
     # provides it, so this only affects hand-built or partial records.
-    return quote_asset(pool) in {"stable", "sol", "aggregate", "unknown"}
+    return quote_asset(pool) in {"stable", "sol", "unknown"}
 
 
 def exit_into_pool(amount: float, pool: dict, fee_bps: int = FEE_BPS) -> dict:
@@ -68,7 +63,7 @@ def exit_into_pool(amount: float, pool: dict, fee_bps: int = FEE_BPS) -> dict:
     return {"out_usd": out, "usd": out, "impact_pct": max(0.0, (1 - out / spot) * 100)}
 
 
-def select_pools(pools: list[dict], limit: int = MAX_POOLS) -> list[dict]:
+def select_pools(pools: list[dict], limit: int = MAX_POOLS, reference_price: float | None = None) -> list[dict]:
     """Pools we are willing to price a dollar exit against.
 
     CoinGecko reports reserve_in_usd for pools that have not traded in 24h, and
@@ -78,7 +73,12 @@ def select_pools(pools: list[dict], limit: int = MAX_POOLS) -> list[dict]:
     keep the deepest pool so the UI can still explain why nothing is sellable.
     """
     clean = [p for p in pools if 0 < float(p.get("reserve_usd") or 0) <= POOL_TVL_CEILING_USD
-             and float(p.get("price_usd") or 0) > 0 and (counts_as_usd(p) or p.get("aggregate"))]
+             and float(p.get("price_usd") or 0) > 0 and counts_as_usd(p)
+             # A pool quoting 2x the market price is almost always a stale or
+             # fake pool (one $1k pool quoted this token at 40x the batch price);
+             # letting it become "best execution" invents dollars.
+             and (reference_price is None
+                  or abs(float(p["price_usd"]) / float(reference_price) - 1) <= 0.5)]
     if not clean:
         return []
     deepest = max(clean, key=lambda p: float(p.get("reserve_usd") or 0))
@@ -102,54 +102,75 @@ def _curve(pools: list[dict]) -> list[dict]:
             continue
         state.append({"pool": pool, "price": price,
                       "tokens": reserve / 2 / price, "usd": reserve / 2,
-                      "start_tokens": reserve / 2 / price, "sold_tokens": 0.0, "out_usd": 0.0})
+                      "sold_tokens": 0.0, "out_usd": 0.0})
     return state
 
 
-def realise(amount: float, pools: list[dict], max_pools: int = MAX_POOLS) -> dict:
-    """Sell `amount` of tokens through the deepest pools, one hop at a time.
+def _split_amount(state, amount, fee):
+    """How much of `amount` goes into each pool so that the marginal price is
+    the same everywhere — the optimal split across constant-product pools.
 
-    Each hop sells into the constant-product curve, then updates that pool's
-    reserves, so a position larger than a pool keeps trading at progressively
-    worse prices until the pool has no quote currency left. That is why a large
-    position can come back as mostly unsold: the market, not a hard cutoff,
-    runs out.
+    For a pool with reserves (R tokens, Q dollars) the marginal price after
+    paying x tokens is `Q·R·f / (R + f·x)²`. Setting every pool to the same
+    marginal λ gives `x_i = (√(Q_i·R_i·f/λ) − R_i) / f`. Solving λ by bisection
+    gives a closed-form answer for the whole sale, with no hop limit and no
+    arbitrary "capacity": a huge sale simply keeps pushing λ down towards the
+    pool's total dollars (out → Q as x → ∞).
     """
-    remaining = max(0.0, amount)
+    def sizes(lam):
+        return [max(0.0, (math.sqrt(fee * q * r / lam) - r) / fee) for q, r in
+                [(item["usd"], item["tokens"]) for item in state]]
+
+    hi = max(fee * item["usd"] / item["tokens"] for item in state) * 1.0001
+    lo = hi
+    for _ in range(200):
+        if sum(sizes(lo)) >= amount:
+            break
+        lo /= 4
+    else:  # pragma: no cover - only reachable with absurd inputs
+        return sizes(lo)
+    # λ is positive and the allocation is monotone in it: bisect in log space.
+    a, b = math.log(lo), math.log(hi)
+    for _ in range(120):
+        mid = (a + b) / 2
+        if sum(sizes(math.exp(mid))) > amount:
+            a = mid
+        else:
+            b = mid
+    return sizes(math.exp((a + b) / 2))
+
+
+def realise(amount: float, pools: list[dict], max_pools: int = MAX_POOLS) -> dict:
+    """Sell `amount` of tokens through the deepest pools.
+
+    The split is solved exactly on the constant-product curves (see
+    `_split_amount`), so there is no hop limit that stops a large sale early:
+    the pools pay out until they approach their total quote reserve, and the
+    average price falls accordingly. Nothing is left "unsold" because a pool
+    always accepts more tokens — it just pays less for them.
+    """
+    amount = max(0.0, amount)
     state = _curve(select_pools(pools, max_pools))
+    if not state or amount <= 0:
+        return {"out_usd": 0.0, "usd": 0.0, "unsold_tokens": 0.0 if amount <= 0 else amount,
+                "routes": [], "impact_pct": None, "spot_usd": 0.0, "pools_used": 0}
+    fee = 1 - FEE_BPS / 10_000
+    sizes = _split_amount(state, amount, fee)
     proceeds = spot = 0.0
-    rounds = 0
-    while remaining > 1e-15 and rounds < MAX_ROUNDS and state:
-        rounds += 1
-        active = [item for item in state if item["tokens"] > 0 and item["usd"] > 1e-9]
-        if not active:
-            break
-        share = remaining / len(active)
-        moved = False
-        for item in active:
-            chunk = min(share, item["tokens"] * STEP_SHARE)
-            if chunk <= 0:
-                continue
-            after_fee = chunk * (1 - FEE_BPS / 10_000)
-            out = item["usd"] * after_fee / (item["tokens"] + after_fee)
-            if out <= 0:
-                continue
-            item["tokens"] += after_fee
-            item["usd"] -= out
-            item["sold_tokens"] += chunk
-            item["out_usd"] += out
-            proceeds += out
-            spot += chunk * item["price"]
-            remaining -= chunk
-            moved = True
-        if not moved:
-            break
-    routes = [{"pool": item["pool"].get("name") or item["pool"].get("address") or "Pool",
-               "tokens": item["sold_tokens"], "usd": item["out_usd"]}
-              for item in state if item["sold_tokens"] > 0]
-    return {"out_usd": proceeds, "usd": proceeds, "unsold_tokens": remaining, "routes": routes,
+    routes = []
+    for item, x in zip(state, sizes):
+        if x <= 0:
+            continue
+        paid = fee * x
+        out = item["usd"] * paid / (item["tokens"] + paid)
+        item["sold_tokens"], item["out_usd"] = x, out
+        proceeds += out
+        spot += x * item["price"]
+        routes.append({"pool": item["pool"].get("name") or item["pool"].get("address") or "Pool",
+                       "tokens": x, "usd": out})
+    return {"out_usd": proceeds, "usd": proceeds, "unsold_tokens": 0.0, "routes": routes,
             "impact_pct": max(0.0, (1 - proceeds / spot) * 100) if spot > 0 else None,
-            "spot_usd": spot, "rounds": rounds, "pools_used": len(routes)}
+            "spot_usd": spot, "pools_used": len(routes)}
 
 
 def haircut(nominal_usd, out_usd):
@@ -161,26 +182,23 @@ def haircut(nominal_usd, out_usd):
 def ladder(amount, price, pools, quote_sizes=None):
     """Sell 25 / 50 / 100 percent of a position.
 
-    Every leg is measured the same way, so the ladder can never show a bigger
-    return for a larger sale. Live quotes win when they exist for all three
-    sizes, because a router prices impact per order; otherwise the pool model
-    prices all three legs on the same curve.
+    Each rung uses the best evidence available for that size — a live router
+    quote where it exists, the pool curve otherwise — and the rung records which
+    method it used. Rungs are clipped so a partial sale never claims more than a
+    larger one.
     """
     quote_sizes = quote_sizes or {}
-    use_router = all(size in quote_sizes for size in (25, 50, 100))
-    method = "router" if use_router else ("pool-model" if pools else None)
     legs = []
     for pct in (25, 50, 100):
         tokens = amount * pct / 100
         nominal = tokens * price if price is not None else None
-        if use_router:
-            out = quote_sizes[pct].get("out_usd")
+        if pct in quote_sizes:
+            out, method = quote_sizes[pct].get("out_usd"), "router"
         else:
             out = realise(tokens, pools)["out_usd"] if pools else None
+            method = "pool-model" if pools else None
         legs.append({"sell_pct": pct, "tokens": tokens, "nominal_usd": nominal, "out_usd": out,
                      "haircut_pct": haircut(nominal, out), "method": method})
-    # A partial sale can never return more than a larger one; if a price curve
-    # says otherwise the smaller rung is clipped to the larger, never the reverse.
     for index in range(len(legs) - 2, -1, -1):
         small, big = legs[index], legs[index + 1]
         if small["out_usd"] is not None and big["out_usd"] is not None and small["out_usd"] > big["out_usd"]:
@@ -189,19 +207,24 @@ def ladder(amount, price, pools, quote_sizes=None):
     return legs
 
 
+def ladder_method(legs) -> str | None:
+    """The method that priced the 100 % rung, i.e. the row's exit value."""
+    return legs[-1]["method"] if legs else None
+
+
 def verdict(pools, real, nominal, has_route=False, unsold_tokens=0):
     if not pools and not has_route:
         return "no-market"
     if nominal is None or nominal <= 0 or real is None:
         return "unknown"
+    if has_route:
+        return "liquid" if real / nominal >= .75 else "trapped"
     if pools:
         deepest = pools[0]
         volume = deepest.get("volume_h24_usd", deepest.get("volume_h24"))
         if (deepest.get("reserve_usd") or 0) < 5000 or (volume or 0) < 500:
             return "thin"
-    elif not has_route:
-        return "unknown"
-    if real is not None and (real / nominal < .75 or unsold_tokens > 0):
+    if real is not None and real / nominal < .75:
         return "trapped"
     return "liquid"
 
@@ -212,13 +235,14 @@ def reasons(pools, risk, unsold_tokens=0, router_available=False, price_stale=Fa
     result = []
     def add(code, text):
         result.append({"code": code, "text": text})
-    if not pools:
+    if not pools and not router_available:
         add("no_pool", "No pool paying out in a stablecoin or SOL was found for this token.")
-    else:
+    elif pools:
         deepest = pools[0]
-        if all(float(p.get("volume_h24_usd") or 0) <= 0 for p in pools):
-            add("dead_market", "No trades at all in the last 24 hours — nothing to sell into today.")
-        depth, volume = deepest.get("reserve_usd"), deepest.get("volume_h24_usd")
+        volume = deepest.get("volume_h24_usd")
+        depth = deepest.get("reserve_usd")
+        if not router_available and all(float(p.get("volume_h24_usd") or 0) <= 0 for p in pools):
+            add("dead_market", "No trades at all in the last 24 hours in the pools we can see.")
         if depth is not None and depth < 5000:
             add("thin_pool", f"The deepest pool is only ${depth:,.0f} deep.")
         if len(pools) == 1:
@@ -226,7 +250,7 @@ def reasons(pools, risk, unsold_tokens=0, router_available=False, price_stale=Fa
         age = pool_age_days(deepest.get("created_at"))
         if age is not None and age < 30:
             add("young_pool", "The deepest pool is less than a month old.")
-        if volume is not None and volume < 500:
+        if not router_available and volume is not None and volume < 500:
             add("low_volume", f"Recent trading was only ${volume:,.0f} in 24 hours.")
     if ignored_pools > len(pools):
         add("non_usd_pool", f"{ignored_pools} pool(s) pay out in another token, so their liquidity is not counted as cash.")
@@ -237,8 +261,6 @@ def reasons(pools, risk, unsold_tokens=0, router_available=False, price_stale=Fa
     top10 = risk.get("top10_pct")
     if top10 is not None and top10 >= 50:
         add("top10_concentration", f"The top 10 holders own {top10:.1f}% of supply.")
-    if unsold_tokens and unsold_tokens > 0:
-        add("unsold_leftover", f"About {unsold_tokens:,.4g} tokens exceed what these pools can pay out.")
     if pools and not router_available:
         add("router_missing", "A live sell quote was unavailable; this uses a pool estimate.")
     if price_stale:

@@ -9,8 +9,9 @@ from flask import Flask, jsonify, request, send_from_directory
 from realexit import ReportError, build_report
 from realexit.cache import TtlCache
 from realexit.coingecko import CoinGeckoClient
-from realexit.config import (ANALYZE_MAX, CACHE_PATH, COINGECKO_API_KEY, HTTP_TIMEOUT,
-                             JUPITER_BASE, JUPITER_MAX_TOKENS, SOLANA_RPCS, VERSION)
+from realexit.config import (ANALYZE_MAX, BUILD_ID, CACHE_PATH, COINGECKO_API_KEY, HTTP_TIMEOUT,
+                             JUPITER_BASE, JUPITER_MAX_TOKENS, POOLS_CHECK_MAX, SOLANA_RPCS,
+                             VERSION)
 from realexit.demo import DEMO_WALLETS
 from realexit.http import HttpError, JsonClient
 from realexit.report import Dependencies
@@ -25,7 +26,8 @@ def make_dependencies():
     solana = RpcClient(SOLANA_RPCS, http)
     gecko = CoinGeckoClient(http, cache)
     return Dependencies(solana, gecko, http, cache, jupiter_base=JUPITER_BASE,
-                        analyze_max=ANALYZE_MAX, jupiter_max=JUPITER_MAX_TOKENS)
+                        analyze_max=ANALYZE_MAX, jupiter_max=JUPITER_MAX_TOKENS,
+                        pools_max=POOLS_CHECK_MAX)
 
 
 deps = make_dependencies()
@@ -52,7 +54,7 @@ def index():
 
 @app.get("/api/health")
 def health():
-    return jsonify({"ok": True, "service": "realexit", "version": VERSION,
+    return jsonify({"ok": True, "service": "realexit", "version": VERSION, "build": BUILD_ID,
                     "coingecko_key": bool(COINGECKO_API_KEY), "cache": deps.cache.stats()})
 
 

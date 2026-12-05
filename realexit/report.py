@@ -6,24 +6,27 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 
-from .config import ANALYZE_MAX, JUPITER_MAX_TOKENS, MAX_PRICE_TOKENS, SOL_MINT, USDC_MINT
-from .exit_model import (POOL_TVL_CEILING_USD, counts_as_usd, haircut, ladder, realise, reasons,
-                         select_pools, verdict)
+from .config import (ANALYZE_MAX, BUILD_ID, JUPITER_MAX_TOKENS, MAX_PRICE_TOKENS, POOLS_CHECK_MAX,
+                     SOL_MINT, USDC_MINT, VERSION)
+from .exit_model import counts_as_usd, ladder, realise, reasons, select_pools, verdict
 from .coingecko import pool_age_days
 from .http import HttpError, url_with_query
 
 log = logging.getLogger(__name__)
 
-# The ladder is only useful if every leg is measured the same way, so a holding
-# is quoted at all three sizes or priced by the pool model at all three.
+# Every holding that contributes to the headline is checked at pool level. The
+# tiers only decide how much work is spent per holding: the largest get live
+# quotes and safety data, the next get a pair-aware pool estimate, and anything
+# beyond that is disclosed instead of being guessed.
 QUOTE_SIZES = (25, 50, 100)
 
 
 class Dependencies:
     def __init__(self, solana, coingecko, http, cache, *, jupiter_base, analyze_max=ANALYZE_MAX,
-                 jupiter_max=JUPITER_MAX_TOKENS):
+                 jupiter_max=JUPITER_MAX_TOKENS, pools_max=POOLS_CHECK_MAX):
         self.solana, self.coingecko, self.http, self.cache = solana, coingecko, http, cache
         self.jupiter_base, self.analyze_max, self.jupiter_max = jupiter_base, analyze_max, jupiter_max
+        self.pools_max = pools_max
 
 
 def _round(value, digits=2):
@@ -39,6 +42,11 @@ def _display_haircut(nominal, real):
     if not shown_nominal:
         return None
     return round(max(0.0, (1 - shown_real / shown_nominal) * 100), 1)
+
+
+def _blank_legs(amount):
+    return [{"sell_pct": pct, "tokens": _round(amount * pct / 100, 8), "nominal_usd": None,
+             "out_usd": None, "haircut_pct": None, "method": None} for pct in QUOTE_SIZES]
 
 
 def _rpc_error(exc):
@@ -103,44 +111,6 @@ def _metadata(deps, mints):
     return result
 
 
-def _tail_estimate(items, market):
-    """Model the positions below the per-token analysis cut.
-
-    Their prices already arrived in the batched call, so the only missing piece
-    is depth. The token's total reserve from the batch endpoint is used as one
-    synthetic pool — clearly a coarser estimate than an individually analysed
-    row, but it keeps the wallet total honest instead of silently leaving a
-    third of the wallet out of the headline.
-    """
-    nominal = real = excluded = 0.0
-    priced = no_depth = 0
-    for item in items:
-        price = item.get("price_usd")
-        if price is None:
-            continue
-        priced += 1
-        value = item["amount"] * price
-        info = market.get(item["mint"]) or {}
-        reserve = info.get("reserve_usd")
-        if reserve and 0 < reserve <= POOL_TVL_CEILING_USD:
-            # The batch endpoint gives the token's total reserve, not the pair
-            # composition, so this is a single synthetic pool marked aggregate:
-            # coarser than an analysed row (which checks what each pair pays
-            # out in), but it keeps the wallet total complete instead of
-            # silently dropping a third of the wallet from the headline.
-            pool = {"name": "Aggregate pools", "reserve_usd": reserve, "price_usd": price,
-                    "volume_h24_usd": info.get("volume_h24_usd"), "created_at": None,
-                    "aggregate": True}
-            nominal += value
-            real += realise(item["amount"], [pool])["out_usd"]
-        else:
-            # A price with no usable pool is an unknown exit, not a total loss.
-            no_depth += 1
-            excluded += value
-    return {"count": len(items), "priced_count": priced, "nominal_usd": nominal,
-            "realizable_usd": real, "no_depth_count": no_depth, "excluded_nominal_usd": excluded}
-
-
 def build_report(wallet: str, deps: Dependencies) -> dict:
     started = time.monotonic()
     calls_before = getattr(deps.http, "calls", 0)
@@ -183,34 +153,37 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         item["nominal_usd"] = item["amount"] * price if price is not None else None
 
     ranked = sorted(balances, key=lambda b: (b["nominal_usd"] is not None, b["nominal_usd"] or 0), reverse=True)
-    selected = ranked[:deps.analyze_max]
-    remaining = ranked[deps.analyze_max:]
+    deep = ranked[:deps.analyze_max]
+    pooled = ranked[deps.analyze_max:deps.analyze_max + max(0, deps.pools_max)]
+    rest = ranked[deps.analyze_max + max(0, deps.pools_max):]
 
-    def analyze(item):
+    def analyse(item, deep_check):
         mint = item["mint"]
         try:
             pools = deps.coingecko.pools(mint) or []
         except Exception:
             pools = []
-        try:
-            risk = deps.coingecko.token_info(mint) or {}
-        except Exception:
-            risk = {}
-        try:
-            holders = deps.coingecko.top_holders(mint)
-            if holders is not None:
-                risk = dict(risk)
-                risk["top_holders"] = holders
-        except Exception:
-            pass
-        if item.get("price_usd") is None and not market.get(mint, {}).get("symbol"):
-            public = None
+        risk = {}
+        if deep_check:
             try:
-                public = deps.coingecko.token_meta_public(mint)
+                risk = deps.coingecko.token_info(mint) or {}
             except Exception:
+                risk = {}
+            try:
+                holders = deps.coingecko.top_holders(mint)
+                if holders is not None:
+                    risk = dict(risk)
+                    risk["top_holders"] = holders
+            except Exception:
+                pass
+            if item.get("price_usd") is None and not market.get(mint, {}).get("symbol"):
                 public = None
-            if public:
-                market[mint] = {**market.get(mint, {}), **{k: v for k, v in public.items() if v is not None}}
+                try:
+                    public = deps.coingecko.token_meta_public(mint)
+                except Exception:
+                    public = None
+                if public:
+                    market[mint] = {**market.get(mint, {}), **{k: v for k, v in public.items() if v is not None}}
         # A pool quote is the only evidence-based price fallback when the batch
         # endpoint omitted a price.
         price = item["price_usd"]
@@ -220,17 +193,21 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             item["nominal_usd"] = item["amount"] * price if price is not None else None
         return item, pools, risk
 
-    analyzed_data = {}
-    # Keep per-token API latency bounded; each worker is independently mockable.
-    with ThreadPoolExecutor(max_workers=min(12, max(1, len(selected)))) as executor:
-        futures = [executor.submit(analyze, item) for item in selected]
+    analysed = {}
+    jobs = [(item, True) for item in deep] + [(item, False) for item in pooled]
+    with ThreadPoolExecutor(max_workers=min(12, max(1, len(jobs)))) as executor:
+        futures = {executor.submit(analyse, item, deep_check): (item, deep_check) for item, deep_check in jobs}
         for future in as_completed(futures):
-            item, pools, risk = future.result()
-            analyzed_data[item["mint"]] = (pools, risk)
+            item, deep_check = futures[future]
+            try:
+                got, pools, risk = future.result()
+            except Exception:
+                got, pools, risk = item, [], {}
+            analysed[got["mint"]] = (pools, risk, deep_check)
 
-    # Re-sort selected rows if a missing batch price was recovered from pools.
-    selected.sort(key=lambda b: (b["nominal_usd"] is not None, b["nominal_usd"] or 0), reverse=True)
-    quote_candidates = [b for b in selected if b.get("amount", 0) > 0 and b.get("price_usd") is not None]
+    # Re-sort if a missing batch price was recovered from pools.
+    deep.sort(key=lambda b: (b["nominal_usd"] is not None, b["nominal_usd"] or 0), reverse=True)
+    quote_candidates = [b for b in deep if b.get("amount", 0) > 0 and b.get("price_usd") is not None]
     quote_candidates = quote_candidates[:deps.jupiter_max]
 
     def quote_all(item):
@@ -241,15 +218,18 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
     with ThreadPoolExecutor(max_workers=min(8, max(1, len(quote_candidates)))) as executor:
         futures = [executor.submit(quote_all, item) for item in quote_candidates]
         for future in as_completed(futures):
-            mint, by_size = future.result()
+            try:
+                mint, by_size = future.result()
+            except Exception:
+                continue
             quotes[mint] = {pct: value for pct, value in by_size.items() if value}
 
     rows = []
-    for item in selected:
+    for item in deep + pooled:
         mint = item["mint"]
-        pools, risk = analyzed_data.get(mint, ([], {}))
+        pools, risk, deep_check = analysed.get(mint, ([], {}, True))
         all_pools = pools
-        pools = select_pools(pools, 3)
+        pools = select_pools(pools, 3, reference_price=price)
         if not pools and all_pools:
             pools = sorted(all_pools, key=lambda p: p.get("reserve_usd") or 0, reverse=True)[:1]
         price = item.get("price_usd")
@@ -261,109 +241,100 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         # 7x below the pool price would print a "gain" on a forced sale). A live
         # router quote is executable evidence, so it is kept.
         price_disagreement = bool(
-            price and pools and pools[0].get("price_usd")
-            and abs(float(pools[0]["price_usd"]) / float(price) - 1) > 0.5
-            and not quote_sizes.get(100))
-        pool_result = realise(item["amount"], pools)
+            not quote_sizes.get(100) and price and pools and pools[0].get("price_usd")
+            and abs(float(pools[0]["price_usd"]) / float(price) - 1) > 0.5)
         if price_disagreement:
-            pool_result = {"out_usd": 0.0, "unsold_tokens": item["amount"], "routes": [],
-                           "impact_pct": None, "usd": 0.0, "spot_usd": 0.0, "rounds": 0, "pools_used": 0}
-            legs = [{"sell_pct": pct, "tokens": _round(item["amount"] * pct / 100, 8), "nominal_usd": None,
-                     "out_usd": None, "haircut_pct": None, "method": None} for pct in QUOTE_SIZES]
+            legs = _blank_legs(item["amount"])
+            pool_result = {"out_usd": 0.0, "routes": [], "impact_pct": None, "unsold_tokens": 0.0}
         else:
             legs = ladder(item["amount"], price, pools, quote_sizes)
-        for leg in legs:
-            leg["tokens"] = _round(leg["tokens"], 8)
-            leg["nominal_usd"] = _round(leg["nominal_usd"])
-            leg["out_usd"] = _round(leg["out_usd"])
-            leg["haircut_pct"] = _round(leg["haircut_pct"], 1)
+            for leg in legs:
+                leg["tokens"] = _round(leg["tokens"], 8)
+                leg["nominal_usd"] = _round(leg["nominal_usd"])
+                leg["out_usd"] = _round(leg["out_usd"])
+                leg["haircut_pct"] = _round(leg["haircut_pct"], 1)
+            pool_result = realise(item["amount"], pools)
         top_quote = quote_sizes.get(100)
-        # One source of truth: the row's exit value is the 100% rung of its own ladder.
-        real = legs[-1]["out_usd"] if legs else None
-        method = legs[-1]["method"] if legs else None
+        real = legs[-1]["out_usd"]
+        method = legs[-1]["method"]
         if real is not None and real <= 0 and not top_quote:
             # A pool that can pay nothing is indistinguishable from no market;
             # printing "$0" would be a claim the data does not support.
-            legs = [{"sell_pct": pct, "tokens": _round(item["amount"] * pct / 100, 8), "nominal_usd": None,
-                     "out_usd": None, "haircut_pct": None, "method": None} for pct in QUOTE_SIZES]
-            real, method = None, None
+            legs, real, method = _blank_legs(item["amount"]), None, None
         impact = (top_quote.get("impact_pct") if method == "router" else pool_result.get("impact_pct")) \
             if (top_quote or pools) else None
         deepest = pools[0] if pools else None
         ignored_pools = len([p for p in all_pools if not counts_as_usd(p)]) if all_pools else 0
-        reasons_list = reasons(pools, risk, pool_result["unsold_tokens"], bool(top_quote),
-                               ignored_pools=ignored_pools, price_stale=price_disagreement)
+        reasons_list = reasons(pools, risk, 0, bool(top_quote), price_stale=price_disagreement,
+                               ignored_pools=ignored_pools)
         if price_disagreement:
-            reasons_list = [r for r in reasons_list if r["code"] != "unsold_leftover"]
             reasons_list.append({"code": "price_disagreement",
                                  "text": "The two CoinGecko price sources for this token disagree by more than half, so no exit estimate is published."})
-        row = {
+        rows.append({
             "mint": mint, "symbol": (market.get(mint) or {}).get("symbol") or ("SOL" if mint == SOL_MINT else "UNKNOWN"),
             "name": (market.get(mint) or {}).get("name") or ("Solana" if mint == SOL_MINT else "Unknown token"),
             "logo": (risk.get("logo") or (market.get(mint) or {}).get("logo")),
             "amount": item["amount"], "decimals": item.get("decimals"), "program": item.get("program"),
             "price_usd": price, "nominal_usd": _round(nominal), "realizable_usd": _round(real),
             "haircut_pct": _display_haircut(nominal, real), "method": method,
+            "detail": "full" if deep_check else "pools",
             "router": ({"out_usd": _round(top_quote["out_usd"]), "impact_pct": _round(top_quote.get("impact_pct"), 3),
                         "route": top_quote.get("route")} if top_quote else None),
             "pool_model": {"out_usd": _round(pool_result["out_usd"]) if pools else None,
                            "impact_pct": _round(pool_result.get("impact_pct"), 3) if pools else None,
-                           "unsold_tokens": _round(pool_result["unsold_tokens"], 8) if pools else None,
                            "routes": pool_result["routes"]},
             "deepest_pool": ({"name": deepest.get("name") or "Pool", "reserve_usd": _round(deepest.get("reserve_usd")),
                               "volume_h24_usd": _round(deepest.get("volume_h24_usd")),
                               "age_days": _round(pool_age_days(deepest.get("created_at")), 1)} if deepest else None),
-            "verdict": "unknown" if price_disagreement else verdict(pools, real, nominal, has_route=method == "router", unsold_tokens=pool_result["unsold_tokens"]),
-            "reasons": reasons_list, "risk": {key: risk.get(key) for key in ("mint_authority", "freeze_authority", "top10_pct", "holders", "honeypot")},
+            "verdict": "unknown" if price_disagreement else verdict(pools, real, nominal, has_route=method == "router"),
+            "reasons": reasons_list,
+            "risk": {key: risk.get(key) for key in ("mint_authority", "freeze_authority", "top10_pct", "holders", "honeypot")},
             "ladder": legs,
-        }
-        rows.append(row)
+        })
 
-    tail = _tail_estimate(remaining, market)
-    unpriced_tail = sum(1 for item in remaining if item.get("price_usd") is None)
-
-    # The headline is a matched comparison: the same positions contribute to
-    # both numbers. A position whose exit cannot be estimated is left out of
-    # both and counted as excluded, never treated as a total loss.
-    priced_rows = [row for row in rows if row["realizable_usd"] is not None]
-    unpriced_rows = [row for row in rows if row["realizable_usd"] is None]
-    nominal_total = sum(row["nominal_usd"] or 0 for row in priced_rows) + tail["nominal_usd"]
-    real_total = sum(row["realizable_usd"] for row in priced_rows) + tail["realizable_usd"]
-    excluded_count = len(unpriced_rows) + tail["no_depth_count"]
-    excluded_nominal = sum(row["nominal_usd"] or 0 for row in unpriced_rows) + tail["excluded_nominal_usd"]
+    # Matched coverage: a position contributes to both sides of the headline or
+    # to neither. Everything else is counted and disclosed as unknown.
+    estimated = [row for row in rows if row["realizable_usd"] is not None]
+    excluded_rows = [row for row in rows if row["realizable_usd"] is None and row["price_usd"] is not None]
+    rest_priced = [item for item in rest if item.get("price_usd") is not None]
+    rest_unpriced = [item for item in rest if item.get("price_usd") is None]
+    unpriced_rows = [row for row in rows if row["price_usd"] is None]
+    nominal_total = sum(row["nominal_usd"] or 0 for row in estimated)
+    real_total = sum(row["realizable_usd"] for row in estimated)
+    excluded_nominal = sum(row["nominal_usd"] or 0 for row in excluded_rows) + \
+        sum(item["nominal_usd"] or 0 for item in rest_priced)
+    excluded_count = len(excluded_rows) + len(rest_priced)
     haircut_total = max(0.0, nominal_total - real_total)
-    offenders = [row for row in priced_rows if (row["nominal_usd"] or 0) > row["realizable_usd"]]
+    offenders = [row for row in estimated if (row["nominal_usd"] or 0) > row["realizable_usd"]]
     offender = max(offenders, key=lambda row: (row["nominal_usd"] or 0) - row["realizable_usd"], default=None)
-    methods = {row["method"] for row in rows if row["method"]}
-    if tail["priced_count"]:
-        methods.add("pool-aggregate")
+    methods = {row["method"] for row in estimated if row["method"]}
     method = "mixed" if len(methods) > 1 else next(iter(methods), "pool-model")
+    unpriced_total = len(unpriced_rows) + len(rest_unpriced)
     if nominal_total > 0:
-        sentence = (f"Your wallet shows ${nominal_total:,.0f}. Today you could get about ${real_total:,.0f}. "
-                    f"${haircut_total:,.0f} of it is paper.")
+        sentence = (f"Your wallet shows ${nominal_total:,.0f} across the holdings we could price. "
+                    f"Today you could get about ${real_total:,.0f}. ${haircut_total:,.0f} of it is paper.")
         if excluded_count:
             sentence += (f" Another {excluded_count} position(s) worth ${excluded_nominal:,.0f} could not be estimated."
                          if excluded_nominal > 0 else f" Another {excluded_count} position(s) could not be priced.")
     else:
         sentence = "This wallet holds no tokens with a known price."
-    unpriced_total = len(unpriced_rows) + unpriced_tail
     report = {
         "ok": True, "wallet": wallet, "as_of": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "build": {"version": VERSION, "id": BUILD_ID},
         "currency": {"code": "usd", "symbol": "$", "rate": 1.0},
-        "headline": {"nominal_usd": _round(nominal_total), "realizable_usd": _round(real_total),
+        "headline": {"label": "Covered holdings",
+                     "nominal_usd": _round(nominal_total), "realizable_usd": _round(real_total),
                      "haircut_usd": _round(haircut_total), "haircut_pct": _display_haircut(nominal_total, real_total),
                      "sentence": sentence,
                      "biggest_offender": ({"symbol": offender["symbol"], "haircut_usd": _round((offender["nominal_usd"] or 0) - offender["realizable_usd"])} if offender else None),
-                     "method": method, "priced_tokens": len(priced_rows) + tail["priced_count"], "unpriced_tokens": unpriced_total,
-                     "coverage": {"analyzed": len(priced_rows), "aggregate": tail["priced_count"],
-                                  "excluded_count": excluded_count, "excluded_nominal_usd": _round(excluded_nominal)}},
-        "token_count": total_accounts, "analyzed_count": len(selected), "truncated": truncated,
-        "unanalyzed": {"count": len(remaining), "nominal_usd": _round(tail["nominal_usd"]),
-                       "realizable_usd": _round(tail["realizable_usd"]), "method": "pool-aggregate",
-                       "priced_count": tail["priced_count"], "unknown_count": unpriced_tail,
-                       "no_depth_count": tail["no_depth_count"],
-                       "excluded_nominal_usd": _round(tail["excluded_nominal_usd"]),
-                       "skipped": total_accounts - len(balances)},
+                     "method": method, "coverage": {
+                         "estimated": len(estimated), "deep": len(deep), "pools_checked": len(pooled),
+                         "excluded_count": excluded_count, "excluded_nominal_usd": _round(excluded_nominal),
+                         "unpriced_count": unpriced_total}},
+        "token_count": total_accounts, "analyzed_count": len(deep), "pools_checked_count": len(pooled),
+        "truncated": truncated,
+        "not_estimated": {"count": excluded_count, "nominal_usd": _round(excluded_nominal),
+                          "unpriced_count": unpriced_total, "skipped": total_accounts - len(balances)},
         "incomplete": bool(unpriced_total or excluded_count or truncated),
         "rows": rows, "sources": ["CoinGecko onchain API", "Solana RPC"] + (["Jupiter"] if any(quotes.values()) else []),
         "note": "Estimates only: real fills depend on routing, fees and MEV.",

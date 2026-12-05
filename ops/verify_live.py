@@ -31,6 +31,7 @@ import urllib.request
 DEFAULT_BASE = "https://sol.amerb.com"
 VERDICTS = {"liquid", "thin", "trapped", "no-market", "unknown"}
 METHODS = {"router", "pool-model", None}
+USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 
 
 def get(url: str, timeout: float = 120):
@@ -56,27 +57,36 @@ def check_report(report: dict, wallet: str) -> list[str]:
         return [f"{wallet}: report not ok: {report.get('error')}"]
     headline = report.get("headline") or {}
     rows = report.get("rows") or []
-    tail = report.get("unanalyzed") or {}
     coverage = headline.get("coverage") or {}
+    not_estimated = report.get("not_estimated") or {}
     if report.get("wallet") != wallet:
         problems.append("wallet echoed in the report differs from the request")
     for key in ("nominal_usd", "realizable_usd", "haircut_pct", "sentence", "method", "coverage"):
         if key not in headline:
             problems.append(f"headline is missing {key}")
 
-    priced_rows = [row for row in rows if row.get("realizable_usd") is not None]
-    nominal_total = sum(row.get("nominal_usd") or 0 for row in priced_rows) + (tail.get("nominal_usd") or 0)
-    real_total = sum(row["realizable_usd"] for row in priced_rows) + (tail.get("realizable_usd") or 0)
+    estimated = [row for row in rows if row.get("realizable_usd") is not None]
+    nominal_total = sum(row.get("nominal_usd") or 0 for row in estimated)
+    real_total = sum(row["realizable_usd"] for row in estimated)
     if not close(nominal_total, headline.get("nominal_usd")):
-        problems.append(f"headline nominal {headline.get('nominal_usd')} != rows+tail {nominal_total:.2f}")
+        problems.append(f"headline nominal {headline.get('nominal_usd')} != estimated rows {nominal_total:.2f}")
     if not close(real_total, headline.get("realizable_usd")):
-        problems.append(f"headline exit {headline.get('realizable_usd')} != rows+tail {real_total:.2f}")
+        problems.append(f"headline exit {headline.get('realizable_usd')} != estimated rows {real_total:.2f}")
     if headline.get("nominal_usd") and headline.get("haircut_pct") is not None:
         expected = max(0.0, (1 - headline["realizable_usd"] / headline["nominal_usd"]) * 100)
         if abs(headline["haircut_pct"] - expected) > 0.2:
             problems.append(f"headline haircut {headline['haircut_pct']} != {expected:.1f}")
-    if coverage.get("analyzed") != len(priced_rows):
-        problems.append(f"coverage.analyzed {coverage.get('analyzed')} != {len(priced_rows)} priced rows")
+    if coverage.get("estimated") != len(estimated):
+        problems.append(f"coverage.estimated {coverage.get('estimated')} != {len(estimated)} estimated rows")
+    unpriced_rows = [row for row in rows if row.get("price_usd") is None]
+    excluded_rows = [row for row in rows if row.get("realizable_usd") is None and row.get("price_usd") is not None]
+    excluded_nominal = sum(row.get("nominal_usd") or 0 for row in excluded_rows) + (not_estimated.get("nominal_usd") or 0)
+    if (coverage.get("excluded_count") or 0) < len(excluded_rows):
+        problems.append("coverage.excluded_count is smaller than the number of unestimated priced rows")
+    if coverage.get("unpriced_count") is not None and coverage["unpriced_count"] < len(unpriced_rows):
+        problems.append("coverage.unpriced_count is smaller than the number of unpriced rows")
+    if not_estimated.get("nominal_usd") and excluded_nominal and not_estimated["nominal_usd"] > excluded_nominal + 1:
+        problems.append("not_estimated nominal exceeds the coverage bucket")
 
     seen = set()
     for row in rows:
@@ -93,6 +103,13 @@ def check_report(report: dict, wallet: str) -> list[str]:
             expected = max(0.0, (1 - real / nominal) * 100)
             if row.get("haircut_pct") is not None and abs(row["haircut_pct"] - expected) > 0.2:
                 problems.append(f"{symbol}: haircut {row['haircut_pct']} != {expected:.1f}")
+        if row.get("mint") == USDC_MINT and real is not None and nominal:
+            if not close(real, nominal, 0.001):
+                problems.append(f"{symbol}: USDC exit {real} should be 1:1 with {nominal}")
+        if row.get("method") == "router" and real is not None and real <= 0:
+            problems.append(f"{symbol}: router-priced exit is not positive")
+        if real is None and row.get("method") is not None:
+            problems.append(f"{symbol}: no exit value but claims method {row['method']}")
         ladder = row.get("ladder") or []
         if [leg.get("sell_pct") for leg in ladder] != [25, 50, 100]:
             problems.append(f"{symbol}: ladder legs are {[leg.get('sell_pct') for leg in ladder]}")
@@ -102,14 +119,12 @@ def check_report(report: dict, wallet: str) -> list[str]:
             problems.append(f"{symbol}: ladder outputs are not monotonic {outs}")
         if real is not None and outs[2] is not None and not close(real, outs[2]):
             problems.append(f"{symbol}: row exit {real} != ladder 100% {outs[2]}")
-        if real is not None and row.get("method") is None:
-            problems.append(f"{symbol}: has an exit value but no method")
+        if row.get("detail") not in ("full", "pools"):
+            problems.append(f"{symbol}: unknown detail tier {row.get('detail')!r}")
 
-    excluded = coverage.get("excluded_count") or 0
-    unpriced = headline.get("unpriced_tokens") or 0
-    if report.get("incomplete") is not True and (excluded or unpriced or report.get("truncated")):
+    if report.get("incomplete") is not True and (coverage.get("excluded_count") or coverage.get("unpriced_count") or report.get("truncated")):
         problems.append("report claims completeness but has excluded or unpriced positions")
-    if report.get("incomplete") is True and not (excluded or unpriced or report.get("truncated")):
+    if report.get("incomplete") is True and not (coverage.get("excluded_count") or coverage.get("unpriced_count") or report.get("truncated")):
         problems.append("report claims incompleteness but every position is covered")
     return problems
 

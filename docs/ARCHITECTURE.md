@@ -43,26 +43,26 @@ SHA-256 hashes of a structured tuple; values are JSON.
 ### Request budget
 
 - One `tokens/multi` call per 25 mints (eight calls for a 346-token wallet).
-- Two calls (`pools`, `info`) plus one optional (`top_holders`) per *analysed* token,
-  capped at `ANALYZE_MAX` (default 12) — the largest holdings.
+- Two calls (`pools`, `info`) plus one optional (`top_holders`) per deep-tier token
+  (default 12) and one (`pools`) per pool-tier token (default 36).
 - Up to three quotes (25/50/100 %) for at most `JUPITER_MAX_TOKENS` (default 6) holdings.
 - Worst case on a cold cache is well inside the 500 requests/minute Analyst allowance;
   a warm cache serves the same wallet without touching upstream at all for a minute.
 
 ### Wallet coverage
 
-The headline must describe the whole wallet, so the report has three tiers:
+The headline must describe what it actually covers, so the report has three tiers:
 
-1. **Analysed rows** — top `ANALYZE_MAX` by value, with pools, pair checks, safety data
-   and live quotes.
-2. **Aggregate tail** — every remaining priced position, modelled against the token's
-   *total* reserve from `tokens/multi` as one synthetic pool. Coarser (no per-pair check)
-   and labelled as such; it exists so a third of the wallet cannot silently disappear
-   from the headline.
-3. **Excluded** — positions with no price, no dollar-paying pool, or two disagreeing
-   CoinGecko price sources. They are counted in `headline.coverage.excluded_*` and
-   excluded from *both* sides of the comparison. Missing evidence is never displayed as
-   a 100 % loss.
+1. **Deep tier** — the largest `ANALYZE_MAX` (12) holdings: pools, pair checks, safety
+   data and live quotes at 25/50/100 %.
+2. **Pool tier** — the next `POOLS_CHECK_MAX` (36): a pair-aware pool estimate with
+   ladder, no safety fields and no quotes.
+3. **Not estimated** — everything beyond those tiers and every position with no price,
+   no dollar-paying pool, or two disagreeing CoinGecko price sources. These are counted
+   in `headline.coverage` (`excluded_count`, `excluded_nominal_usd`, `unpriced_count`)
+   and named in the headline sentence. They are excluded from *both* sides of the
+   comparison: missing evidence is never displayed as a 100 % loss, and a guessed tail
+   never inflates the exit total.
 
 ### Pathological wallets
 
@@ -76,24 +76,24 @@ report says how many positions were skipped instead of silently dropping them.
 
 For each analysed holding:
 
-1. Keep up to three usable pools (deepest first) that pay out in a stablecoin or SOL.
+1. Keep up to three usable pools (deepest first) that pay out in a stablecoin or SOL and
+   quote a price within 50 % of the token's market price.
 2. Token-side reserve ≈ `reserve_in_usd / 2 / price`.
-3. Sell in hops: each hop takes ≤ 30 % of the pool's *current* token-side reserve,
-   applies the 30 bps fee, trades on `out = Q·x / (R+x)`, then updates the pool's
-   reserves (`R += x`, `Q -= out`).
-4. Repeat (≤ 40 hops) until the position is sold or the pool has no quote currency
-   left; leftovers are reported as unsold.
-5. Prefer Jupiter quotes for all three ladder rungs when they exist; otherwise the pool
-   model prices all three, so a rung can never show a bigger return than a larger rung.
-
-The hop loop is what makes a very large position honest: the model does not stop at an
-arbitrary size, it keeps trading down the curve until the market runs out of dollars.
+3. Solve the sale exactly on the constant-product curves. For a pool with reserves
+   (R tokens, Q dollars) the marginal price after paying x tokens is
+   `Q·R·f / (R + f·x)²`; setting every pool to the same marginal λ gives
+   `x_i = (√(Q_i·R_i·f/λ) − R_i) / f`, and λ is found by bisection so that Σx_i equals
+   the position. No hop limit, no capacity cap: a very large order keeps pushing λ down
+   until the pools approach their total quote reserve.
+4. Prefer Jupiter quotes per ladder rung where they exist; otherwise use the pool model
+   for that rung. Rungs are clipped so a partial sale never claims more than a larger one.
 
 ### Refusals
 
 | Situation | Behaviour |
 |---|---|
 | Pool pays out in another speculative token | Not counted as a dollar exit; reason `non_usd_pool` when it dominates |
+| Pool price > 50 % away from the market price | Pool ignored (stale or fake depth) |
 | Batch price vs pool price differ by > 50 % | Row is `unknown` (`price_disagreement`), excluded from both totals |
 | Pool model returns zero for a priced holding | Row is `unknown`, not `$0` |
 | No price anywhere | `unpriced`, excluded from both totals |

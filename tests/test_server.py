@@ -9,7 +9,7 @@ class ServerTests(unittest.TestCase):
         response=self.client.get('/api/health')
         self.assertEqual(response.status_code,200)
         body=response.get_json()
-        self.assertTrue(body['ok']);self.assertEqual(body['service'],'realexit');self.assertEqual(body['version'],'0.3.0')
+        self.assertTrue(body['ok']);self.assertEqual(body['service'],'realexit');self.assertEqual(body['version'],'0.4.0')
         self.assertIn('hits',body['cache'])
     def test_bad_wallet_is_contract_error(self):
         response=self.client.get('/api/report?wallet=not-a-wallet')

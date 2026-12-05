@@ -28,8 +28,9 @@ class QuoteAssetTests(unittest.TestCase):
         self.assertEqual(quote_asset({"name": "BONK"}), "unknown")
         self.assertTrue(counts_as_usd({"name": "BONK"}))
 
-    def test_aggregate_pool_is_marked_not_guessed(self):
-        self.assertEqual(quote_asset({"name": "Aggregate pools", "aggregate": True}), "aggregate")
+    def test_a_pool_without_pair_information_is_counted_but_flagged_unknown(self):
+        self.assertEqual(quote_asset({"name": "Mystery pool"}), "unknown")
+        self.assertTrue(counts_as_usd({"name": "Mystery pool"}))
 
 
 class ExitMathTests(unittest.TestCase):
@@ -52,15 +53,22 @@ class ExitMathTests(unittest.TestCase):
         result = realise(1_000_000, [deep])
         self.assertGreater(haircut(1_000_000, result["out_usd"]), 99)
 
-    def test_hops_update_reserves_so_a_larger_sale_earns_less_per_token(self):
+    def test_a_larger_sale_earns_less_per_token_on_the_same_curve(self):
         single = pool(reserve=100_000, price=1, volume=50_000)
         small = realise(1_000, [single])
         large = realise(80_000, [single])
         self.assertLess(small["impact_pct"], large["impact_pct"])
-        # A larger sale earns less per token, because later hops trade deeper
-        # into the same curve.
         self.assertGreater(small["out_usd"] / 1_000, large["out_usd"] / 80_000)
-        self.assertGreater(large["rounds"], 1)
+        self.assertEqual(large["unsold_tokens"], 0)
+
+    def test_the_whole_pool_quote_reserve_is_reachable_in_the_limit(self):
+        # $200k of depth is ~$100k of quote currency; selling 100x the token
+        # reserve must approach that ceiling, not a fraction of it chosen by a
+        # hop limit.
+        deep = pool(reserve=200_000, price=1, volume=50_000)
+        huge = realise(50_000_000, [deep])
+        self.assertGreater(huge["out_usd"], 99_000)
+        self.assertLessEqual(huge["out_usd"], 100_000)
 
     def test_sells_through_the_deepest_three_pools(self):
         pools = [pool(name=str(i), reserve=10_000 - i * 1_000, price=1) for i in range(4)]
@@ -95,6 +103,13 @@ class PoolSelectionTests(unittest.TestCase):
     def test_a_zero_price_pool_is_never_selected(self):
         self.assertEqual(select_pools([pool(price=0)]), [])
 
+    def test_a_pool_quoting_far_off_the_market_price_is_ignored(self):
+        sane = pool(name="sane", reserve=20_000, price=1.2)
+        crazy = pool(name="crazy", reserve=1_000, price=40.0)
+        chosen = select_pools([crazy, sane], reference_price=1.0)
+        self.assertEqual([p["name"] for p in chosen], ["sane"])
+        self.assertEqual(len(select_pools([crazy, sane])), 2)
+
 
 class LadderTests(unittest.TestCase):
     def test_ladder_haircut_increases_with_sell_size(self):
@@ -111,9 +126,10 @@ class LadderTests(unittest.TestCase):
         self.assertEqual([row["out_usd"] for row in legs], [250, 480, 900])
         self.assertTrue(all(row["method"] == "router" for row in legs))
 
-    def test_partial_quotes_fall_back_to_one_consistent_method(self):
+    def test_each_rung_uses_the_best_evidence_and_says_which(self):
         legs = ladder(1_000, 1, [pool()], {100: {"out_usd": 900}})
-        self.assertTrue(all(row["method"] == "pool-model" for row in legs))
+        self.assertEqual([row["method"] for row in legs], ["pool-model", "pool-model", "router"])
+        self.assertEqual(legs[-1]["out_usd"], 900)
 
     def test_a_partial_rung_never_returns_more_than_a_larger_one(self):
         # 100% is priced by a live route that is far worse than the pool model's
@@ -141,10 +157,12 @@ class VerdictAndReasonTests(unittest.TestCase):
         self.assertEqual([reason["code"] for reason in empty], ["no_pool"])
         self.assertIn("stablecoin", empty[0]["text"])
         thin = [pool(reserve=4_000, volume=100)]
-        codes = {reason["code"] for reason in reasons(thin, {"mint_authority": True, "top10_pct": 80}, 0, True)}
-        self.assertTrue({"thin_pool", "single_pool", "low_volume", "mint_authority", "top10_concentration"} <= codes)
-        self.assertNotIn("router_missing", codes)
-        self.assertIn("router_missing", {reason["code"] for reason in reasons(thin, {}, 0, False)})
+        modelled = {reason["code"] for reason in reasons(thin, {"mint_authority": True, "top10_pct": 80}, 0, False)}
+        self.assertTrue({"thin_pool", "single_pool", "low_volume", "mint_authority", "top10_concentration", "router_missing"} <= modelled)
+        routed = {reason["code"] for reason in reasons(thin, {"mint_authority": True}, 0, True)}
+        self.assertNotIn("router_missing", routed)
+        # A live route means the pool volume is not the last word on liquidity.
+        self.assertNotIn("low_volume", routed)
 
     def test_ignored_non_usd_pools_are_explained(self):
         codes = {reason["code"] for reason in reasons([pool()], {}, 0, True, ignored_pools=2)}

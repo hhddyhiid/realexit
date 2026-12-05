@@ -10,38 +10,39 @@ below existed. Everything that runs today was written inside the window.
 |---|---|---|
 | Layout | one flat `engine.py`, one 97-line page | `realexit/` package (`config`, `http`, `cache`, `solana`, `coingecko`, `exit_model`, `report`, `demo`) |
 | Prices | per-token pool calls only | one batched `tokens/multi` call per 25 mints for the whole bag, with `simple/price` fallback |
-| Exit estimate | single-pass pool model with a hard capacity cap | hop-by-hop constant-product simulation that updates reserves each hop and keeps trading until the pools run out |
-| Pair hygiene | none | pools that pay out in another speculative token are not counted as a dollar exit |
+| Exit estimate | single-pass pool model with a hard capacity cap | exact constant-product split across the chosen pools (marginal price equalised, λ by bisection), no hop limit |
+| Pair hygiene | none | pools that pay out in another speculative token are not counted as a dollar exit; pools far off the market price are ignored |
 | Price hygiene | none | ignore pools above $1 bn TVL; refuse an estimate when the two CoinGecko price sources disagree by > 50 % |
-| Coverage | headline summarised the analysed rows only | headline = analysed rows + aggregate estimate for every remaining priced position + explicit excluded bucket |
-| Live quotes | one quote per token | quotes at 25 / 50 / 100 % so the ladder is three executable prices |
+| Coverage | headline summarised the analysed rows only | two analysis tiers plus an explicit, disclosed “not estimated” bucket; the headline sentence states what was left out |
+| Live quotes | one quote per token | quotes at 25 / 50 / 100 %, each ladder rung records whether it is a live route or a model |
 | Balances | SPL + Token-2022 | same, plus native SOL as a row; 346-token wallet still answers in ~4 s |
-| Verdicts | verdict only | verdict + plain-language `reasons[]` (`thin_pool`, `single_pool`, `young_pool`, `dead_market`, `non_usd_pool`, `price_disagreement`, `unsold_leftover`, `mint_authority`, …) |
-| UI | table with mint prefixes | hero with two numbers, per-token cards, haircut bar, verdict pill, reason line, expandable pool/safety/ladder detail, tail row, aggregate-coverage notice, wallet connect, deep link, loading/empty/error states, mobile layout |
-| Tests | 5 math tests | 45 offline tests: math, hops, pair rules, ladder, parsers, report assembly, coverage, routes |
-| Ops | none | SQLite + memory cache, RPC rotation, retries, `/api/health`, `ops/verify_live.py`, `ops/calibrate.py`, CI workflow |
+| Verdicts | verdict only | verdict + plain-language `reasons[]` (`thin_pool`, `single_pool`, `young_pool`, `dead_market`, `non_usd_pool`, `price_disagreement`, `mint_authority`, …) |
+| UI | table with mint prefixes | hero with two numbers and a coverage sentence, per-token cards, haircut bar, verdict pill, reason line, expandable pool/safety/ladder detail, wallet connect, deep link, loading/empty/error states, mobile layout |
+| Tests | 5 math tests | 47 offline tests: math, exact split, pair and price hygiene, ladder, parsers, report assembly, coverage, routes |
+| Ops | none | SQLite + memory cache, RPC rotation, retries, `/api/health` with build id, `ops/verify_live.py`, `ops/calibrate.py`, CI workflow (add `.github/workflows/tests.yml` with a token that has workflow scope) |
 
 ## Tests
 
 ```
 $ python3 -m unittest discover -s tests -v
-Ran 45 tests in 0.13s
+Ran 47 tests in 0.13s
 
 OK
 ```
 
 No network, no API key, no wallet: every upstream is injected or recorded.
 
-## Live checks (real data, 2026-12-05 23:40 UTC+8)
+## Live checks (real data, 2026-12-06 00:05 UTC+8)
 
 | Wallet | Tokens | Headline | Time |
 |---|---|---|---|
-| `C8kCG…TyzZ` (memecoin bag) | 31 | $2,586 → $2,355 (−9.0 %) | 1.3 s |
-| `8X8ZV…xYW6` (dust drawer) | 173 | $732 → $716 (−2.2 %), 66 tokens with no price | 2.6 s |
-| `9DrvZ…DWpmo` (fund-sized) | 346 | $407.7 M → $62.5 M (−84.7 %) | 3.4 s |
+| `C8kCG…TyzZ` (memecoin bag) | 31 | $2,490 → $2,306 (−7.4 %) | 0.6 s |
+| `8X8ZV…xYW6` (dust drawer) | 174 | $458 → $449 (−2.0 %), 66 tokens with no price, 77 positions disclosed as not estimated | 3.0 s |
+| `9DrvZ…DWpmo` (fund-sized) | 346 | $383.9 M → $62.8 M (−83.7 %) | 3.8 s |
 
 Full report JSON: `GET /api/report?wallet=…` on https://sol.amerb.com, or
-`python3 ops/verify_live.py --json evidence.json`.
+`python3 ops/verify_live.py --json evidence.json`. Each report carries the service
+`build` id so an evidence file can be reconciled with the code that produced it.
 
 A pathological address that owns 4,869 token accounts (the system program's renounced
 token accounts) answers in ~5 s because pricing is capped at 400 balances and the batch
@@ -53,7 +54,7 @@ lookups run four at a time; before that cap it took 113 s.
   slightly better than reality.
 - A position larger than its pools is reported as “the pools run out”, not as a
   multi-day exit schedule.
-- When Jupiter refuses a very large amount, the row says `pool-model` and the ladder is
-  a model estimate; liquidity-aware sizing is the next step.
-- The aggregate tail uses a token's total reserve without per-pair checks, and is
-  labelled as coarser for that reason.
+- Only the largest 48 positions are checked at pool level per request; the rest are
+  disclosed rather than guessed. A background job that warms a whole wallet is next.
+- The pool model is conservative at size relative to Jupiter (see calibration), which is
+  why a router quote wins whenever one exists.

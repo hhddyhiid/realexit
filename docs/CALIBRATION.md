@@ -3,9 +3,8 @@
 Measured 2026-12-05 23:5x UTC+8 with `ops/calibrate.py`. Method: for one sell size,
 compare
 
-- **pool model** — hop-by-hop constant product across up to three usable CoinGecko
-  pools, 30 bps fee, at most 30 % of a pool's current token-side reserve per hop, 40 hops
-  maximum (`realexit/exit_model.py`), and
+- **pool model** — exact constant-product split across up to three usable CoinGecko
+  pools (marginal price equalised, λ by bisection, 30 bps fee, no hop limit), and
 - **router** — Jupiter lite `quote` for the same exact raw amount into USDC.
 
 Amounts use the token's real decimals from the chain / GeckoTerminal metadata (a
@@ -31,7 +30,8 @@ decimals guess makes every later number meaningless — one test token is 9, not
 
 1. On small sells the model is inside ~1 %, which is good enough to explain depth.
 2. At size the model is **conservative**: it can be 12 % below what a router finds,
-   because a router splits an order across venues and pool types the model does not see.
+   because a router splits an order across venues and pool types the model does not see
+   (and across more than three pools).
 3. So `realizable_usd` uses the **live router quote** when quotes exist for all three
    ladder sizes and falls back to the pool model only when they do not
    (`method` = `router` / `pool-model` per row, `mixed` in the headline). The pool data
