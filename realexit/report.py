@@ -229,11 +229,12 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         mint = item["mint"]
         pools, risk, deep_check = analysed.get(mint, ([], {}, True))
         all_pools = pools
+        price = item.get("price_usd")
+        nominal = item.get("nominal_usd")
+        # Filter against this row's own price, never a leftover from another row.
         pools = select_pools(pools, 3, reference_price=price)
         if not pools and all_pools:
             pools = sorted(all_pools, key=lambda p: p.get("reserve_usd") or 0, reverse=True)[:1]
-        price = item.get("price_usd")
-        nominal = item.get("nominal_usd")
         quote_sizes = quotes.get(mint) or {}
         # The batch price and the pool's own price are two independent CoinGecko
         # reads. When they disagree by more than half, the token's price is not
@@ -257,6 +258,19 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         top_quote = quote_sizes.get(100)
         real = legs[-1]["out_usd"]
         method = legs[-1]["method"]
+        if real is not None and nominal is not None and real > nominal:
+            # A venue cannot pay more than the token's market value; where the
+            # data says otherwise, one of the two prices is stale. Never print a
+            # "forced sale gain": value the exit at the lower of the two.
+            real = nominal
+            legs[-1]["out_usd"] = _round(nominal)
+            legs[-1]["haircut_pct"] = 0.0
+            legs[-1]["clipped"] = True
+            for leg in legs[:-1]:
+                if leg["out_usd"] is not None and leg["out_usd"] > legs[-1]["out_usd"]:
+                    leg["out_usd"] = legs[-1]["out_usd"]
+                    leg["haircut_pct"] = _display_haircut(leg["nominal_usd"], leg["out_usd"])
+                    leg["clipped"] = True
         if real is not None and real <= 0 and not top_quote:
             # A pool that can pay nothing is indistinguishable from no market;
             # printing "$0" would be a claim the data does not support.
@@ -311,7 +325,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
     method = "mixed" if len(methods) > 1 else next(iter(methods), "pool-model")
     unpriced_total = len(unpriced_rows) + len(rest_unpriced)
     if nominal_total > 0:
-        sentence = (f"Your wallet shows ${nominal_total:,.0f} across the holdings we could price. "
+        sentence = (f"Your wallet shows ${nominal_total:,.0f} across the holdings we could estimate. "
                     f"Today you could get about ${real_total:,.0f}. ${haircut_total:,.0f} of it is paper.")
         if excluded_count:
             sentence += (f" Another {excluded_count} position(s) worth ${excluded_nominal:,.0f} could not be estimated."
@@ -330,7 +344,8 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                      "method": method, "coverage": {
                          "estimated": len(estimated), "deep": len(deep), "pools_checked": len(pooled),
                          "excluded_count": excluded_count, "excluded_nominal_usd": _round(excluded_nominal),
-                         "unpriced_count": unpriced_total}},
+                         "unpriced_count": unpriced_total,
+                         "skipped": total_accounts - len(balances)}},
         "token_count": total_accounts, "analyzed_count": len(deep), "pools_checked_count": len(pooled),
         "truncated": truncated,
         "not_estimated": {"count": excluded_count, "nominal_usd": _round(excluded_nominal),

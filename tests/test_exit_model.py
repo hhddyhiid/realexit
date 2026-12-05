@@ -26,11 +26,11 @@ class QuoteAssetTests(unittest.TestCase):
         self.assertEqual(quote_asset({"name": "BONK / SOL"}), "sol")
         self.assertEqual(quote_asset({"name": "BONK / WIF"}), "other")
         self.assertEqual(quote_asset({"name": "BONK"}), "unknown")
-        self.assertTrue(counts_as_usd({"name": "BONK"}))
+        self.assertFalse(counts_as_usd({"name": "BONK"}))  # fail closed on an unknown counterparty
 
-    def test_a_pool_without_pair_information_is_counted_but_flagged_unknown(self):
+    def test_a_pool_without_pair_information_is_not_counted(self):
         self.assertEqual(quote_asset({"name": "Mystery pool"}), "unknown")
-        self.assertTrue(counts_as_usd({"name": "Mystery pool"}))
+        self.assertFalse(counts_as_usd({"name": "Mystery pool"}))
 
 
 class ExitMathTests(unittest.TestCase):

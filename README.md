@@ -19,19 +19,19 @@ A portfolio screen multiplies your balance by the last traded price. That price 
 
 RealExit answers one question in a few seconds: **if this wallet tried to exit today, how much money would actually come out, and why is the rest stuck on the screen?**
 
-Three real wallets, measured live on 2026-12-06 00:05 UTC+8 (numbers move with the market; reproduce them with `ops/verify_live.py`):
+Three real wallets, measured live on 2026-12-06 00:20 UTC+8 with the run saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (numbers move with the market; reproduce them with `ops/verify_live.py`):
 
 | Demo wallet | Holdings | Screen value | Realistic exit today | Gap | Response |
 |---|---|---|---|---|---|
-| A memecoin bag `C8kCG…TyzZ` | 31 tokens | $2,490 | $2,306 | **−7.4 %** | 0.6 s |
-| The dust drawer `8X8ZV…xYW6` | 174 tokens | $458 | $449 | −2.0 % (66 tokens have no price at all, 77 positions are disclosed as not estimated) | 3.0 s |
-| A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$383,912,044** | **$62,758,148** | **−83.7 %** | 3.8 s |
+| A memecoin bag `C8kCG…TyzZ` | 31 tokens | $2,486 | $2,292 | **−7.8 %** | 0.7 s |
+| The dust drawer `8X8ZV…xYW6` | 174 tokens | $552 | $529 | −4.1 % (66 tokens have no price at all, 70 positions are disclosed as not estimated) | 0.7 s |
+| A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$406,537,008** | **$65,095,710** | **−84.0 %** | 0.7 s |
 
-The third row is the product in one line: the wallet screen shows $384 M, and $321 M of it cannot leave today — one dSOL position alone accounts for $117 M of the haircut.
+The third row is the product in one line: the wallet screen shows $407 M, and $341 M of it cannot leave today — one dSOL position alone accounts for $117 M of the haircut.
 
 ## What a report contains
 
-- **Two headline numbers, matched** — the same positions on both sides: *“Your wallet shows $383,912,044 across the holdings we could price. Today you could get about $62,758,148. $321,153,896 of it is paper.”*
+- **Two headline numbers, matched** — the same positions on both sides: *“Your wallet shows $406,537,008 across the holdings we could estimate. Today you could get about $65,095,710. $341,441,298 of it is paper. Another 58 position(s) worth $6,091,527 could not be estimated.”*
 - **A coverage sentence, always** — how many positions could not be estimated and how much they are worth, in the headline itself.
 - **A row per holding** — haircut bar, verdict (`liquid` / `thin` / `trapped` / `no market` / `unknown`), one-line reason in plain language, and the method actually used (`router` = live Jupiter quote, `pool-model` = depth model).
 - **Expandable detail per token** — deepest pool name, TVL, 24 h volume, pool age, mint and freeze authority, top-10 holder share, holder count, and the sell ladder with the modeled output for 25 %, 50 % and 100 % of the position.
@@ -137,6 +137,13 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # optional: add a CoinGecko Analyst/Pro key
 python3 server.py             # http://localhost:8080
+```
+
+Or with Docker:
+
+```bash
+docker build -t realexit .
+docker run --rm -p 8080:8080 --env-file .env realexit
 ```
 
 Without a key the app still runs: prices and pools fall back to GeckoTerminal's public API (symbols may read `UNKNOWN` and the public endpoint is rate-limited). With a key, every endpoint above is used.

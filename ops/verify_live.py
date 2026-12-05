@@ -78,6 +78,10 @@ def check_report(report: dict, wallet: str) -> list[str]:
             problems.append(f"headline haircut {headline['haircut_pct']} != {expected:.1f}")
     if coverage.get("estimated") != len(estimated):
         problems.append(f"coverage.estimated {coverage.get('estimated')} != {len(estimated)} estimated rows")
+    buckets = (coverage.get("estimated") or 0) + (coverage.get("excluded_count") or 0) + \
+        (coverage.get("unpriced_count") or 0) + (coverage.get("skipped") or 0)
+    if report.get("token_count") is not None and buckets != report["token_count"]:
+        problems.append(f"coverage buckets sum to {buckets}, token_count is {report['token_count']}")
     unpriced_rows = [row for row in rows if row.get("price_usd") is None]
     excluded_rows = [row for row in rows if row.get("realizable_usd") is None and row.get("price_usd") is not None]
     excluded_nominal = sum(row.get("nominal_usd") or 0 for row in excluded_rows) + (not_estimated.get("nominal_usd") or 0)
@@ -103,6 +107,8 @@ def check_report(report: dict, wallet: str) -> list[str]:
             expected = max(0.0, (1 - real / nominal) * 100)
             if row.get("haircut_pct") is not None and abs(row["haircut_pct"] - expected) > 0.2:
                 problems.append(f"{symbol}: haircut {row['haircut_pct']} != {expected:.1f}")
+        if real is not None and nominal and real > nominal * 1.005:
+            problems.append(f"{symbol}: exit {real} exceeds the screen value {nominal}")
         if row.get("mint") == USDC_MINT and real is not None and nominal:
             if not close(real, nominal, 0.001):
                 problems.append(f"{symbol}: USDC exit {real} should be 1:1 with {nominal}")
@@ -138,7 +144,7 @@ def main() -> int:
     base = args.base.rstrip("/")
     failures: list[str] = []
     evidence = {"base": base, "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "wallets": []}
+                "service": None, "wallets": []}
 
     try:
         _, health = get(f"{base}/api/health")
@@ -147,6 +153,7 @@ def main() -> int:
         return 1
     print(f"health   ok={health.get('ok')} version={health.get('version')} "
           f"coingecko_key={health.get('coingecko_key')} cache={health.get('cache')}")
+    evidence["service"] = health
     if health.get("ok") is not True or health.get("service") != "realexit":
         failures.append("health contract is not ok")
 

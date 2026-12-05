@@ -44,10 +44,10 @@ def quote_asset(pool: dict) -> str:
 
 
 def counts_as_usd(pool: dict) -> bool:
-    # "unknown" (no pair information at all) is counted at face value rather than
-    # hiding a real market; both pool parsers fill the quote side when the API
-    # provides it, so this only affects hand-built or partial records.
-    return quote_asset(pool) in {"stable", "sol", "unknown"}
+    # Fail closed: a payout asset we cannot identify is not cash. Both pool
+    # parsers fill the quote side from the API's pair relationships, so unknown
+    # only happens for partial records, and guessing there invents dollars.
+    return quote_asset(pool) in {"stable", "sol"}
 
 
 def exit_into_pool(amount: float, pool: dict, fee_bps: int = FEE_BPS) -> dict:
@@ -204,6 +204,7 @@ def ladder(amount, price, pools, quote_sizes=None):
         if small["out_usd"] is not None and big["out_usd"] is not None and small["out_usd"] > big["out_usd"]:
             small["out_usd"] = big["out_usd"]
             small["haircut_pct"] = haircut(small["nominal_usd"], small["out_usd"])
+            small["clipped"] = True
     return legs
 
 

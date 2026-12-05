@@ -36,9 +36,9 @@ No network, no API key, no wallet: every upstream is injected or recorded.
 
 | Wallet | Tokens | Headline | Time |
 |---|---|---|---|
-| `C8kCG…TyzZ` (memecoin bag) | 31 | $2,490 → $2,306 (−7.4 %) | 0.6 s |
-| `8X8ZV…xYW6` (dust drawer) | 174 | $458 → $449 (−2.0 %), 66 tokens with no price, 77 positions disclosed as not estimated | 3.0 s |
-| `9DrvZ…DWpmo` (fund-sized) | 346 | $383.9 M → $62.8 M (−83.7 %) | 3.8 s |
+| `C8kCG…TyzZ` (memecoin bag) | 31 | $2,486 → $2,295 (−7.7 %) | 4.1 s |
+| `8X8ZV…xYW6` (dust drawer) | 174 | $552 → $529 (−4.1 %), 66 tokens with no price, 70 positions disclosed as not estimated | 4.1 s |
+| `9DrvZ…DWpmo` (fund-sized) | 346 | $406.5 M → $63.4 M (−84.4 %) | 5.5 s |
 
 Full report JSON: `GET /api/report?wallet=…` on https://sol.amerb.com, or
 `python3 ops/verify_live.py --json evidence.json`. Each report carries the service
