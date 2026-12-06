@@ -9,12 +9,22 @@ import time
 from pathlib import Path
 
 
+_instances = 0
+_instances_lock = threading.Lock()
+
+
 class TtlCache:
     def __init__(self, path: str | Path = ":memory:", clock=time.time):
         self.path, self.clock = str(path), clock
         self.uri = self.path == ":memory:"
         if self.uri:
-            self.path = f"file:realexit-{id(self)}?mode=memory&cache=shared"
+            # A counter, not id(self): CPython reuses ids, and a reused id would
+            # silently share one in-memory cache between two "independent"
+            # instances (it made a test read another test's cached quotes).
+            global _instances
+            with _instances_lock:
+                _instances += 1
+                self.path = f"file:realexit-{_instances}?mode=memory&cache=shared"
         self.lock = threading.RLock()
         self.memory: dict[str, tuple[float, object]] = {}
         self.hits = self.misses = 0

@@ -20,24 +20,26 @@ A portfolio screen multiplies your balance by the last traded price. That price 
 
 RealExit answers one question in a few seconds: **if this wallet tried to exit today, how much money would actually come out, and why is the rest stuck on the screen?**
 
-Three real wallets, measured live on 2026-12-06 01:26 UTC (09:26 HKT) against build `0.5.0-2026-12-06-calibration`, saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (numbers move with the market; reproduce with `ops/verify_live.py`):
+Three real wallets, measured live on 2026-12-06 01:39 UTC (09:39 HKT) against build `0.5.2-2026-12-06-calibration`, saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (reproduce with `ops/verify_live.py`):
 
 | Demo wallet | Holdings | Screen value | Realistic exit today | Gap | Response |
 |---|---|---|---|---|---|
-| A memecoin bag `C8kCG…TyzZ` | 32 tokens | $2,557 | $2,429 | **−5.0 %** | 3.0 s (1 s warm) |
-| The dust drawer `8X8ZV…xYW6` | 175 tokens | $541 | $522 | −3.5 % (65 tokens have no price, 73 positions disclosed as not estimated) | 4.1 s (0.9 s warm) |
-| A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$417,735,750** | **$83,766,223** | **−79.9 %** | 5.4 s (1.1 s warm) |
+| A memecoin bag `C8kCG…TyzZ` | 32 tokens | $2,517 | $2,435 | **−3.2 %** | 1.5 s (1 s warm) |
+| The dust drawer `8X8ZV…xYW6` | 175 tokens | $486 | $479 | −1.6 % (65 tokens have no price, 80 positions disclosed as not estimated) | 3.0 s (0.9 s warm) |
+| A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$378,614,309** | **$86,782,960** | **−77.1 %** | 4.0 s (1.1 s warm) |
 
-The third row is the product in one line: the wallet screen shows $418 M, and our best executable evidence says $84 M can come out today — one dSOL position ($116.7 M) accounts for $112.7 M of the difference.
+The third row is the product in one line: the wallet screen shows $379 M, and our best executable evidence says $87 M can come out today. The dSOL position alone ($116.7 M on screen) is worth about **$6–11 M** — the best quote we could get at any size (a $5.8 M sale quotes $5.75 M, a $10 M sale quoted $9.78 M in the run below), never the collapsed quote for selling all of it ($85 k).
+
+**The exit number moves with live routing, and we say so.** Two checks minutes apart on that same wallet returned $87 M and $92 M, because Jupiter's routes and prices change between them. Every report stamps its check time, every position names the size it was valued at, and `/validation` keeps the quote timestamps. A single number is a snapshot, not a promise.
 
 ## What a report contains
 
-- **Two headline numbers, matched** — the same positions on both sides: *“Your wallet shows $417,735,750 across the holdings we could estimate. Today you could get about $83,766,223. $333,969,527 of it is paper. Another 61 position(s) worth $6,393,466 could not be estimated.”*
+- **Two headline numbers, matched** — the same positions on both sides: *“Your wallet shows $378,614,309 across the holdings we could estimate. Today you could get about $86,782,960. $291,831,349 of it is paper. Another 67 position(s) worth $45,957,543 could not be estimated.”*
 - **A coverage sentence, always** — how many positions could not be estimated and how much they are worth, in the headline itself.
 - **A row per holding** — haircut bar, verdict (`liquid` / `thin` / `trapped` / `no market` / `unknown`), a badge when the router stops filling at a certain size, a badge when the screen price itself looks stale, one-line reasons in plain language, and the method actually used (`router` = live Jupiter quote, `pool-model` = depth model).
 - **Expandable detail per token** — deepest pool name, TVL, 24 h volume, pool age, mint and freeze authority, top-10 holder share, which price the value used, what a small live sale implies per token, and the sell ladder with the modelled output for 25 %, 50 % and 100 % of the position.
 - **Honest gaps** — a token with no usable price, no dollar-paying pool, or two CoinGecko price sources that disagree by more than half is reported as *unknown* and left out of both totals, never counted as zero.
-- **Honest ceilings** — if the router quotes more for a 25 % sale than for the whole position, the position is valued at the best quote observed and the row says *“route stops at 25 %”*. The extra tokens are not worthless; there is simply no executable route for them at this moment.
+- **Honest ceilings** — the position is valued at the best quote observed at **any** size (5 %, 10 %, 25 %, 50 %, 100 %), because a whale position is worth what its best executable sale returns, not what a collapsed full-size quote returns. When that best sale is smaller than the position, the row says *“route stops at 10 %”* and the ladder shows which rung produced the number. The extra tokens are not worthless; there is simply no executable route for them at this moment.
 - **A linkable report** — the address lives in the URL (`?wallet=…`), and if a Solana wallet extension is installed the page offers **Connect wallet** instead of making you copy an address.
 - **Mobile layout** — the same report at 390 px with no horizontal scrolling.
 
@@ -53,13 +55,15 @@ The third row is the product in one line: the wallet screen shows $418 M, and ou
 
 The headline uses a live Jupiter quote where one exists, so the pool model is not the number most users see — but it still drives the price, the depth story, the verdicts and every explanation. So it is measured, not asserted: `ops/calibrate_big.py` sells a real wallet's dSOL, dfdvSOL and JitoSOL positions at **1 %, 5 %, 10 %, 25 %, 50 % and 100 % of the position plus $1 k / $10 k / $100 k / $1 M / $10 M anchors**, computes the pool model on the CoinGecko snapshot, and asks Jupiter for the same raw amount at the same moment. mSOL, hSOL, jupSOL and BONK run as controls where a live pool exists.
 
-Last run: **53 sizes, 52 live quotes, 1 recorded route failure, 19 sizes where the model declined to publish, 8 non-monotonic quote pairs** (`docs/evidence/calibration-latest.json`, rendered at `/validation`).
+Last run: **53 sizes, 52 live quotes, 1 recorded route failure, 20 sizes where the model declined to publish, 7 non-monotonic quote pairs** (`docs/evidence/calibration-latest.json`, rendered at `/validation`).
 
-| Size band | Model error vs live quote, median / worst | Sizes | Tokens |
+| Size band | Model error, median / worst | Market-priced rows only | Sizes |
 |---|---|---:|---:|
-| ≤ $10 k | **1.9 %** / 91.3 % | 7 | 7 |
-| $10 k – $1 M | 11.2 % / 87.6 % | 13 | 6 |
-| > $1 M | 68.5 % / 410.9 % | 14 | 5 |
+| ≤ $10 k | 1.6 % / 76.9 % | **0.6 % / 1.9 %** | 6 |
+| $10 k – $1 M | 11.0 % / 87.6 % | 6.9 % / 62.5 % | 13 |
+| > $1 M | 68.1 % / 410.9 % | 68.1 % / 410.9 % | 14 |
+
+“Market-priced rows” keeps only the 30 rows whose reference price came from the CoinGecko market feed. A row priced off a dead pool cannot judge the model — dfdvSOL has no market price at all and its pool quotes **2×** the price a live sale implies.
 
 | | |
 |---|---|
@@ -67,11 +71,11 @@ Last run: **53 sizes, 52 live quotes, 1 recorded route failure, 19 sizes where t
 
 What the numbers say, in the order that matters:
 
-1. **Under $10 k the model is a model.** Median error 1.9 % against the live route — it is a fair explanation of depth for the long tail it was built for.
+1. **Under $10 k the model is a model.** On tokens with a market price the median error is **0.6 %** and the worst is **1.9 %** across five tokens — it is a fair explanation of depth for the long tail it was built for.
 2. **At size it is conservative, and the reason is visible in the data.** CoinGecko lists DEX pools; Jupiter also routes through staking and perp liquidity (Sanctum, Perps) that is not a pool at all. On a $1 M JitoSOL sale the model says $721 k where the route says $997 k (−27.7 %).
-3. **Where the model cannot see a live pool it refuses instead of inventing one.** dSOL's deepest pools ($613,894) are frozen at a 2025 SOL price, 2.5× today's market, so they are rejected; the model declined on 10 of its 11 sizes rather than print a number built on dust.
-4. **The screen price can be wrong too, not only the exit.** A live $1,000 dfdvSOL sale implies **$64.41** per token while the screen price is **$132.15** (−51.3 %) — the token has no market price and its pool has not traded in 24 h. The product runs that probe on every row and flags it.
-5. **Whale sizes break the route itself.** Above roughly $10 M the quotes stop being monotonic: dSOL quoted **$4,081,169 for a 25 % sale** and **$85,444 for 100 %**, with 86 % and 99.9 % price impact. That collapse — not a rounding difference — is the real story behind a 79.9 % haircut.
+3. **Where the model cannot see a live pool it refuses instead of inventing one.** dSOL's deepest pools ($613,894) are frozen at a 2025 SOL price, 2.5× today's market, so they are rejected; the only pool with a live price holds **$99** against a $116.7 M position, so the model declined all 11 sizes rather than print a $98 “estimate”. The production report applies the same rule and says *“the pools it can use hold only $99 against a $116,745,014 position”*.
+4. **The screen price can be wrong too, not only the exit.** A live $1,000 dfdvSOL sale implies **$64.50** per token while the screen price is **$132.15** (−51.2 %) — the token has no market price and its pool has not traded in 24 h. The product runs that probe on every row and flags it.
+5. **Whale sizes break the route itself.** The quotes stop being monotonic: dSOL quoted **$4.08 M for a 25 % sale**, **$85 k for 100 %** (99.86 % price impact) and **$9.78 M for a $10 M sale**. That is why the product quotes a size grid instead of the three ladder rungs, and why the dSOL position is valued at $11.3 M rather than at the collapsed full-size quote.
 
 The whole run is re-checkable without a key or a network: every model value is recomputed from the pool snapshot stored in the file, every quote carries its slot and UTC timestamp, and the summary is recomputed from the rows.
 
@@ -112,8 +116,8 @@ CoinGecko attribution appears in the page footer and in the copied summary, as t
 The report is built from chain state, not from a cached portfolio API:
 
 - **Solana JSON-RPC** `getTokenAccountsByOwner` for both the SPL Token program and **Token-2022**, so new-program tokens are included; `getBalance` adds native SOL as its own row. Endpoints rotate on failure (`SOLANA_RPCS`), and a rate-limited RPC returns a clean 429/503 to the UI instead of a stack trace.
-- **Jupiter** (`lite-api.jup.ag/swap/v1/quote`) gives a live, route-aware sell quote for the largest holdings — at all three ladder sizes **plus a $1,000 probe**, so each rung records whether it is an executable price or a model, and the probe checks the screen price itself.
-- **Route collapse is handled explicitly.** When a 100 % quote comes back below a 25 % quote, the ladder carries the best quote forward, the row records `route_limited` and `best_size_pct`, and the UI says “route stops at 25 %”. Before this, the ladder clipped the 25 % quote down to the collapsed 100 % value and understated dSOL by 50×.
+- **Jupiter** (`lite-api.jup.ag/swap/v1/quote`) gives a live, route-aware sell quote for the largest holdings at **5 %, 10 %, 25 %, 50 % and 100 % of the position, plus a $1,000 probe**. Each ladder rung records whether it is an executable price or a model; the probe checks the screen price itself.
+- **Route collapse is handled explicitly.** A position is worth the best quote observed at any size: when a 100 % quote comes back below a smaller sale, the row records `route_limited` and `best_size_pct` and the UI says “route stops at 10 %”. Quoting only the ladder rungs was not enough — dSOL's *ladder* quotes top out at $4.08 M (25 %) while a **$10 M sale quotes $9.78 M**, so the whole position is valued at $11.3 M, not at $4.08 M and certainly not at the $85 k the 100 % quote returned.
 - **Real SPL decimals** are read from the chain — a decimals guess makes every later amount wrong (one test token is 9 decimals, not 6; BONK is 5).
 - **Wallet connect** uses the injected provider (`window.phantom.solana`, `window.solana`, Solflare, Backpack) only to read the public key. No signature, no transaction, and the page works identically with a pasted address.
 
@@ -145,7 +149,8 @@ For each holding:
 2. Estimate the token-side reserve as `reserve_in_usd / 2 / price`.
 3. Solve the sale **exactly** on the constant-product curves: the marginal price is equalised across the chosen pools (`x_i = (√(Q_i·R_i·f/λ) − R_i) / f`, λ by bisection), with a 30 bps fee. There is no hop limit and no arbitrary capacity: a very large order keeps pushing λ down until the pools approach their total quote reserve, and the average price falls accordingly.
 4. Prefer Jupiter's live `outAmount` for each ladder rung where a quote exists; otherwise use the pool model for that rung. Rungs are floored by the best quote seen, never by a collapsed larger one.
-5. The row's exit value is the 100 % rung; when that rung was floored by a smaller sale, the row is marked `route_limited` and the UI explains it.
+5. The row's exit value is the 100 % rung, and that rung is floored by the best quote observed at *any* size (5 / 10 / 25 / 50 / 100 %). When the best sale is smaller than the position, the row is marked `route_limited` with `best_size_pct`, and the UI explains it.
+6. A pool side of the estimate is refused when the usable pools hold less than $1,000, or less than 1 % of the sale — the same rule the calibration uses. The row still appears, with the pool depth in its reason, but it is counted in “could not be estimated” rather than given a dust-pool number.
 
 ### The four questions the model refuses to answer
 
@@ -225,13 +230,14 @@ python3 ops/calibrate_big.py --verify out.json     # offline, no key, no network
 
 Errors are a stable contract: `400 bad_wallet`, `404 wallet_not_found`, `429 rate_limited`, `503 upstream_busy`, `500 internal`, each as `{"ok": false, "error": {"code", "message"}}`.
 
-## What changed in this version (0.5.0)
+## What changed in this version (0.5.2)
 
 - **A reproducible calibration benchmark** for the large positions: `ops/calibrate_big.py` + `docs/CALIBRATION-BIG.md` + `/validation`, 53 sizes, quote slot and timestamp on every row, route failures recorded, error bounds by size band, and an offline verifier.
 - **Route-limited valuation.** A collapsed 100 % quote no longer drags the whole ladder down to its value; the best quote seen is carried forward and disclosed.
 - **A $1,000 probe on every top holding.** It turns “the price might be stale” into a number, and the row flags the token when a live sale disagrees with the screen price by more than 20 %. It is how the app now catches that dfdvSOL's screen value is roughly 2× its real price.
 - **Tighter pool-price hygiene (25 %)** and a stale-pool disclosure, both driven by dSOL's frozen 2025 pools.
-- **A separate `/validation` page** with log-log value-vs-size charts, the full table with routes and timestamps, and the reproduction commands.
+- **A separate `/validation` page** with log-log value-vs-size charts, error bounds by size band (all rows and market-priced rows), the full table with routes and timestamps, and the reproduction commands.
+- **A finer quote grid (5 %, 10 %, 25 %, 50 %, 100 % + a $1,000 probe)** because the best executable sale is not always the largest rung; and the dust-pool refusal is now enforced in production as well as in the benchmark.
 
 ## Limitations we would fix next
 

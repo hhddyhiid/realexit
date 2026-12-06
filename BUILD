@@ -1,1 +1,1 @@
-0.5.0-2026-12-06-calibration
+0.5.2-2026-12-06-calibration

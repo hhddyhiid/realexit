@@ -1,128 +1,128 @@
 {
   "base": "https://sol.amerb.com",
-  "checked_at": "2026-12-06T01:26:13Z",
+  "checked_at": "2026-12-06T01:39:04Z",
   "service": {
-    "build": "0.5.0-2026-12-06-calibration",
+    "ok": true,
+    "service": "realexit",
+    "version": "0.5.2",
+    "build": "0.5.2-2026-12-06-calibration",
+    "coingecko_key": true,
     "cache": {
       "hits": 0,
       "misses": 0
-    },
-    "coingecko_key": true,
-    "ok": true,
-    "service": "realexit",
-    "version": "0.5.0"
+    }
   },
   "wallets": [
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
-      "ms": 3050,
+      "ms": 1468,
       "headline": {
-        "biggest_offender": {
-          "haircut_usd": 65.42,
-          "symbol": "STANK"
-        },
-        "coverage": {
-          "deep": 12,
-          "estimated": 27,
-          "excluded_count": 5,
-          "excluded_nominal_usd": 90.3,
-          "pools_checked": 20,
-          "skipped": 0,
-          "unpriced_count": 0
-        },
-        "haircut_pct": 5.0,
-        "haircut_usd": 128.51,
         "label": "Covered holdings",
+        "nominal_usd": 2517.03,
+        "realizable_usd": 2435.26,
+        "haircut_usd": 81.77,
+        "haircut_pct": 3.2,
+        "sentence": "Your wallet shows $2,517 across the holdings we could estimate. Today you could get about $2,435. $82 of it is paper. Another 9 position(s) worth $91 could not be estimated.",
+        "biggest_offender": {
+          "symbol": "STANK",
+          "haircut_usd": 24.64
+        },
         "method": "mixed",
-        "nominal_usd": 2557.1,
-        "realizable_usd": 2428.59,
-        "sentence": "Your wallet shows $2,557 across the holdings we could estimate. Today you could get about $2,429. $129 of it is paper. Another 5 position(s) worth $90 could not be estimated."
+        "coverage": {
+          "estimated": 23,
+          "deep": 12,
+          "pools_checked": 20,
+          "excluded_count": 9,
+          "excluded_nominal_usd": 90.7,
+          "unpriced_count": 0,
+          "skipped": 0
+        }
       },
       "token_count": 32,
       "coverage": {
+        "estimated": 23,
         "deep": 12,
-        "estimated": 27,
-        "excluded_count": 5,
-        "excluded_nominal_usd": 90.3,
         "pools_checked": 20,
-        "skipped": 0,
-        "unpriced_count": 0
+        "excluded_count": 9,
+        "excluded_nominal_usd": 90.7,
+        "unpriced_count": 0,
+        "skipped": 0
       },
       "incomplete": true,
       "problems": []
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
-      "ms": 4124,
+      "ms": 2963,
       "headline": {
-        "biggest_offender": {
-          "haircut_usd": 7.18,
-          "symbol": "GAY"
-        },
-        "coverage": {
-          "deep": 12,
-          "estimated": 37,
-          "excluded_count": 73,
-          "excluded_nominal_usd": 198.51,
-          "pools_checked": 36,
-          "skipped": 0,
-          "unpriced_count": 65
-        },
-        "haircut_pct": 3.5,
-        "haircut_usd": 18.8,
         "label": "Covered holdings",
+        "nominal_usd": 486.47,
+        "realizable_usd": 478.81,
+        "haircut_usd": 7.66,
+        "haircut_pct": 1.6,
+        "sentence": "Your wallet shows $486 across the holdings we could estimate. Today you could get about $479. $8 of it is paper. Another 81 position(s) worth $254 could not be estimated.",
+        "biggest_offender": {
+          "symbol": "OILINU",
+          "haircut_usd": 1.98
+        },
         "method": "mixed",
-        "nominal_usd": 540.96,
-        "realizable_usd": 522.16,
-        "sentence": "Your wallet shows $541 across the holdings we could estimate. Today you could get about $522. $19 of it is paper. Another 73 position(s) worth $199 could not be estimated."
+        "coverage": {
+          "estimated": 29,
+          "deep": 12,
+          "pools_checked": 36,
+          "excluded_count": 81,
+          "excluded_nominal_usd": 254.32,
+          "unpriced_count": 65,
+          "skipped": 0
+        }
       },
       "token_count": 175,
       "coverage": {
+        "estimated": 29,
         "deep": 12,
-        "estimated": 37,
-        "excluded_count": 73,
-        "excluded_nominal_usd": 198.51,
         "pools_checked": 36,
-        "skipped": 0,
-        "unpriced_count": 65
+        "excluded_count": 81,
+        "excluded_nominal_usd": 254.32,
+        "unpriced_count": 65,
+        "skipped": 0
       },
       "incomplete": true,
       "problems": []
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-      "ms": 5446,
+      "ms": 3954,
       "headline": {
-        "biggest_offender": {
-          "haircut_usd": 112666794.65,
-          "symbol": "dSOL"
-        },
-        "coverage": {
-          "deep": 12,
-          "estimated": 43,
-          "excluded_count": 61,
-          "excluded_nominal_usd": 6393466.44,
-          "pools_checked": 36,
-          "skipped": 0,
-          "unpriced_count": 242
-        },
-        "haircut_pct": 79.9,
-        "haircut_usd": 333969527.22,
         "label": "Covered holdings",
+        "nominal_usd": 378614308.97,
+        "realizable_usd": 86782960.3,
+        "haircut_usd": 291831348.67,
+        "haircut_pct": 77.1,
+        "sentence": "Your wallet shows $378,614,309 across the holdings we could estimate. Today you could get about $86,782,960. $291,831,349 of it is paper. Another 67 position(s) worth $45,957,543 could not be estimated.",
+        "biggest_offender": {
+          "symbol": "dSOL",
+          "haircut_usd": 110965556.18
+        },
         "method": "mixed",
-        "nominal_usd": 417735749.75,
-        "realizable_usd": 83766222.53,
-        "sentence": "Your wallet shows $417,735,750 across the holdings we could estimate. Today you could get about $83,766,223. $333,969,527 of it is paper. Another 61 position(s) worth $6,393,466 could not be estimated."
+        "coverage": {
+          "estimated": 36,
+          "deep": 12,
+          "pools_checked": 36,
+          "excluded_count": 67,
+          "excluded_nominal_usd": 45957543.36,
+          "unpriced_count": 243,
+          "skipped": 0
+        }
       },
       "token_count": 346,
       "coverage": {
+        "estimated": 36,
         "deep": 12,
-        "estimated": 43,
-        "excluded_count": 61,
-        "excluded_nominal_usd": 6393466.44,
         "pools_checked": 36,
-        "skipped": 0,
-        "unpriced_count": 242
+        "excluded_count": 67,
+        "excluded_nominal_usd": 45957543.36,
+        "unpriced_count": 243,
+        "skipped": 0
       },
       "incomplete": true,
       "problems": []

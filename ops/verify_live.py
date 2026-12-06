@@ -139,16 +139,16 @@ def check_report(report: dict, wallet: str) -> list[str]:
         # must be a smaller sale than the whole position.
         if row.get("route_limited"):
             best_pct = row.get("best_size_pct")
-            if best_pct not in (25, 50):
+            if best_pct not in (5, 10, 25, 50):
                 problems.append(f"{symbol}: route_limited with best_size_pct {best_pct!r}")
-            else:
-                best = next((leg for leg in ladder if leg.get("sell_pct") == best_pct), None)
-                if best is None or best.get("out_usd") is None or not close(real, best["out_usd"]):
-                    problems.append(f"{symbol}: route_limited value {real} != best rung {best_pct}%")
-                if best.get("method") != "router" or row.get("method") != "router":
-                    problems.append(f"{symbol}: route_limited without a live route behind it")
-            if not any(leg.get("floored_by_pct") for leg in ladder):
-                problems.append(f"{symbol}: route_limited but no rung records being floored")
+            if row.get("method") != "router":
+                problems.append(f"{symbol}: route_limited without a live route behind it")
+            if not close(real, max(value for value in outs if value is not None)):
+                problems.append(f"{symbol}: route-limited value {real} is not the best rung {outs}")
+            if ladder[-1].get("floored_by_pct") != best_pct:
+                problems.append(f"{symbol}: 100% rung floored by {ladder[-1].get('floored_by_pct')!r}, "
+                                f"not the declared best size {best_pct!r}")
+
         if row.get("price_suspect"):
             probe = row.get("probe") or {}
             if not probe.get("price_usd") or not row.get("price_usd"):

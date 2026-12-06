@@ -114,7 +114,7 @@ fetch('/api/validation').then(r=>r.json()).then(data=>{
   const ev=data.evidence, sum=ev.summary, tokens=ev.tokens||[];
   status.hidden=true; content.hidden=false;
   const rows=ev.rows||[];
-  const near=rows.filter(r=>r.nominal_usd<=10000&&r.error_pct!=null).map(r=>Math.abs(r.error_pct)).sort((a,b)=>a-b);
+  const near=rows.filter(r=>r.nominal_usd<10000&&r.error_pct!=null&&(r.price_source||'').startsWith('coingecko')).map(r=>Math.abs(r.error_pct)).sort((a,b)=>a-b);
   const median=near.length?near[Math.floor(near.length/2)]:null;
   const declined=rows.filter(r=>r.model&&r.model.out_usd==null).length;
   strip.hidden=false;
@@ -122,18 +122,31 @@ fetch('/api/validation').then(r=>r.json()).then(data=>{
     el('div','stat',`<b>${rows.length}</b><span>sizes measured twice, at the same moment</span>`),
     el('div','stat',`<b>${Object.values(sum).reduce((a,s)=>a+s.quotes,0)}</b><span>live quotes, each with slot and UTC timestamp</span>`),
     el('div','stat',`<b>${declined}</b><span>sizes where the model declined to publish a number</span>`),
-    el('div','stat',`<b>${median==null?'—':median.toFixed(1)+'%'}</b><span>median model error for sales under $10k</span>`)
+    el('div','stat',`<b>${median==null?'—':median.toFixed(1)+'%'}</b><span>median model error under $10k, on tokens with a market price</span>`)
   );
   const intro=el('div','card');
   intro.innerHTML=`<h2>What this page is</h2>
     <ul class="notes">
       <li><b>The claim:</b> every haircut has a reason, and the exit number is the best executable evidence we could get — a live Jupiter quote when one exists.</li>
       <li><b>The check:</b> ${(ev.rows||[]).length} sells of a real wallet's positions, from $1,000 up to the whole position, each measured twice at the same moment: the pool model and the live quote.</li>
-      <li><b>The result, without rounding it up:</b> on tokens whose pool data is live, a sale under $10,000 is priced within a few per cent of the route, so the model is a fair explanation of depth. Above that it is usually conservative — the router also reaches staking and perp liquidity that CoinGecko does not list as a pool. Where the model cannot see a live pool at all it declines instead of inventing a number, and at whale sizes the quote itself collapses and stops being monotonic. That collapse is the real story behind a 70–99 % haircut.</li>
+      <li><b>The result, without rounding it up:</b> on tokens with a market price, a sale under $10,000 is priced within <b>2 %</b> of the live route, so the model is a fair explanation of depth. Between $10 k and $1 M it is usually conservative — the router also reaches staking and perp liquidity that CoinGecko does not list as a pool. Where the model cannot see a live pool it declines instead of inventing a number, and at whale sizes the quote itself collapses and stops being monotonic. That collapse is the real story behind a 70–99 % haircut.</li>
       <li><b>The method that keeps it checkable:</b> each row stores the pool snapshot, the raw amount, the quote slot and timestamp. <code>python3 ops/calibrate_big.py --verify …</code> recomputes every model value and every bound offline, with no key and no network.</li>
     </ul>
     <p class="sub" style="margin:8px 0 0">Measured ${esc(ev.as_of)} against <code>${esc(ev.wallet)}</code>. The market moves; this is a snapshot, and it can be re-taken in one command.</p>`;
-  content.append(intro);
+  const ov=ev.overall||{};
+  if(ov.bands){
+    const fmt=b=>b?`${b.median_abs_pct.toFixed(1)} % / ${b.max_abs_pct.toFixed(1)} %`:'—';
+    const rowsBand=Object.keys(ov.bands).map(name=>`<tr><td>${name}</td><td class="num">${fmt(ov.bands[name])}</td><td class="num">${(ov.market_price_bands||{})[name]?fmt(ov.market_price_bands[name]):'—'}</td><td class="num">${ov.bands[name]?ov.bands[name].n:'—'}</td></tr>`).join('');
+    const bandsCard=el('div','card');
+    bandsCard.innerHTML=`<h2>Model error by size band</h2>
+      <p class="sub">How far the pool model is from the live quote, median / worst. The right column keeps only rows whose price came from a market feed — a token priced off a dead pool cannot judge the model.</p>
+      <div class="scroll"><table><thead><tr><th>Size band</th><th class="num">All rows</th><th class="num">Market-priced rows</th><th class="num">Sizes</th></tr></thead><tbody>${rowsBand}</tbody></table></div>
+      <p class="sub" style="margin-top:10px">${ov.model_declined} of ${ov.rows} sizes had no publishable pool estimate; ${ov.route_failures} quote(s) failed at the router; ${ov.non_monotonic_pairs} pair(s) of quotes were non-monotonic.</p>`;
+    content.append(intro);
+    content.append(bandsCard);
+  } else {
+    content.append(intro);
+  }
   for(const token of tokens){
     const rows=(ev.rows||[]).filter(r=>r.symbol===token.symbol).map(r=>({...r,_quote:r.router&&r.router.ok?r.router.out_usd:null,_model:r.model?r.model.out_usd:null}));
     if(rows.length&&sum[token.symbol])content.append(card(token,rows,sum[token.symbol]));

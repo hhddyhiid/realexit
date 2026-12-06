@@ -19,7 +19,12 @@ log = logging.getLogger(__name__)
 # tiers only decide how much work is spent per holding: the largest get live
 # quotes and safety data, the next get a pair-aware pool estimate, and anything
 # beyond that is disclosed instead of being guessed.
-QUOTE_SIZES = (25, 50, 100)
+# Sizes we ask Jupiter about. The ladder shows 25 / 50 / 100 %, but the grid goes
+# finer because "the best executable value" is not always the biggest rung: on a
+# whale position a 10 % sale can quote 3x what a 100 % sale does, and quoting only
+# the ladder sizes would have valued dSOL at $4.1 M when a 10 % sale quoted $11 M.
+QUOTE_SIZES = (5, 10, 25, 50, 100)
+LADDER_SIZES = (25, 50, 100)
 # A small live sale is the cheapest way to check the token's screen price: it
 # turns "the price is wrong" from a suspicion into a number.
 PROBE_USD = 1_000
@@ -50,7 +55,8 @@ def _display_haircut(nominal, real):
 
 def _blank_legs(amount):
     return [{"sell_pct": pct, "tokens": _round(amount * pct / 100, 8), "nominal_usd": None,
-             "out_usd": None, "haircut_pct": None, "method": None} for pct in QUOTE_SIZES]
+             "out_usd": None, "haircut_pct": None, "method": None, "floored_by_pct": None}
+            for pct in LADDER_SIZES]
 
 
 def _rpc_error(exc):
@@ -235,6 +241,18 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                 continue
             quotes[mint] = {pct: value for pct, value in by_size.items() if value}
 
+    def best_executable(quote_sizes, amount, price):
+        """The most any live quote returned, and the size that produced it."""
+        best = None
+        for pct, quote in quote_sizes.items():
+            if not isinstance(pct, int) or not quote:
+                continue
+            nominal = amount * pct / 100 * price
+            value = min(quote["out_usd"], nominal) if nominal else quote["out_usd"]
+            if best is None or value > best["out_usd"]:
+                best = {"out_usd": _round(value), "size_pct": pct, "nominal_usd": _round(nominal)}
+        return best
+
     rows = []
     for item in deep + pooled:
         mint = item["mint"]
@@ -255,17 +273,37 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         price_disagreement = bool(
             not quote_sizes.get(100) and price and pools and pools[0].get("price_usd")
             and abs(float(pools[0]["price_usd"]) / float(price) - 1) > POOL_PRICE_TOLERANCE)
+        # A model built on a dust pool is arithmetically right and practically
+        # meaningless, so it is refused here exactly as the calibration refuses
+        # it: below $1,000 of usable depth, or below 1 % of the sale, the pool
+        # side of the estimate is not published.
+        pool_depth = sum(float(p.get("reserve_usd") or 0) / 2 for p in pools)
+        too_shallow = bool(pools and nominal and pool_depth < max(1000.0, 0.01 * nominal))
         if price_disagreement:
             legs = _blank_legs(item["amount"])
             pool_result = {"out_usd": 0.0, "routes": [], "impact_pct": None, "unsold_tokens": 0.0}
         else:
-            legs = ladder(item["amount"], price, pools, quote_sizes)
+            model_pools = [] if too_shallow else pools
+            legs = ladder(item["amount"], price, model_pools,
+                          {pct: quote for pct, quote in quote_sizes.items()
+                           if isinstance(pct, int) and pct in LADDER_SIZES})
+            # The finer grid can beat every ladder rung; when it does, the whole
+            # position is worth at least that quote, and the ladder says which
+            # sale produced it.
+            best_any = best_executable(quote_sizes, item["amount"], price)
+            if best_any and (legs[-1]["out_usd"] is None or legs[-1]["out_usd"] < best_any["out_usd"]):
+                for leg in legs:
+                    if leg["out_usd"] is None or leg["out_usd"] < best_any["out_usd"]:
+                        leg["out_usd"] = best_any["out_usd"]
+                        leg["haircut_pct"] = _display_haircut(leg["nominal_usd"], leg["out_usd"])
+                        leg["floored_by_pct"] = best_any["size_pct"]
+                        leg["method"] = "router"
             for leg in legs:
                 leg["tokens"] = _round(leg["tokens"], 8)
                 leg["nominal_usd"] = _round(leg["nominal_usd"])
                 leg["out_usd"] = _round(leg["out_usd"])
                 leg["haircut_pct"] = _round(leg["haircut_pct"], 1)
-            pool_result = realise(item["amount"], pools)
+            pool_result = realise(item["amount"], model_pools)
         top_quote = quote_sizes.get(100)
         real = legs[-1]["out_usd"]
         method = legs[-1]["method"]
@@ -335,15 +373,19 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         best_quote_out = (quote_sizes.get(100) or {}).get("out_usd") or 0
         # The whole position is worth what the best live sale quoted once the
         # earlier rungs are applied; that only happens when the router collapsed.
-        route_limited = bool(legs and legs[-1].get("floored_by_pct") and legs[-1]["method"] == "router"
+        floored_by = legs[-1].get("floored_by_pct") if legs else None
+        route_limited = bool(floored_by and floored_by != 100 and legs[-1]["method"] == "router"
                              and not price_disagreement)
         if route_limited:
-            source = next((leg for leg in legs if leg["sell_pct"] == legs[-1]["floored_by_pct"]), None)
             reasons_list.append({"code": "route_limited",
-                                 "text": f"The router quotes ${(source or best_leg)['out_usd']:,.0f} for a "
+                                 "text": f"The router quotes ${legs[-1]['out_usd']:,.0f} for a "
                                          f"{legs[-1]['floored_by_pct']}% sale but only ${best_quote_out:,.0f} for the whole "
                                          f"position: past that size there is no executable route, so the position is "
                                          f"valued at the best quote seen."})
+        if too_shallow:
+            reasons_list.append({"code": "pools_too_shallow",
+                                 "text": f"The pools it can use hold only ${pool_depth:,.0f} against a "
+                                         f"${nominal or 0:,.0f} position, so no pool-depth estimate is published."})
         rows.append({
             "mint": mint, "symbol": (market.get(mint) or {}).get("symbol") or ("SOL" if mint == SOL_MINT else "UNKNOWN"),
             "name": (market.get(mint) or {}).get("name") or ("Solana" if mint == SOL_MINT else "Unknown token"),
@@ -357,11 +399,12 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                        "price_usd": _round(probe_price, 8)} if probe and probe_price else None),
             "price_suspect": price_suspect,
             "route_limited": route_limited,
-            "best_size_pct": (legs[-1].get("floored_by_pct") or 100) if route_limited else None,
+            "pool_depth_usd": _round(pool_depth) if pools else None,
+            "best_size_pct": floored_by if route_limited else None,
             "quote_available": bool(top_quote),
             "router": ({"out_usd": _round(top_quote["out_usd"]), "impact_pct": _round(top_quote.get("impact_pct"), 3),
                         "route": top_quote.get("route")} if top_quote else None),
-            "pool_model": {"out_usd": _round(pool_result["out_usd"]) if pools else None,
+            "pool_model": {"out_usd": _round(pool_result["out_usd"]) if pools and not too_shallow else None,
                            "impact_pct": _round(pool_result.get("impact_pct"), 3) if pools else None,
                            "routes": pool_result["routes"]},
             "deepest_pool": ({"name": deepest.get("name") or "Pool", "reserve_usd": _round(deepest.get("reserve_usd")),

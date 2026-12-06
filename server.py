@@ -34,6 +34,10 @@ def make_dependencies():
 
 deps = make_dependencies()
 app = Flask(__name__, static_folder="static", static_url_path="")
+# jsonify sorts keys by default, which reorders the calibration's size bands
+# (an alphabetical "≤ $10k" lands last). The evidence is published in its own
+# order so the page reads it the way it was measured.
+app.json.sort_keys = False
 
 
 def is_solana_address(value: str) -> bool:

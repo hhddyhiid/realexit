@@ -230,6 +230,18 @@ class RouteAndPriceTests(unittest.TestCase):
         self.assertEqual(row["realizable_usd"], outs[0])
         self.assertIn("route_limited", [reason["code"] for reason in row["reasons"]])
 
+    def test_the_finer_quote_grid_can_value_the_position_above_every_ladder_rung(self):
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1}}
+        # 10% fills, 25% and above collapse: quoting only the ladder sizes would
+        # have valued this position at the collapsed 100% quote.
+        http = FakeHttp(collapse_above=200_000_000, collapse_share=0.01)
+        report = build_report(WALLET, make_deps([token("MintA", 1_000)], market, sol_amount=0, http=http))
+        row = report["rows"][0]
+        self.assertEqual(row["best_size_pct"], 10)
+        self.assertTrue(row["route_limited"])
+        self.assertAlmostEqual(row["realizable_usd"], 95.0, places=2)
+        self.assertEqual(row["ladder"][0]["floored_by_pct"], 10)
+
     def test_a_screen_price_far_above_a_live_small_sale_is_flagged(self):
         market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1}}
         # Every quote returns half the screen value: the price, not only the exit, is wrong.

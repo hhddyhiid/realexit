@@ -176,7 +176,7 @@ def model_out(tokens: float, price: float, pools: list[dict]) -> dict:
                 "depth_usd": 0.0,
                 "unavailable_reason": "no pool quoted in a stablecoin or SOL at a price "
                                       "within 25 % of the market price"}
-    if nominal > 0 and depth < 0.01 * nominal:
+    if nominal > 0 and depth < max(1_000.0, 0.01 * nominal):
         return {"out_usd": None, "impact_pct": None, "pools_used": 0, "pools": chosen[:3],
                 "depth_usd": round(depth, 2),
                 "unavailable_reason": f"the pools it can use hold ${depth:,.0f} against a "
@@ -255,26 +255,40 @@ def summarise(rows: list[dict], band_defs=BANDS, executable_impact=EXECUTABLE_IM
 
 def overall(rows: list[dict], band_defs=BANDS, executable_impact=EXECUTABLE_IMPACT_PCT) -> dict:
     """The whole run in one place: bounds per size band, and the counts a reader
-    needs to judge how much of the table those bounds cover."""
-    errors = [{"size": row["size_label"], "nominal_usd": row["nominal_usd"],
-               "error_pct": row["error_pct"], "impact_pct": (row.get("router") or {}).get("impact_pct")}
+    needs to judge how much of the table those bounds cover.
+
+    Bounds are also computed over the rows whose reference price came from a
+    market feed. A row priced off a dead pool cannot judge the model -- dfdvSOL
+    has no market price and its pool quotes 2x the price a live sale implies.
+    """
+    errors = [{"symbol": row["symbol"], "size": row["size_label"],
+               "nominal_usd": row["nominal_usd"], "error_pct": row["error_pct"],
+               "impact_pct": (row.get("router") or {}).get("impact_pct"),
+               "price_source": row.get("price_source") or ""}
               for row in rows if row.get("error_pct") is not None]
-    bands = {}
-    for name, low, high in band_defs:
-        values = [item for item in errors if low <= item["nominal_usd"] < high]
-        bands[name] = _bounds(values)
-        if bands[name]:
-            bands[name]["tokens"] = len({row["symbol"] for row in rows
-                                         if low <= row["nominal_usd"] < high and row.get("error_pct") is not None})
+
+    def band_bounds(items, key=None):
+        out = {}
+        for name, low, high in band_defs:
+            values = [item for item in items if low <= item["nominal_usd"] < high]
+            out[name] = _bounds(values)
+            if out[name]:
+                out[name]["tokens"] = len({item["symbol"] for item in values})
+        return out
+
     executable = [item for item in errors if item["impact_pct"] is not None
                   and item["impact_pct"] <= executable_impact]
+    market_errors = [item for item in errors if item["price_source"].startswith("coingecko")]
     return {"quotes": sum(1 for row in rows if (row.get("router") or {}).get("ok")),
             "rows": len(rows),
             "route_failures": sum(1 for row in rows if not (row.get("router") or {}).get("ok")),
             "model_declined": sum(1 for row in rows if row["model"]["out_usd"] is None),
-            "non_monotonic_pairs": sum(entry["non_monotonic_pairs"] for entry in summarise(rows, band_defs, executable_impact).values()),
+            "non_monotonic_pairs": sum(entry["non_monotonic_pairs"]
+                                       for entry in summarise(rows, band_defs, executable_impact).values()),
             "executable_band": _bounds(executable),
-            "bands": bands}
+            "bands": band_bounds(errors),
+            "market_price_rows": len(market_errors),
+            "market_price_bands": band_bounds(market_errors)}
 
 
 def price_checks(rows: list[dict]) -> dict:
@@ -408,6 +422,15 @@ def markdown(evidence: dict) -> str:
             if bounds:
                 lines.append(f"| {name} | {bounds['median_abs_pct']:.1f} % / {bounds['max_abs_pct']:.1f} % "
                              f"| {bounds['n']} | {bounds.get('tokens', '—')} |")
+        market_bands = totals.get("market_price_bands") or {}
+        if any(market_bands.values()):
+            lines += ["", f"Restricted to rows whose price came from a market feed "
+                          f"({totals.get('market_price_rows')} of {totals['rows']} rows):", "",
+                      "| Size band | Model error, median / worst | Sizes | Tokens |", "|---|---|---:|---:|"]
+            for name, bounds in market_bands.items():
+                if bounds:
+                    lines.append(f"| {name} | {bounds['median_abs_pct']:.1f} % / {bounds['max_abs_pct']:.1f} % "
+                                 f"| {bounds['n']} | {bounds.get('tokens', '—')} |")
         band = totals.get("executable_band")
         if band:
             lines += ["", f"In the executable band (quote impact ≤ {impact_limit:.0f} %), the model is within "
