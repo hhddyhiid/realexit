@@ -12,33 +12,34 @@ below existed. Everything that runs today was written inside the window.
 | Prices | per-token pool calls only | one batched `tokens/multi` call per 25 mints for the whole bag, with `simple/price` fallback |
 | Exit estimate | single-pass pool model with a hard capacity cap | exact constant-product split across the chosen pools (marginal price equalised, λ by bisection), no hop limit |
 | Pair hygiene | none | pools that pay out in another speculative token are not counted as a dollar exit; pools far off the market price are ignored |
-| Price hygiene | none | ignore pools above $1 bn TVL; refuse an estimate when the two CoinGecko price sources disagree by > 50 % |
+| Price hygiene | none | ignore pools above $1 bn TVL and any pool quoting > 25 % away from the market; refuse an estimate when the two CoinGecko price sources disagree; label a price taken from a pool instead of a market feed |
 | Coverage | headline summarised the analysed rows only | two analysis tiers plus an explicit, disclosed “not estimated” bucket; the headline sentence states what was left out |
-| Live quotes | one quote per token | quotes at 25 / 50 / 100 %, each ladder rung records whether it is a live route or a model |
+| Live quotes | one quote per token | quotes at 25 / 50 / 100 % plus a $1,000 probe, each ladder rung records whether it is a live route or a model, and a collapsed 100 % quote is carried forward as `route_limited` instead of dragging the ladder down |
 | Balances | SPL + Token-2022 | same, plus native SOL as a row; 346-token wallet still answers in ~4 s |
 | Verdicts | verdict only | verdict + plain-language `reasons[]` (`thin_pool`, `single_pool`, `young_pool`, `dead_market`, `non_usd_pool`, `price_disagreement`, `mint_authority`, …) |
 | UI | table with mint prefixes | hero with two numbers and a coverage sentence, per-token cards, haircut bar, verdict pill, reason line, expandable pool/safety/ladder detail, wallet connect, deep link, loading/empty/error states, mobile layout |
-| Tests | 5 math tests | 47 offline tests: math, exact split, pair and price hygiene, ladder, parsers, report assembly, coverage, routes |
-| Ops | none | SQLite + memory cache, RPC rotation, retries, `/api/health` with build id, `ops/verify_live.py`, `ops/calibrate.py`, CI workflow (add `.github/workflows/tests.yml` with a token that has workflow scope) |
+| Tests | 5 math tests | 55 offline tests: math, exact split, pair and price hygiene, ladder floors, parsers, report assembly, coverage, route-limited and price-suspect flags, routes |
+| Validation | none | `ops/calibrate_big.py`: 53 sells of a real whale wallet measured twice (pool model vs live Jupiter quote), evidence JSON with pool snapshots and quote slots, an offline `--verify`, `docs/CALIBRATION-BIG.md`, and a `/validation` page that draws the result |
+| Ops | none | SQLite + memory cache, RPC rotation, retries, `/api/health` with build id, `ops/verify_live.py` (checks the report arithmetic **and** the published calibration), `ops/calibrate.py`, `ops/calibrate_big.py` |
 
 ## Tests
 
 ```
 $ python3 -m unittest discover -s tests -v
-Ran 47 tests in 0.13s
+Ran 55 tests in 0.16s
 
 OK
 ```
 
 No network, no API key, no wallet: every upstream is injected or recorded.
 
-## Live checks (real data, 2026-12-06 00:05 UTC+8)
+## Live checks (real data, 2026-12-06 09:26 HKT)
 
 | Wallet | Tokens | Headline | Time |
 |---|---|---|---|
-| `C8kCG…TyzZ` (memecoin bag) | 31 | $2,486 → $2,295 (−7.7 %) | 4.1 s |
-| `8X8ZV…xYW6` (dust drawer) | 174 | $552 → $529 (−4.1 %), 66 tokens with no price, 70 positions disclosed as not estimated | 4.1 s |
-| `9DrvZ…DWpmo` (fund-sized) | 346 | $406.5 M → $63.4 M (−84.4 %) | 5.5 s |
+| `C8kCG…TyzZ` (memecoin bag) | 32 | $2,557 → $2,429 (−5.0 %) | 3.0 s |
+| `8X8ZV…xYW6` (dust drawer) | 175 | $541 → $522 (−3.5 %), 65 tokens with no price, 73 positions disclosed as not estimated | 4.1 s |
+| `9DrvZ…DWpmo` (fund-sized) | 346 | $417.7 M → $83.8 M (−79.9 %) | 5.4 s |
 
 Full report JSON: `GET /api/report?wallet=…` on https://sol.amerb.com, or
 `python3 ops/verify_live.py --json evidence.json`. Each report carries the service

@@ -15,7 +15,13 @@ It checks the service contract and then re-does the arithmetic the page shows:
 * a position with no estimate is counted in `coverage.excluded_*`, never as a
   loss;
 * each row's exit value is the 100% rung of its own ladder;
-* every sell ladder is monotonic and every haircut equals 1 - exit/nominal.
+* every sell ladder is monotonic and every haircut equals 1 - exit/nominal;
+* a position valued above what its full sale quotes (a collapsed router quote
+  at whale size) is flagged, and its value equals the best rung it names;
+* a token whose small live sale contradicts its screen price is flagged;
+* the published calibration run matches its own rows: every model value
+  recomputes from the recorded pool snapshot, every quote carries a slot and a
+  UTC timestamp, and the summary equals the one recomputed here.
 
 Exit code is non-zero when anything is inconsistent.
 """
@@ -27,6 +33,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 DEFAULT_BASE = "https://sol.amerb.com"
 VERDICTS = {"liquid", "thin", "trapped", "no-market", "unknown"}
@@ -127,11 +134,64 @@ def check_report(report: dict, wallet: str) -> list[str]:
             problems.append(f"{symbol}: row exit {real} != ladder 100% {outs[2]}")
         if row.get("detail") not in ("full", "pools"):
             problems.append(f"{symbol}: unknown detail tier {row.get('detail')!r}")
+        # A collapsed whale quote: the ladder carries the best quote forward, so
+        # the row's value must equal the rung it says produced it, and that rung
+        # must be a smaller sale than the whole position.
+        if row.get("route_limited"):
+            best_pct = row.get("best_size_pct")
+            if best_pct not in (25, 50):
+                problems.append(f"{symbol}: route_limited with best_size_pct {best_pct!r}")
+            else:
+                best = next((leg for leg in ladder if leg.get("sell_pct") == best_pct), None)
+                if best is None or best.get("out_usd") is None or not close(real, best["out_usd"]):
+                    problems.append(f"{symbol}: route_limited value {real} != best rung {best_pct}%")
+                if best.get("method") != "router" or row.get("method") != "router":
+                    problems.append(f"{symbol}: route_limited without a live route behind it")
+            if not any(leg.get("floored_by_pct") for leg in ladder):
+                problems.append(f"{symbol}: route_limited but no rung records being floored")
+        if row.get("price_suspect"):
+            probe = row.get("probe") or {}
+            if not probe.get("price_usd") or not row.get("price_usd"):
+                problems.append(f"{symbol}: price flagged suspect without a probe price")
+            elif abs(probe["price_usd"] / row["price_usd"] - 1) <= 0.2:
+                problems.append(f"{symbol}: price flagged suspect but the probe agrees within 20 %")
 
     if report.get("incomplete") is not True and (coverage.get("excluded_count") or coverage.get("unpriced_count") or report.get("truncated")):
         problems.append("report claims completeness but has excluded or unpriced positions")
     if report.get("incomplete") is True and not (coverage.get("excluded_count") or coverage.get("unpriced_count") or report.get("truncated")):
         problems.append("report claims incompleteness but every position is covered")
+    return problems
+
+
+def check_calibration(evidence: dict) -> list[str]:
+    """Check the published calibration run without trusting its summary."""
+    problems: list[str] = []
+    if evidence.get("kind") != "realexit-calibration":
+        return ["the published calibration is not a calibration file"]
+    rows = evidence.get("rows") or []
+    if not rows:
+        return ["the published calibration has no rows"]
+    bands = [(name, low, float("inf") if high is None else high)
+             for name, low, high in (evidence.get("bands") or [])] or None
+    kwargs = {"band_defs": bands} if bands else {}
+    if evidence.get("executable_impact_pct"):
+        kwargs["executable_impact"] = evidence["executable_impact_pct"]
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from calibrate_big import summarise
+    if summarise(rows, **kwargs) != evidence.get("summary"):
+        problems.append("calibration summary does not match its own rows")
+    for row in rows:
+        symbol = f"{row.get('symbol')} {row.get('size_label')}"
+        if row.get("model", {}).get("out_usd") is not None and not row["model"].get("pools"):
+            problems.append(f"{symbol}: model value without a pool snapshot")
+        router = row.get("router") or {}
+        if router.get("ok"):
+            if router.get("slot") in (None, "") or not router.get("quoted_at"):
+                problems.append(f"{symbol}: quote without slot or timestamp")
+        elif not router.get("error"):
+            problems.append(f"{symbol}: failed quote without a reason")
+    if not any(row.get("router", {}).get("ok") for row in rows):
+        problems.append("calibration contains no live quote at all")
     return problems
 
 
@@ -156,6 +216,26 @@ def main() -> int:
     evidence["service"] = health
     if health.get("ok") is not True or health.get("service") != "realexit":
         failures.append("health contract is not ok")
+
+    try:
+        request = urllib.request.Request(f"{base}/validation", headers={"user-agent": "RealExit-verify/1.1"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            html = response.read().decode("utf-8", "replace")
+        if response.status != 200 or "measurement" not in html:
+            failures.append("the validation page is not served")
+        else:
+            print(f"page     /validation 200 ({len(html)} bytes)")
+    except (urllib.error.URLError, urllib.error.HTTPError, OSError) as exc:
+        failures.append(f"the validation page is unreachable: {exc}")
+    try:
+        _, published = get(f"{base}/api/validation")
+        problems = check_calibration(published.get("evidence") or {})
+        failures.extend(problems)
+        summary = (published.get("evidence") or {}).get("summary") or {}
+        print(f"calib    {sum(entry.get('quotes', 0) for entry in summary.values())} live quotes across "
+              f"{len(summary)} token(s), summary matches rows: {not any('summary' in p for p in problems)}")
+    except (urllib.error.URLError, urllib.error.HTTPError, OSError) as exc:
+        failures.append(f"the published calibration is unreachable: {exc}")
 
     _, demo = get(f"{base}/api/demo")
     wallets = [item["address"] for item in demo.get("wallets", [])]

@@ -4,6 +4,8 @@
 
 ```text
 Browser ── GET /                      ──> static/index.html (single page, no framework, no CDN)
+        ├─ GET /validation            ──> static/validation.html (the calibration, drawn in-page)
+        ├─ GET /api/validation        ──> docs/evidence/calibration-latest.json
         └─ GET /api/report?wallet=…   ──> Flask -> build_report()
                                             ├── solana.token_balances()   SPL + Token-2022
                                             ├── solana.sol_balance()      native SOL
@@ -11,7 +13,7 @@ Browser ── GET /                      ──> static/index.html (single page
                                             ├── coingecko.pools()         per analysed token, with pair ids
                                             ├── coingecko.token_info()    per analysed token
                                             ├── coingecko.top_holders()   optional
-                                            └── Jupiter quote             25 / 50 / 100 % per top holding
+                                            └── Jupiter quote             25 / 50 / 100 % + $1k probe per top holding
 ```
 
 One process serves the page and the JSON. In production it runs under gunicorn behind a
@@ -34,7 +36,8 @@ reverse proxy with TLS; locally `python3 server.py` is enough.
 | Pools + pair ids | CoinGecko `/pools` | 10 min | GeckoTerminal public endpoint; if that fails, the token is `no-market` |
 | Safety | CoinGecko `/info` | 1 h | row shows `unknown` fields |
 | Holders | CoinGecko `/top_holders` | 1 h | `null` (404 is normal) |
-| Live quotes | Jupiter `quote` at 25/50/100 % | 30 s | fall back to the pool model for all three rungs |
+| Live quotes | Jupiter `quote` at 25/50/100 % plus a $1,000 probe | 30 s | fall back to the pool model for all three rungs; the probe simply does not run |
+| Calibration | `docs/evidence/calibration-latest.json`, produced by `ops/calibrate_big.py` | build artifact | `/api/validation` returns `404 no_calibration`, the page says nothing is published |
 
 The cache is two layers: an in-process dictionary plus SQLite (`data/cache.db`), which
 survives a restart and keeps a shared cache warm across gunicorn workers. Keys are
@@ -45,7 +48,7 @@ SHA-256 hashes of a structured tuple; values are JSON.
 - One `tokens/multi` call per 25 mints (eight calls for a 346-token wallet).
 - Two calls (`pools`, `info`) plus one optional (`top_holders`) per deep-tier token
   (default 12) and one (`pools`) per pool-tier token (default 36).
-- Up to three quotes (25/50/100 %) for at most `JUPITER_MAX_TOKENS` (default 6) holdings.
+- Four quotes (25/50/100 % + a $1,000 probe) for at most `JUPITER_MAX_TOKENS` (default 6) holdings.
 - Worst case on a cold cache is well inside the 500 requests/minute Analyst allowance;
   a warm cache serves the same wallet without touching upstream at all for a minute.
 
@@ -77,7 +80,9 @@ report says how many positions were skipped instead of silently dropping them.
 For each analysed holding:
 
 1. Keep up to three usable pools (deepest first) that pay out in a stablecoin or SOL and
-   quote a price within 50 % of the token's market price.
+   quote a price within 25 % of the token's market price. The tighter band came out of the
+   large-position calibration: dSOL's deepest pools are frozen at a 2025 SOL price (2.5×
+   today), and a 50 % band let a dust pool price a $116 m position.
 2. Token-side reserve ≈ `reserve_in_usd / 2 / price`.
 3. Solve the sale exactly on the constant-product curves. For a pool with reserves
    (R tokens, Q dollars) the marginal price after paying x tokens is
@@ -86,14 +91,19 @@ For each analysed holding:
    the position. No hop limit, no capacity cap: a very large order keeps pushing λ down
    until the pools approach their total quote reserve.
 4. Prefer Jupiter quotes per ladder rung where they exist; otherwise use the pool model
-   for that rung. Rungs are clipped so a partial sale never claims more than a larger one.
+   for that rung. A rung is floored by the best quote seen so far: at whale sizes Jupiter
+   can quote a 100 % sale below a 25 % sale, and the honest value is the best quote
+   observed (marked `route_limited`, with `best_size_pct` naming the rung it came from)
+   rather than the collapsed one, which understated dSOL by 50×.
 
 ### Refusals
 
 | Situation | Behaviour |
 |---|---|
 | Pool pays out in another speculative token | Not counted as a dollar exit; reason `non_usd_pool` when it dominates |
-| Pool price > 50 % away from the market price | Pool ignored (stale or fake depth) |
+| Pool price > 25 % away from the market price | Pool ignored (stale or fake depth); if the deeper pools were skipped this way, `stale_pools` says so |
+| No market price for the token | Price comes from the deepest pool, and the row says `price_source: pool` |
+| A $1,000 live sale implies a price > 20 % away from the screen price | Row flagged `price_suspect`; the screen value itself is called out |
 | Batch price vs pool price differ by > 50 % | Row is `unknown` (`price_disagreement`), excluded from both totals |
 | Pool model returns zero for a priced holding | Row is `unknown`, not `$0` |
 | No price anywhere | `unpriced`, excluded from both totals |

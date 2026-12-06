@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 
 from .config import (ANALYZE_MAX, BUILD_ID, JUPITER_MAX_TOKENS, MAX_PRICE_TOKENS, POOLS_CHECK_MAX,
                      SOL_MINT, USDC_MINT, VERSION)
-from .exit_model import counts_as_usd, ladder, realise, reasons, select_pools, verdict
+from .exit_model import (POOL_PRICE_TOLERANCE, counts_as_usd, ladder, realise, reasons, select_pools,
+                         verdict)
 from .coingecko import pool_age_days
 from .http import HttpError, url_with_query
 
@@ -19,6 +20,9 @@ log = logging.getLogger(__name__)
 # quotes and safety data, the next get a pair-aware pool estimate, and anything
 # beyond that is disclosed instead of being guessed.
 QUOTE_SIZES = (25, 50, 100)
+# A small live sale is the cheapest way to check the token's screen price: it
+# turns "the price is wrong" from a suspicion into a number.
+PROBE_USD = 1_000
 
 
 class Dependencies:
@@ -150,6 +154,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         if price is None and info.get("coingecko_coin_id"):
             price = (simple.get(info["coingecko_coin_id"]) or {}).get("usd")
         item["price_usd"] = price
+        item["price_source"] = "market" if price is not None else None
         item["nominal_usd"] = item["amount"] * price if price is not None else None
 
     ranked = sorted(balances, key=lambda b: (b["nominal_usd"] is not None, b["nominal_usd"] or 0), reverse=True)
@@ -190,6 +195,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         if price is None and pools:
             price = pools[0].get("price_usd")
             item["price_usd"] = price
+            item["price_source"] = "pool"
             item["nominal_usd"] = item["amount"] * price if price is not None else None
         return item, pools, risk
 
@@ -211,8 +217,13 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
     quote_candidates = quote_candidates[:deps.jupiter_max]
 
     def quote_all(item):
-        return item["mint"], {pct: _quote(deps, item["mint"], item["amount"] * pct / 100,
-                                          item.get("decimals", 0)) for pct in QUOTE_SIZES}
+        sizes = {pct: _quote(deps, item["mint"], item["amount"] * pct / 100,
+                             item.get("decimals", 0)) for pct in QUOTE_SIZES}
+        price = item.get("price_usd") or 0
+        if price > 0:
+            probe_tokens = min(item["amount"], PROBE_USD / price)
+            sizes["probe"] = _quote(deps, item["mint"], probe_tokens, item.get("decimals", 0))
+        return item["mint"], sizes
 
     quotes = {}
     with ThreadPoolExecutor(max_workers=min(8, max(1, len(quote_candidates)))) as executor:
@@ -243,7 +254,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         # router quote is executable evidence, so it is kept.
         price_disagreement = bool(
             not quote_sizes.get(100) and price and pools and pools[0].get("price_usd")
-            and abs(float(pools[0]["price_usd"]) / float(price) - 1) > 0.5)
+            and abs(float(pools[0]["price_usd"]) / float(price) - 1) > POOL_PRICE_TOLERANCE)
         if price_disagreement:
             legs = _blank_legs(item["amount"])
             pool_result = {"out_usd": 0.0, "routes": [], "impact_pct": None, "unsold_tokens": 0.0}
@@ -284,6 +295,55 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         if price_disagreement:
             reasons_list.append({"code": "price_disagreement",
                                  "text": "The two CoinGecko price sources for this token disagree by more than half, so no exit estimate is published."})
+        # A live sale at a small size says what one token is actually worth. When
+        # that contradicts the screen price, the screen value itself is suspect,
+        # not only the exit -- and the user should hear that before the haircut.
+        probe = quote_sizes.get("probe")
+        probe_price = None
+        price_suspect = False
+        if probe and price and item["amount"]:
+            probe_tokens = min(item["amount"], PROBE_USD / price)
+            if probe_tokens > 0:
+                probe_price = probe["out_usd"] / probe_tokens
+                price_suspect = abs(probe_price / price - 1) > 0.2
+        # The pools a token actually has can be much deeper than the pool it can
+        # be priced against -- dSOL's deepest pools are frozen at a 2025 SOL
+        # price, so they are rejected, and the only live-quoted pool is dust.
+        # Say which pool the number came from and why the big ones were skipped.
+        deepest_any = max(all_pools, key=lambda row: row.get("reserve_usd") or 0, default=None)
+        if (deepest and deepest_any and deepest_any is not deepest
+                and (deepest_any.get("reserve_usd") or 0) > 20 * (deepest.get("reserve_usd") or 1)):
+            for reason in reasons_list:
+                if reason.get("code") == "thin_pool":
+                    reason["text"] = (f"The only pool it can use is ${deepest.get('reserve_usd', 0):,.0f} deep; "
+                                      "the deeper ones have no live price.")
+                    break
+            reasons_list.append({"code": "stale_pools",
+                                 "text": f"The deepest pool is ${deepest_any.get('reserve_usd', 0):,.0f} deep but quotes "
+                                         f"${deepest_any.get('price_usd') or 0:,.2f} per token against a market price of "
+                                         f"${price:,.2f}; it is stale, so the estimate uses the "
+                                         f"${deepest.get('reserve_usd', 0):,.0f} pool that does quote a live price."})
+        if price_suspect:
+            reasons_list.append({"code": "price_suspect",
+                                 "text": f"A live ${PROBE_USD:,.0f} sale works out to ${probe_price:,.2f} per token "
+                                         f"against a screen price of ${price:,.2f} — the screen value looks overstated."})
+        # The ladder carries the best quote forward, so a 100 % rung can be worth
+        # what a much smaller sale quoted. Say so out loud: the position is not
+        # worthless, the route just stops.
+        best_leg = max((leg for leg in legs if leg["out_usd"] is not None),
+                       key=lambda leg: leg["out_usd"], default=None)
+        best_quote_out = (quote_sizes.get(100) or {}).get("out_usd") or 0
+        # The whole position is worth what the best live sale quoted once the
+        # earlier rungs are applied; that only happens when the router collapsed.
+        route_limited = bool(legs and legs[-1].get("floored_by_pct") and legs[-1]["method"] == "router"
+                             and not price_disagreement)
+        if route_limited:
+            source = next((leg for leg in legs if leg["sell_pct"] == legs[-1]["floored_by_pct"]), None)
+            reasons_list.append({"code": "route_limited",
+                                 "text": f"The router quotes ${(source or best_leg)['out_usd']:,.0f} for a "
+                                         f"{legs[-1]['floored_by_pct']}% sale but only ${best_quote_out:,.0f} for the whole "
+                                         f"position: past that size there is no executable route, so the position is "
+                                         f"valued at the best quote seen."})
         rows.append({
             "mint": mint, "symbol": (market.get(mint) or {}).get("symbol") or ("SOL" if mint == SOL_MINT else "UNKNOWN"),
             "name": (market.get(mint) or {}).get("name") or ("Solana" if mint == SOL_MINT else "Unknown token"),
@@ -292,6 +352,13 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             "price_usd": price, "nominal_usd": _round(nominal), "realizable_usd": _round(real),
             "haircut_pct": _display_haircut(nominal, real), "method": method,
             "detail": "full" if deep_check else "pools",
+            "price_source": item.get("price_source") or "market",
+            "probe": ({"usd": PROBE_USD, "out_usd": _round(probe["out_usd"]),
+                       "price_usd": _round(probe_price, 8)} if probe and probe_price else None),
+            "price_suspect": price_suspect,
+            "route_limited": route_limited,
+            "best_size_pct": (legs[-1].get("floored_by_pct") or 100) if route_limited else None,
+            "quote_available": bool(top_quote),
             "router": ({"out_usd": _round(top_quote["out_usd"]), "impact_pct": _round(top_quote.get("impact_pct"), 3),
                         "route": top_quote.get("route")} if top_quote else None),
             "pool_model": {"out_usd": _round(pool_result["out_usd"]) if pools else None,

@@ -36,7 +36,7 @@ class FakeGecko:
             return []
         # A $100k pool quoted in SOL and priced at the token's own price.
         return [{"name": mint + " / SOL", "address": mint, "reserve_usd": 100_000,
-                 "price_usd": self.market[mint]["price_usd"], "volume_h24_usd": 10_000,
+                 "price_usd": self.market[mint].get("price_usd"), "volume_h24_usd": 10_000,
                  "created_at": None, "quote_mint": SOL_MINT}]
 
     def token_info(self, mint):
@@ -57,14 +57,18 @@ class FakeGecko:
 class FakeHttp:
     calls = 0
 
-    def __init__(self, quote_for=("MintA",), sizes=(25, 50, 100)):
+    def __init__(self, quote_for=("MintA",), sizes=(25, 50, 100), share=0.95, collapse_above=None,
+                 collapse_share=0.05):
         self.quote_for, self.sizes = set(quote_for), sizes
+        self.share, self.collapse_above, self.collapse_share = share, collapse_above, collapse_share
 
     def get(self, url, headers=None):
         self.calls += 1
         if any(mint in url for mint in self.quote_for):
             amount = int(url.rsplit("amount=", 1)[-1].split("&")[0])
-            return {"outAmount": str(int(amount * 0.95)), "priceImpactPct": "0.01",
+            share = (self.collapse_share if self.collapse_above is not None
+                     and amount > self.collapse_above else self.share)
+            return {"outAmount": str(int(amount * share)), "priceImpactPct": "0.01",
                     "routePlan": [{"swapInfo": {"label": "Example"}}]}
         raise HttpError(503, "offline")
 
@@ -210,6 +214,42 @@ class PriceSanityTests(unittest.TestCase):
         self.assertEqual(report["headline"]["coverage"]["excluded_count"], 1)
         self.assertEqual(report["headline"]["coverage"]["unpriced_count"], 1)
         self.assertEqual(report["headline"]["realizable_usd"], 0)
+
+
+class RouteAndPriceTests(unittest.TestCase):
+    def test_a_collapsed_whale_quote_floors_the_position_at_the_best_quote(self):
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1}}
+        http = FakeHttp(collapse_above=400_000_000_000)  # 25% quote fills, 50% and 100% do not
+        report = build_report(WALLET, make_deps([token("MintA", 1_000_000)], market, sol_amount=0, http=http))
+        row = report["rows"][0]
+        outs = [leg["out_usd"] for leg in row["ladder"]]
+        self.assertEqual(outs[0], outs[1])
+        self.assertEqual(outs[1], outs[2])
+        self.assertTrue(row["route_limited"])
+        self.assertEqual(row["best_size_pct"], 25)
+        self.assertEqual(row["realizable_usd"], outs[0])
+        self.assertIn("route_limited", [reason["code"] for reason in row["reasons"]])
+
+    def test_a_screen_price_far_above_a_live_small_sale_is_flagged(self):
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1}}
+        # Every quote returns half the screen value: the price, not only the exit, is wrong.
+        report = build_report(WALLET, make_deps([token("MintA", 10_000)], market, sol_amount=0,
+                                                http=FakeHttp(share=0.5)))
+        row = report["rows"][0]
+        self.assertTrue(row["price_suspect"])
+        self.assertAlmostEqual(row["probe"]["price_usd"], 0.5, places=2)
+        self.assertIn("price_suspect", [reason["code"] for reason in row["reasons"]])
+        self.assertEqual(row["price_source"], "market")
+
+    def test_a_price_taken_from_a_pool_is_labelled(self):
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": None}}  # no batch price at all
+        deps = make_deps([token("MintA", 100)], market, sol_amount=0, jup=0)
+        deps.coingecko.pools = lambda mint: [{"name": "A / SOL", "reserve_usd": 50_000, "price_usd": 1,
+                                              "volume_h24_usd": 1_000, "quote_mint": SOL_MINT}]
+        report = build_report(WALLET, deps)
+        row = report["rows"][0]
+        self.assertEqual(row["price_source"], "pool")
+        self.assertEqual(row["price_usd"], 1)  # the pool's own quote
 
 
 class QuoteBudgetTests(unittest.TestCase):

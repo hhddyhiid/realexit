@@ -1,8 +1,10 @@
 """RealExit Flask service: a read-only Solana wallet exit estimate."""
 from __future__ import annotations
 
+import json
 import logging
 import os
+from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
 
@@ -10,7 +12,7 @@ from realexit import ReportError, build_report
 from realexit.cache import TtlCache
 from realexit.coingecko import CoinGeckoClient
 from realexit.config import (ANALYZE_MAX, BUILD_ID, CACHE_PATH, COINGECKO_API_KEY, HTTP_TIMEOUT,
-                             JUPITER_BASE, JUPITER_MAX_TOKENS, POOLS_CHECK_MAX, SOLANA_RPCS,
+                             JUPITER_BASE, JUPITER_MAX_TOKENS, POOLS_CHECK_MAX, ROOT, SOLANA_RPCS,
                              VERSION)
 from realexit.demo import DEMO_WALLETS
 from realexit.http import HttpError, JsonClient
@@ -58,6 +60,30 @@ def health():
                     "coingecko_key": bool(COINGECKO_API_KEY), "cache": deps.cache.stats()})
 
 
+CALIBRATION_PATH = Path(os.getenv("CALIBRATION_PATH", str(ROOT / "docs" / "evidence" / "calibration-latest.json")))
+
+
+@app.get("/validation")
+def validation():
+    return send_from_directory(app.static_folder, "validation.html")
+
+
+@app.get("/api/validation")
+def api_validation():
+    """The published calibration run. Served as-is so the page and the README
+    quote the same file, and the file itself is what `--verify` checks."""
+    try:
+        evidence = json.loads(CALIBRATION_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return jsonify({"ok": False, "error": {"code": "no_calibration",
+                                               "message": "No calibration run is published in this build."}}), 404
+    except (OSError, ValueError):
+        app.logger.exception("calibration file unreadable")
+        return jsonify({"ok": False, "error": {"code": "bad_calibration",
+                                               "message": "The calibration evidence could not be read."}}), 500
+    return jsonify({"ok": True, "evidence": evidence})
+
+
 @app.get("/api/demo")
 def demo():
     return jsonify({"ok": True, "wallets": DEMO_WALLETS})
@@ -71,6 +97,7 @@ def report():
     try:
         return jsonify(build_report(wallet, deps))
     except ReportError as exc:
+        app.logger.warning("report failed wallet=%s code=%s", wallet[:6], exc.code, exc_info=True)
         status = {"bad_wallet": 400, "wallet_not_found": 404, "upstream_busy": 503,
                   "rate_limited": 429, "internal": 500}.get(exc.code, 500)
         return jsonify({"ok": False, "error": {"code": exc.code, "message": exc.message}}), status

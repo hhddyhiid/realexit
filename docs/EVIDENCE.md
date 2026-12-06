@@ -5,16 +5,16 @@ Every report carries the build id of the service that produced it (`build`), and
 results, so an evidence file can be reconciled with the code that served it.
 
 Run captured by `python3 ops/verify_live.py --json docs/evidence/verify-live-2026-12-06.json`
-at 2026-12-05T16:05:59Z.
+at **2026-12-06T01:26:13Z** (= 09:26 HKT).
 
-**Service:** `realexit` version `0.4.0`, build `0.4.0-2026-12-06`,
+**Service:** `realexit` version `0.5.0`, build `0.5.0-2026-12-06-calibration`,
 CoinGecko key configured: `True`.
 
 | Wallet | Token accounts | Screen value | Exit today | Estimated rows | Disclosed, not estimated | No price | Response |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `C8kCGN…TyzZ` | 31 | $2,486 | $2,292 | 27 | 4 | 0 | 680 ms |
-| `8X8ZVr…xYW6` | 174 | $552 | $529 | 38 | 70 | 66 | 660 ms |
-| `9DrvZv…Wpmo` | 346 | $406,537,008 | $65,095,710 | 45 | 58 | 243 | 745 ms |
+| `C8kCGN…TyzZ` | 32 | $2,557 | $2,429 | 27 | 5 | 0 | 3,050 ms (cold) |
+| `8X8ZVr…xYW6` | 175 | $541 | $522 | 37 | 73 | 65 | 4,124 ms (cold) |
+| `9DrvZv…Wpmo` | 346 | $417,735,750 | $83,766,223 | 43 | 61 | 242 | 5,446 ms (cold; 971–1,136 ms warm) |
 
 The verifier also re-runs the arithmetic and asserts that
 
@@ -22,13 +22,34 @@ The verifier also re-runs the arithmetic and asserts that
 - each row's exit equals the 100 % rung of its own ladder;
 - every ladder is monotonic and every haircut equals `1 − exit / nominal`;
 - no exit exceeds the screen value of the same row;
+- a row flagged `route_limited` is valued exactly at the rung it names, and that
+  rung is a live router quote for a smaller sale;
+- a row flagged `price_suspect` has a `$1,000` probe whose implied price differs
+  from the screen price by more than 20 %;
 - a USDC row exits 1:1;
 - `estimated + excluded + unpriced + skipped == token_count` for each wallet;
-- no row claims a method without a value, or a value without a method.
+- no row claims a method without a value, or a value without a method;
+- the published calibration run (`/api/validation`) matches its own rows —
+  every model value recomputes from the recorded pool snapshot, every quote has
+  a slot and a UTC timestamp, and the summary recomputes from the rows.
 
 It exits non-zero on any inconsistency, so the same command can be run against any
 deployment (`--base`) as an acceptance check.
 
 The full report JSON for any wallet is `GET /api/report?wallet=…` on the live service;
 `ops/verify_live.py --wallet <address>` adds it to a run. Market values move between
-runs, so the README table and these numbers can differ by a few percent.
+runs — including between two runs minutes apart, when Jupiter's routing changes —
+so the README table and these numbers can differ by a few percent. The method used
+per row and the quote timestamps are what stay comparable.
+
+## The calibration run
+
+`docs/evidence/calibration-latest.json`, measured 2026-12-06T01:24:13Z by
+`ops/calibrate_big.py` against the same wallet, is the second half of the evidence:
+
+- 53 sizes, 52 successful Jupiter quotes (1 HTTP 400 route failure, recorded), 19
+  sizes where the pool model declined to publish, 8 non-monotonic quote pairs;
+- median model error 1.9 % for sales under $10 k, 11.2 % between $10 k and $1 M,
+  68.5 % above $1 M (where the router reaches liquidity CoinGecko does not list);
+- `python3 ops/calibrate_big.py --verify docs/evidence/calibration-latest.json`
+  re-derives every published number with no key and no network.

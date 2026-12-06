@@ -131,14 +131,29 @@ class LadderTests(unittest.TestCase):
         self.assertEqual([row["method"] for row in legs], ["pool-model", "pool-model", "router"])
         self.assertEqual(legs[-1]["out_usd"], 900)
 
-    def test_a_partial_rung_never_returns_more_than_a_larger_one(self):
-        # 100% is priced by a live route that is far worse than the pool model's
-        # 25% rung; the rungs below must not claim more than the rung above.
+    def test_a_collapsed_large_quote_is_reported_at_the_best_quote_seen(self):
+        # A whale-size quote can come back below a much smaller sale: Jupiter's
+        # only remaining route past that size is thin. The ladder must not throw
+        # the smaller quote away (that understates the position by 50x on dSOL),
+        # and it must not claim the whole sale fills at the better price either.
         quotes = {25: {"out_usd": 5_000}, 50: {"out_usd": 6_000}, 100: {"out_usd": 900}}
+        legs = ladder(10_000, 1, [pool()], quotes)
+        self.assertEqual([row["out_usd"] for row in legs], [5_000, 6_000, 6_000])
+        self.assertEqual(legs[-1]["floored_by_pct"], 50)
+        self.assertIsNone(legs[1]["floored_by_pct"])
+        self.assertAlmostEqual(legs[-1]["haircut_pct"], 40.0, places=1)
+
+    def test_the_ladder_is_never_decreasing_and_never_claims_more_than_the_best_quote(self):
+        quotes = {25: {"out_usd": 900}, 50: {"out_usd": 800}, 100: {"out_usd": 100}}
         legs = ladder(1_000, 1, [pool()], quotes)
         outs = [row["out_usd"] for row in legs]
-        self.assertLessEqual(outs[0], outs[1])
-        self.assertLessEqual(outs[1], outs[2])
+        self.assertEqual(outs, [900, 900, 900])
+        self.assertEqual([row["floored_by_pct"] for row in legs], [None, 25, 25])
+
+    def test_a_pool_quoting_more_than_25_percent_off_the_market_is_ignored(self):
+        stale = pool(name="stale", reserve=600_000, price=2.5)
+        fresh = pool(name="fresh", reserve=20_000, price=1.0)
+        self.assertEqual([p["name"] for p in select_pools([stale, fresh], reference_price=1.0)], ["fresh"])
 
 
 class VerdictAndReasonTests(unittest.TestCase):

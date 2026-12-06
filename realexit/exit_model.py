@@ -13,6 +13,12 @@ MAX_POOLS = 3
 # pool). No honest long-tail pool is deeper than this, so such a pool is never
 # the pool a real holder could sell into.
 POOL_TVL_CEILING_USD = 1_000_000_000.0
+# A pool quoting more than this far from the token's market price is stale or
+# manipulated, not a place to sell. 25 % is generous -- real pools quote within
+# a per cent or two -- and it matters: dSOL's deepest "dSOL / SOL" pools are
+# frozen at a 2025 SOL price, 2.5x today's market, and a 50 % band let a $98
+# estimate through for a $116 m position.
+POOL_PRICE_TOLERANCE = 0.25
 STABLE_MINTS = {USDC_MINT, USDT_MINT}
 STABLE_SYMBOLS = {"USDC", "USDT", "USD", "USDC.E", "USDS", "PYUSD", "USDE"}
 
@@ -78,7 +84,7 @@ def select_pools(pools: list[dict], limit: int = MAX_POOLS, reference_price: flo
              # fake pool (one $1k pool quoted this token at 40x the batch price);
              # letting it become "best execution" invents dollars.
              and (reference_price is None
-                  or abs(float(p["price_usd"]) / float(reference_price) - 1) <= 0.5)]
+                  or abs(float(p["price_usd"]) / float(reference_price) - 1) <= POOL_PRICE_TOLERANCE)]
     if not clean:
         return []
     deepest = max(clean, key=lambda p: float(p.get("reserve_usd") or 0))
@@ -184,8 +190,15 @@ def ladder(amount, price, pools, quote_sizes=None):
 
     Each rung uses the best evidence available for that size — a live router
     quote where it exists, the pool curve otherwise — and the rung records which
-    method it used. Rungs are clipped so a partial sale never claims more than a
-    larger one.
+    method it used.
+
+    Quote curves are not always monotonic at whale sizes: Jupiter itself can
+    quote a 100 % sale well below a 25 % sale, because past some size the only
+    route left is a thin one. The honest reading is "you could get at least
+    this much by selling the smaller piece", so the best value seen so far is
+    carried forward and each floored rung records which size produced it. The
+    alternative — shrinking the small rungs to match a collapsed large one —
+    throws away a real quote and understates the position by 50x on dSOL.
     """
     quote_sizes = quote_sizes or {}
     legs = []
@@ -198,13 +211,20 @@ def ladder(amount, price, pools, quote_sizes=None):
             out = realise(tokens, pools)["out_usd"] if pools else None
             method = "pool-model" if pools else None
         legs.append({"sell_pct": pct, "tokens": tokens, "nominal_usd": nominal, "out_usd": out,
-                     "haircut_pct": haircut(nominal, out), "method": method})
-    for index in range(len(legs) - 2, -1, -1):
-        small, big = legs[index], legs[index + 1]
-        if small["out_usd"] is not None and big["out_usd"] is not None and small["out_usd"] > big["out_usd"]:
-            small["out_usd"] = big["out_usd"]
-            small["haircut_pct"] = haircut(small["nominal_usd"], small["out_usd"])
-            small["clipped"] = True
+                     "haircut_pct": haircut(nominal, out), "method": method, "floored_by_pct": None})
+    best = None
+    for leg in legs:
+        if leg["out_usd"] is None:
+            continue
+        if best is not None and leg["out_usd"] < best["out_usd"]:
+            leg["out_usd"] = best["out_usd"]
+            leg["haircut_pct"] = haircut(leg["nominal_usd"], leg["out_usd"])
+            leg["floored_by_pct"] = best["sell_pct"]
+            # The value came from the smaller sale, so the rung reports that
+            # rung's evidence type -- a router quote is not a pool estimate.
+            leg["method"] = best["method"]
+        else:
+            best = leg
     return legs
 
 
