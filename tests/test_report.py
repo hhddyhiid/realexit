@@ -240,7 +240,10 @@ class RouteAndPriceTests(unittest.TestCase):
         self.assertEqual(row["best_size_pct"], 10)
         self.assertTrue(row["route_limited"])
         self.assertAlmostEqual(row["realizable_usd"], 95.0, places=2)
-        self.assertEqual(row["ladder"][0]["floored_by_pct"], 10)
+        # The 100 % rung carries the confirmed best sale; the smaller rung keeps
+        # its own (worse) quote rather than being invented upward.
+        self.assertEqual(row["ladder"][-1]["floored_by_pct"], 10)
+        self.assertEqual(row["ladder"][0]["out_usd"], 2.5)
 
     def test_a_screen_price_far_above_a_live_small_sale_is_flagged(self):
         market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1}}

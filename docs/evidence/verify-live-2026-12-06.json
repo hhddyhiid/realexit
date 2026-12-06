@@ -1,35 +1,35 @@
 {
   "base": "https://sol.amerb.com",
-  "checked_at": "2026-12-06T02:07:58Z",
+  "checked_at": "2026-12-06T02:11:53Z",
   "service": {
     "ok": true,
     "service": "realexit",
-    "version": "0.5.9",
-    "build": "0.5.9-2026-12-06-calibration",
+    "version": "0.6.0",
+    "build": "0.6.0-2026-12-06-calibration",
     "coingecko_key": true,
     "cache": {
-      "hits": 147,
-      "misses": 62
+      "hits": 0,
+      "misses": 0
     }
   },
   "wallets": [
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
-      "ms": 1168,
+      "ms": 2715,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 2414.53,
-        "sold_nominal_usd": 2510.77,
+        "sellable_usd": 2419.79,
+        "sold_nominal_usd": 2509.88,
         "unsold_nominal_usd": 0.0,
-        "impact_usd": 96.24,
-        "nominal_usd": 2510.77,
-        "realizable_usd": 2414.53,
-        "haircut_usd": 96.24,
-        "haircut_pct": 3.8,
-        "sentence": "Your wallet shows $2,511 across the holdings we could estimate. Today, buyers' best quotes would pay about $2,415 for $2,511 of it \u2014 $96 of that screen value goes to price impact \u2014 and the other $0 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 9 position(s) worth $91 could not be estimated.",
+        "impact_usd": 90.09,
+        "nominal_usd": 2509.88,
+        "realizable_usd": 2419.79,
+        "haircut_usd": 90.09,
+        "haircut_pct": 3.6,
+        "sentence": "Your wallet shows $2,510 across the holdings we could estimate. Today, buyers' best quotes would pay about $2,420 for $2,510 of it \u2014 $90 of that screen value goes to price impact \u2014 and the other $0 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 9 position(s) worth $91 could not be estimated.",
         "biggest_offender": {
           "symbol": "STANK",
-          "haircut_usd": 38.86
+          "haircut_usd": 23.27
         },
         "method": "mixed",
         "coverage": {
@@ -57,18 +57,18 @@
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
-      "ms": 755,
+      "ms": 4772,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 492.0,
-        "sold_nominal_usd": 499.53,
+        "sellable_usd": 493.21,
+        "sold_nominal_usd": 500.31,
         "unsold_nominal_usd": 0.0,
-        "impact_usd": 7.53,
-        "nominal_usd": 499.53,
-        "realizable_usd": 492.0,
-        "haircut_usd": 7.53,
-        "haircut_pct": 1.5,
-        "sentence": "Your wallet shows $500 across the holdings we could estimate. Today, buyers' best quotes would pay about $492 for $500 of it \u2014 $8 of that screen value goes to price impact \u2014 and the other $0 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 79 position(s) worth $242 could not be estimated.",
+        "impact_usd": 7.1,
+        "nominal_usd": 500.31,
+        "realizable_usd": 493.21,
+        "haircut_usd": 7.1,
+        "haircut_pct": 1.4,
+        "sentence": "Your wallet shows $500 across the holdings we could estimate. Today, buyers' best quotes would pay about $493 for $500 of it \u2014 $7 of that screen value goes to price impact \u2014 and the other $0 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 79 position(s) worth $242 could not be estimated.",
         "biggest_offender": {
           "symbol": "OILINU",
           "haircut_usd": 1.98
@@ -79,7 +79,7 @@
           "deep": 12,
           "pools_checked": 36,
           "excluded_count": 79,
-          "excluded_nominal_usd": 241.93,
+          "excluded_nominal_usd": 241.91,
           "unpriced_count": 65,
           "skipped": 0
         }
@@ -90,7 +90,7 @@
         "deep": 12,
         "pools_checked": 36,
         "excluded_count": 79,
-        "excluded_nominal_usd": 241.93,
+        "excluded_nominal_usd": 241.91,
         "unpriced_count": 65,
         "skipped": 0
       },
@@ -99,21 +99,21 @@
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-      "ms": 1313,
+      "ms": 6364,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 90017888.79,
-        "sold_nominal_usd": 140098027.03,
-        "unsold_nominal_usd": 238946958.87,
-        "impact_usd": 50080138.23,
-        "nominal_usd": 379044985.9,
-        "realizable_usd": 90017888.79,
-        "haircut_usd": 289027097.11,
+        "sellable_usd": 89838034.14,
+        "sold_nominal_usd": 139921282.86,
+        "unsold_nominal_usd": 238985918.07,
+        "impact_usd": 50083248.72,
+        "nominal_usd": 378907200.92,
+        "realizable_usd": 89838034.14,
+        "haircut_usd": 289069166.78,
         "haircut_pct": 76.3,
-        "sentence": "Your wallet shows $379,044,986 across the holdings we could estimate. Today, buyers' best quotes would pay about $90,017,889 for $140,098,027 of it \u2014 $50,080,138 of that screen value goes to price impact \u2014 and the other $238,946,959 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 67 position(s) worth $46,218,303 could not be estimated.",
+        "sentence": "Your wallet shows $378,907,201 across the holdings we could estimate. Today, buyers' best quotes would pay about $89,838,034 for $139,921,283 of it \u2014 $50,083,249 of that screen value goes to price impact \u2014 and the other $238,985,918 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 67 position(s) worth $46,456,191 could not be estimated.",
         "biggest_offender": {
           "symbol": "dSOL",
-          "haircut_usd": 110907763.7
+          "haircut_usd": 110909331.7
         },
         "method": "mixed",
         "coverage": {
@@ -121,7 +121,7 @@
           "deep": 12,
           "pools_checked": 36,
           "excluded_count": 67,
-          "excluded_nominal_usd": 46218303.43,
+          "excluded_nominal_usd": 46456191.37,
           "unpriced_count": 243,
           "skipped": 0
         }
@@ -132,7 +132,7 @@
         "deep": 12,
         "pools_checked": 36,
         "excluded_count": 67,
-        "excluded_nominal_usd": 46218303.43,
+        "excluded_nominal_usd": 46456191.37,
         "unpriced_count": 243,
         "skipped": 0
       },
@@ -144,41 +144,41 @@
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "STANK",
-      "row_usd": 971.7,
-      "fresh_usd": 970.74,
-      "delta_pct": 0.1,
+      "row_usd": 982.28,
+      "fresh_usd": 981.95,
+      "delta_pct": 0.03,
       "selling_pct": 100
     },
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "$HACHI",
-      "row_usd": 620.38,
-      "fresh_usd": 619.64,
-      "delta_pct": 0.12,
+      "row_usd": 618.09,
+      "fresh_usd": 617.88,
+      "delta_pct": 0.03,
       "selling_pct": 100
     },
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "Teary",
-      "row_usd": 353.19,
-      "fresh_usd": 352.63,
-      "delta_pct": 0.16,
+      "row_usd": 351.71,
+      "fresh_usd": 351.59,
+      "delta_pct": 0.03,
       "selling_pct": 100
     },
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "STONKS",
-      "row_usd": 306.58,
-      "fresh_usd": 306.23,
-      "delta_pct": 0.12,
+      "row_usd": 305.42,
+      "fresh_usd": 305.31,
+      "delta_pct": 0.04,
       "selling_pct": 100
     },
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "POOSTANK",
-      "row_usd": 150.82,
-      "fresh_usd": 150.68,
-      "delta_pct": 0.09,
+      "row_usd": 150.42,
+      "fresh_usd": 150.36,
+      "delta_pct": 0.04,
       "selling_pct": 100
     },
     {
@@ -192,73 +192,73 @@
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
       "symbol": "Blackout",
-      "row_usd": 30.23,
-      "fresh_usd": 30.21,
-      "delta_pct": 0.05,
+      "row_usd": 30.12,
+      "fresh_usd": 30.12,
+      "delta_pct": -0.01,
       "selling_pct": 100
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
       "symbol": "SANTA",
       "row_usd": 26.63,
-      "fresh_usd": 26.78,
-      "delta_pct": -0.57,
+      "fresh_usd": 26.7,
+      "delta_pct": -0.27,
       "selling_pct": 100
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
       "symbol": "ELON",
-      "row_usd": 25.13,
-      "fresh_usd": 25.1,
-      "delta_pct": 0.14,
+      "row_usd": 25.05,
+      "fresh_usd": 25.04,
+      "delta_pct": 0.03,
       "selling_pct": 100
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
       "symbol": "COPPERINU",
-      "row_usd": 24.84,
+      "row_usd": 24.83,
       "fresh_usd": 24.84,
-      "delta_pct": 0.01,
+      "delta_pct": -0.03,
       "selling_pct": 100
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
       "symbol": "USDG",
-      "row_usd": 14340435.45,
-      "fresh_usd": 14312258.22,
-      "delta_pct": 0.2,
+      "row_usd": 14340021.78,
+      "fresh_usd": 14340021.78,
+      "delta_pct": -0.0,
       "selling_pct": 100
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
       "symbol": "dfdvSOL",
-      "row_usd": 9639360.72,
-      "fresh_usd": null,
-      "delta_pct": null,
-      "note": "no fresh quote at verification time"
+      "row_usd": 9602049.98,
+      "fresh_usd": 9605230.66,
+      "delta_pct": -0.03,
+      "selling_pct": 25.0
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
       "symbol": "JitoSOL",
-      "row_usd": 9359238.16,
-      "fresh_usd": 9359078.84,
+      "row_usd": 9332079.34,
+      "fresh_usd": 9331804.52,
       "delta_pct": 0.0,
       "selling_pct": 17.19
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
       "symbol": "dSOL",
-      "row_usd": 5837250.72,
-      "fresh_usd": 5854677.55,
-      "delta_pct": -0.3,
+      "row_usd": 5835682.72,
+      "fresh_usd": 5837615.79,
+      "delta_pct": -0.03,
       "selling_pct": 5.0
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
       "symbol": "PYUSD",
-      "row_usd": 2822452.65,
-      "fresh_usd": 4325801.04,
-      "delta_pct": -34.75,
+      "row_usd": 2823897.97,
+      "fresh_usd": 4326731.5,
+      "delta_pct": -34.73,
       "selling_pct": 100
     }
   ]

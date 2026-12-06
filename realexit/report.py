@@ -323,14 +323,27 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                 if repeat and repeat.get("out_usd"):
                     best_any = dict(best_any, out_usd=min(best_any["out_usd"], _round(repeat["out_usd"])),
                                     confirmed=True)
-            if best_any and (legs[-1]["out_usd"] is None or legs[-1]["out_usd"] < best_any["out_usd"]):
+            if best_any:
+                # Every published value comes from the confirmed sale. A rung whose
+                # own single-sample quote came back above it is capped (that sample
+                # was not reproducible), and the 100 % rung carries the confirmed
+                # value, floored by the sale that produced it.
+                def _set(leg, value, capped=False):
+                    leg["out_usd"] = value
+                    leg["haircut_pct"] = _display_haircut(leg["nominal_usd"], value)
+                    leg["floored_by_pct"] = best_any["size_pct"]
+                    leg["floored_by_usd"] = best_any.get("size_usd")
+                    leg["method"] = "router"
+                    if capped:
+                        leg["capped"] = True
                 for leg in legs:
-                    if leg["out_usd"] is None or leg["out_usd"] < best_any["out_usd"]:
-                        leg["out_usd"] = best_any["out_usd"]
-                        leg["haircut_pct"] = _display_haircut(leg["nominal_usd"], leg["out_usd"])
-                        leg["floored_by_pct"] = best_any["size_pct"]
-                        leg["floored_by_usd"] = best_any.get("size_usd")
-                        leg["method"] = "router"
+                    if leg["out_usd"] is not None and leg["out_usd"] > best_any["out_usd"]:
+                        _set(leg, best_any["out_usd"], capped=leg["sell_pct"] < best_any["size_pct"])
+                if legs[-1]["out_usd"] is None or legs[-1]["out_usd"] < best_any["out_usd"]:
+                    _set(legs[-1], best_any["out_usd"])
+                    for leg in legs[:-1]:
+                        if leg["out_usd"] is not None and leg["out_usd"] > legs[-1]["out_usd"]:
+                            _set(leg, legs[-1]["out_usd"], capped=True)
             for leg in legs:
                 leg["tokens"] = _round(leg["tokens"], 8)
                 leg["nominal_usd"] = _round(leg["nominal_usd"])
@@ -357,8 +370,8 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             # A pool that can pay nothing is indistinguishable from no market;
             # printing "$0" would be a claim the data does not support.
             legs, real, method = _blank_legs(item["amount"]), None, None
-        impact = (top_quote.get("impact_pct") if method == "router" else pool_result.get("impact_pct")) \
-            if (top_quote or pools) else None
+        impact = (top_quote.get("impact_pct") if method == "router" and top_quote
+                  else pool_result.get("impact_pct")) if (top_quote or pools) else None
         deepest = pools[0] if pools else None
         ignored_pools = len([p for p in all_pools if not counts_as_usd(p)]) if all_pools else 0
         reasons_list = reasons(pools, risk, 0, bool(top_quote), price_stale=price_disagreement,
