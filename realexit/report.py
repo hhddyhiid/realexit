@@ -427,6 +427,8 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                                   else (_round(nominal) if real is not None else None)),
             "unsold_nominal_usd": (_round((nominal or 0) * (1 - (floored_by if route_limited else 100) / 100))
                                    if nominal is not None and real is not None else None),
+            "impact_usd": (_round((nominal or 0) * ((floored_by if route_limited else 100) / 100) - real)
+                           if nominal is not None and real is not None else None),
             "pool_depth_usd": _round(pool_depth) if pools else None,
             "best_size_pct": floored_by if route_limited else None,
             "quote_available": bool(top_quote),
@@ -462,11 +464,14 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
     methods = {row["method"] for row in estimated if row["method"]}
     method = "mixed" if len(methods) > 1 else next(iter(methods), "pool-model")
     unpriced_total = len(unpriced_rows) + len(rest_unpriced)
+    sold_nominal = sum((row["nominal_usd"] or 0) * (row["sellable_pct"] or 0) / 100 for row in estimated)
+    unsold_nominal = max(0.0, nominal_total - sold_nominal)
+    impact = max(0.0, sold_nominal - real_total)
     if nominal_total > 0:
         sentence = (f"Your wallet shows ${nominal_total:,.0f} across the holdings we could estimate. "
-                    f"Today, buyers' best quotes would pay about ${real_total:,.0f} for it. "
-                    f"The other ${haircut_total:,.0f} of screen value is what nobody is offering to buy "
-                    f"today at any size we could quote, so those tokens stay in the wallet.")
+                    f"Today, buyers' best quotes would pay about ${real_total:,.0f} for ${sold_nominal:,.0f} of it — "
+                    f"${impact:,.0f} of that screen value goes to price impact — and the other ${unsold_nominal:,.0f} "
+                    f"belongs to tokens no quote would buy at any size we tried, so they stay in the wallet.")
         if excluded_count:
             sentence += (f" Another {excluded_count} position(s) worth ${excluded_nominal:,.0f} could not be estimated."
                          if excluded_nominal > 0 else f" Another {excluded_count} position(s) could not be priced.")
@@ -478,7 +483,10 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         "currency": {"code": "usd", "symbol": "$", "rate": 1.0},
         "headline": {"label": "Covered holdings",
                      "sellable_usd": _round(real_total),
+                     "sold_nominal_usd": _round(sum((row["nominal_usd"] or 0) * (row["sellable_pct"] or 0) / 100
+                                                    for row in estimated)),
                      "unsold_nominal_usd": _round(sum(row["unsold_nominal_usd"] or 0 for row in estimated)),
+                     "impact_usd": _round(sum(row["impact_usd"] or 0 for row in estimated)),
                      "nominal_usd": _round(nominal_total), "realizable_usd": _round(real_total),
                      "haircut_usd": _round(haircut_total), "haircut_pct": _display_haircut(nominal_total, real_total),
                      "sentence": sentence,

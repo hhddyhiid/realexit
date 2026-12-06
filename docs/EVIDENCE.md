@@ -5,16 +5,20 @@ Every report carries the build id of the service that produced it (`build`), and
 results, so an evidence file can be reconciled with the code that served it.
 
 Run captured by `python3 ops/verify_live.py --json docs/evidence/verify-live-2026-12-06.json`
-at **2026-12-06T01:58:00Z** (= 09:58 HKT).
+at **2026-12-06T02:02:00Z** (= 10:02 HKT).
 
-**Service:** `realexit` version `0.5.4`, build `0.5.4-2026-12-06-calibration`,
+**Service:** `realexit` version `0.5.5`, build `0.5.5-2026-12-06-calibration`,
 CoinGecko key configured: `True`.
 
 | Wallet | Token accounts | Screen value | Exit today | Estimated rows | Disclosed, not estimated | No price | Response |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `C8kCGN…TyzZ` | 32 | $2,509 | $2,414 | 23 | 9 | 0 | 1,510 ms (cold; ~1,000 ms warm) |
-| `8X8ZVr…xYW6` | 175 | $489 | $483 | 30 | 80 | 65 | 2,840 ms (cold; ~900 ms warm) |
-| `9DrvZv…Wpmo` | 346 | $378,640,092 | $94,873,877 | 36 | 67 | 243 | 4,915 ms (cold; ~1,100 ms warm) |
+| `C8kCGN…TyzZ` | 32 | $2,525 | $2,428 | 23 | 9 | 0 | 2,468 ms (cold; ~1,000 ms warm) |
+| `8X8ZVr…xYW6` | 175 | $498 | $491 | 30 | 80 | 65 | 3,911 ms (cold; ~900 ms warm) |
+| `9DrvZv…Wpmo` | 346 | $379,148,981 | $90,707,984 | 36 | 67 | 243 | 5,340 ms (cold; ~1,100 ms warm) |
+
+For the fund wallet the accounting is exact and checkable: $151,517,358 of screen value is in the sale,
+$60,809,374 of it is price impact, $90,707,984 is the cash, and $227,631,622 of screen value belongs to
+tokens no quote would buy at any size tested (it stays in the wallet).
 
 The verifier also re-runs the arithmetic and asserts that
 
@@ -28,6 +32,7 @@ The verifier also re-runs the arithmetic and asserts that
   from the screen price by more than 20 %;
 - a USDC row exits 1:1;
 - `estimated + excluded + unpriced + skipped == token_count` for each wallet;
+- sold nominal + unsold nominal == the covered nominal, and sold nominal − price impact == the proceeds;
 - no row claims a method without a value, or a value without a method;
 - the published calibration run (`/api/validation`) matches its own rows —
   every model value recomputes from the recorded pool snapshot, every quote has

@@ -83,6 +83,17 @@ def check_report(report: dict, wallet: str) -> list[str]:
         expected = max(0.0, (1 - headline["realizable_usd"] / headline["nominal_usd"]) * 100)
         if abs(headline["haircut_pct"] - expected) > 0.2:
             problems.append(f"headline haircut {headline['haircut_pct']} != {expected:.1f}")
+    # Cash and inventory must add up: N = sold + unsold, and sold = proceeds + impact.
+    sold = headline.get("sold_nominal_usd")
+    unsold = headline.get("unsold_nominal_usd")
+    impact = headline.get("impact_usd")
+    if None not in (sold, unsold) and not close(sold + unsold, headline.get("nominal_usd")):
+        problems.append(f"headline sold {sold} + unsold {unsold} != nominal {headline.get('nominal_usd')}")
+    if None not in (sold, impact) and not close(sold - impact, headline.get("realizable_usd")):
+        problems.append(f"headline sold {sold} - impact {impact} != proceeds {headline.get('realizable_usd')}")
+    if None not in (sold, unsold) and not close(sold, sum((row.get("nominal_usd") or 0) * (row.get("sellable_pct") or 0) / 100
+                                                         for row in estimated), 0.01):
+        problems.append("headline sold nominal does not match the rows it covers")
     if coverage.get("estimated") != len(estimated):
         problems.append(f"coverage.estimated {coverage.get('estimated')} != {len(estimated)} estimated rows")
     buckets = (coverage.get("estimated") or 0) + (coverage.get("excluded_count") or 0) + \
