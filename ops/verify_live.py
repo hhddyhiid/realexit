@@ -76,6 +76,20 @@ def check_simulation(report: dict) -> list[str]:
     covered = [row for row in report.get("rows") or [] if row.get("realizable_usd") is not None]
     if len(steps) != len(covered):
         problems.append(f"simulation has {len(steps)} steps for {len(covered)} covered rows")
+    step_mints = {step.get("mint") for step in steps}
+    row_mints = {row.get("mint") for row in covered}
+    if step_mints != row_mints:
+        missing = row_mints - step_mints
+        extra = step_mints - row_mints
+        problems.append(f"simulation steps do not match the covered rows by mint "
+                        f"(missing {sorted(missing)[:3]}, extra {sorted(extra)[:3]})")
+    by_mint = {row.get("mint"): row for row in covered}
+    for step in steps:
+        row = by_mint.get(step.get("mint"))
+        if row is not None and not close(step.get("nominal_usd") or 0, row.get("nominal_usd") or 0, 0.001):
+            problems.append(f"{step.get('symbol')}: step nominal {step.get('nominal_usd')} != row nominal {row.get('nominal_usd')}")
+        if row is not None and (step.get("proceeds_usd") or 0) > (row.get("realizable_usd") or 0) * 1.0001 + 0.01:
+            problems.append(f"{step.get('symbol')}: the one-pass sale pays more than the row's own quote")
     nominals = [step.get("nominal_usd") or 0 for step in steps]
     if nominals != sorted(nominals, reverse=True):
         problems.append("simulation steps are not ordered largest first")
@@ -315,8 +329,8 @@ def check_quotes(reports: dict) -> tuple[list[str], list[dict]]:
             # Whale-size routes still move between calls, but the published value
             # is the lower of two quotes at the winning size, so it should sit
             # close to a third. What this refuses is a value the market no longer
-            # supports: 35 % on a material row, 25 % on everything else.
-            limit = 35 if row["realizable_usd"] >= 1_000_000 else 25
+            # supports: 25 % on a material row, 20 % on everything else.
+            limit = 25 if row["realizable_usd"] >= 1_000_000 else 20
             if delta > limit:
                 problems.append(f"{row.get('symbol')}: the report values this sale {delta:.0f} % above a fresh quote "
                                 f"(limit {limit} %)")
