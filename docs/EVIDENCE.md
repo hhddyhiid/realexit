@@ -5,16 +5,16 @@ Every report carries the build id of the service that produced it (`build`), and
 results, so an evidence file can be reconciled with the code that served it.
 
 Run captured by `python3 ops/verify_live.py --json docs/evidence/verify-live-2026-12-06.json`
-at **2026-12-06T01:44:00Z** (= 09:44 HKT).
+at **2026-12-06T01:58:00Z** (= 09:58 HKT).
 
-**Service:** `realexit` version `0.5.3`, build `0.5.3-2026-12-06-calibration`,
+**Service:** `realexit` version `0.5.4`, build `0.5.4-2026-12-06-calibration`,
 CoinGecko key configured: `True`.
 
 | Wallet | Token accounts | Screen value | Exit today | Estimated rows | Disclosed, not estimated | No price | Response |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `C8kCGN…TyzZ` | 32 | $2,519 | $2,421 | 23 | 9 | 0 | 1,497 ms (cold; ~1,000 ms warm) |
-| `8X8ZVr…xYW6` | 175 | $478 | $469 | 30 | 80 | 65 | 3,172 ms (cold; ~900 ms warm) |
-| `9DrvZv…Wpmo` | 346 | $378,612,365 | $86,671,207 | 36 | 67 | 243 | 3,479 ms (cold; ~1,100 ms warm) |
+| `C8kCGN…TyzZ` | 32 | $2,509 | $2,414 | 23 | 9 | 0 | 1,510 ms (cold; ~1,000 ms warm) |
+| `8X8ZVr…xYW6` | 175 | $489 | $483 | 30 | 80 | 65 | 2,840 ms (cold; ~900 ms warm) |
+| `9DrvZv…Wpmo` | 346 | $378,640,092 | $94,873,877 | 36 | 67 | 243 | 4,915 ms (cold; ~1,100 ms warm) |
 
 The verifier also re-runs the arithmetic and asserts that
 
@@ -50,10 +50,10 @@ per row and the quote timestamps are what stay comparable.
 `docs/evidence/calibration-latest.json`, measured 2026-12-06T01:44:07Z by
 `ops/calibrate_big.py` against the same wallet, is the second half of the evidence:
 
-- 53 sizes, 53 successful Jupiter quotes, 20 sizes where the pool model declined to
+- 67 sizes, 67 successful Jupiter quotes, 22 sizes where the pool model declined to
   publish, 8 non-monotonic quote pairs;
-- over the 30 rows whose price came from a market feed: median model error **0.9 %**
-  under $10 k (worst 2.2 %), 7.0 % between $10 k and $1 M, 68.1 % above $1 M (where
+- over the 40 rows whose price came from a market feed: median model error **0.6 %**
+  under $10 k (worst 5.0 %), 7.1 % between $10 k and $1 M, 68.5 % above $1 M (where
   the router reaches liquidity CoinGecko does not list);
 - `python3 ops/calibrate_big.py --verify docs/evidence/calibration-latest.json`
   re-derives every published number with no key and no network.

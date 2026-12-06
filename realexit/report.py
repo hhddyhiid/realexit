@@ -25,6 +25,10 @@ log = logging.getLogger(__name__)
 # the ladder sizes would have valued dSOL at $4.1 M when a 10 % sale quoted $11 M.
 QUOTE_SIZES = (5, 10, 25, 50, 100)
 LADDER_SIZES = (25, 50, 100)
+# A whale position is not sold in round fractions of itself: a $10 M sale can
+# quote 1.7x what a 5 % slice does. So the grid also asks for round dollar sizes,
+# and the best quote across both grids is the position's value.
+QUOTE_ANCHORS = (1_000_000, 10_000_000)
 # A small live sale is the cheapest way to check the token's screen price: it
 # turns "the price is wrong" from a suspicion into a number.
 PROBE_USD = 1_000
@@ -229,6 +233,11 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         if price > 0:
             probe_tokens = min(item["amount"], PROBE_USD / price)
             sizes["probe"] = _quote(deps, item["mint"], probe_tokens, item.get("decimals", 0))
+            nominal = item["amount"] * price
+            for usd in QUOTE_ANCHORS:
+                if nominal >= usd * 1.05:
+                    sizes[("abs", usd)] = _quote(deps, item["mint"], usd / price,
+                                                 item.get("decimals", 0))
         return item["mint"], sizes
 
     quotes = {}
@@ -242,15 +251,28 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             quotes[mint] = {pct: value for pct, value in by_size.items() if value}
 
     def best_executable(quote_sizes, amount, price):
-        """The most any live quote returned, and the size that produced it."""
+        """The most any live quote returned, and the size that produced it.
+
+        Percentage rungs and round dollar sizes both count: the point is to find
+        the sale the market actually absorbs, not to be tied to the ladder.
+        """
         best = None
-        for pct, quote in quote_sizes.items():
-            if not isinstance(pct, int) or not quote:
+        total = (amount or 0) * (price or 0)
+        if not total:
+            return None
+        for key, quote in quote_sizes.items():
+            if not quote or not total:
                 continue
-            nominal = amount * pct / 100 * price
-            value = min(quote["out_usd"], nominal) if nominal else quote["out_usd"]
+            if isinstance(key, int):
+                size_usd, size_pct = total * key / 100, float(key)
+            elif isinstance(key, tuple) and key and key[0] == "abs":
+                size_usd, size_pct = float(key[1]), key[1] / total * 100
+            else:
+                continue
+            value = min(quote["out_usd"], size_usd)
             if best is None or value > best["out_usd"]:
-                best = {"out_usd": _round(value), "size_pct": pct, "nominal_usd": _round(nominal)}
+                best = {"out_usd": _round(value), "size_pct": round(size_pct, 2),
+                        "size_usd": _round(size_usd), "nominal_usd": _round(size_usd)}
         return best
 
     rows = []
@@ -297,6 +319,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                         leg["out_usd"] = best_any["out_usd"]
                         leg["haircut_pct"] = _display_haircut(leg["nominal_usd"], leg["out_usd"])
                         leg["floored_by_pct"] = best_any["size_pct"]
+                        leg["floored_by_usd"] = best_any.get("size_usd")
                         leg["method"] = "router"
             for leg in legs:
                 leg["tokens"] = _round(leg["tokens"], 8)
@@ -400,6 +423,8 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             "price_suspect": price_suspect,
             "route_limited": route_limited,
             "sellable_pct": (floored_by if route_limited else (100 if real is not None else None)),
+            "sellable_size_usd": (legs[-1].get("floored_by_usd") if route_limited
+                                  else (_round(nominal) if real is not None else None)),
             "unsold_nominal_usd": (_round((nominal or 0) * (1 - (floored_by if route_limited else 100) / 100))
                                    if nominal is not None and real is not None else None),
             "pool_depth_usd": _round(pool_depth) if pools else None,

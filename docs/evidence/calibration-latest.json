@@ -1,7 +1,7 @@
 {
   "kind": "realexit-calibration",
-  "version": "0.5.2",
-  "as_of": "2026-12-06T01:44:07.144Z",
+  "version": "0.5.3",
+  "as_of": "2026-12-06T01:57:15.628Z",
   "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
   "executable_impact_pct": 5.0,
   "bands": [
@@ -68,6 +68,65 @@
       "price_source": "coingecko batch price",
       "position_tokens": 1715690.361779227,
       "position_nominal_usd": 116745014.42,
+      "size_label": "$100",
+      "tokens": 1.46960482,
+      "raw_amount": 1469604822,
+      "nominal_usd": 100.0,
+      "model": {
+        "out_usd": null,
+        "impact_pct": null,
+        "pools_used": 0,
+        "pools": [
+          {
+            "address": "Hvgtck2ggwcTRuCg8wcK2qBtSfbMJwt5fYfizMUTBQX3",
+            "name": "dSOL / SOL",
+            "reserve_usd": 153.9912,
+            "volume_h24_usd": 0.0,
+            "price_usd": 80.1470318879,
+            "created_at": "2024-04-11T06:32:00Z",
+            "base_mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+            "quote_mint": "So11111111111111111111111111111111111111112",
+            "base_price_usd": 80.1470318879,
+            "quote_price_usd": 67.7767377313848
+          },
+          {
+            "address": "AXDU3FWC2RS217V4iBWkAndRHkVWY2HR5ripLZDTMX1x",
+            "name": "dSOL / SOL",
+            "reserve_usd": 44.6605,
+            "volume_h24_usd": 0.0,
+            "price_usd": 84.1782355516,
+            "created_at": "2025-01-15T05:38:20Z",
+            "base_mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+            "quote_mint": "So11111111111111111111111111111111111111112",
+            "base_price_usd": 84.1782355516,
+            "quote_price_usd": 71.0838433546
+          }
+        ],
+        "depth_usd": 99.33,
+        "unavailable_reason": "the pools it can use hold $99 against a $100 sale -- too shallow to model"
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 104.959819,
+        "impact_pct": 0.0,
+        "route": "Sanctum Infinity \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:42.329Z",
+        "slot": 478004045,
+        "latency_ms": 38
+      },
+      "error_pct": null,
+      "haircut_model_pct": null,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "dSOL",
+      "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+      "role": "named position",
+      "decimals": 9,
+      "price_usd": 68.0455034416,
+      "price_source": "coingecko batch price",
+      "position_tokens": 1715690.361779227,
+      "position_nominal_usd": 116745014.42,
       "size_label": "$1,000",
       "tokens": 14.69604822,
       "raw_amount": 14696048224,
@@ -107,12 +166,71 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 1048.653684,
+        "out_usd": 1049.663899,
         "impact_pct": 0.0,
-        "route": "Sanctum Infinity \u2192 BisonFi \u2192 Deriverse",
-        "quoted_at": "2026-12-06T01:43:40.572Z",
-        "slot": 478000369,
-        "latency_ms": 42
+        "route": "Sanctum Infinity \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:42.767Z",
+        "slot": 478004047,
+        "latency_ms": 57
+      },
+      "error_pct": null,
+      "haircut_model_pct": null,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "dSOL",
+      "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+      "role": "named position",
+      "decimals": 9,
+      "price_usd": 68.0455034416,
+      "price_source": "coingecko batch price",
+      "position_tokens": 1715690.361779227,
+      "position_nominal_usd": 116745014.42,
+      "size_label": "$3,000",
+      "tokens": 44.08814467,
+      "raw_amount": 44088144672,
+      "nominal_usd": 3000.0,
+      "model": {
+        "out_usd": null,
+        "impact_pct": null,
+        "pools_used": 0,
+        "pools": [
+          {
+            "address": "Hvgtck2ggwcTRuCg8wcK2qBtSfbMJwt5fYfizMUTBQX3",
+            "name": "dSOL / SOL",
+            "reserve_usd": 153.9912,
+            "volume_h24_usd": 0.0,
+            "price_usd": 80.1470318879,
+            "created_at": "2024-04-11T06:32:00Z",
+            "base_mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+            "quote_mint": "So11111111111111111111111111111111111111112",
+            "base_price_usd": 80.1470318879,
+            "quote_price_usd": 67.7767377313848
+          },
+          {
+            "address": "AXDU3FWC2RS217V4iBWkAndRHkVWY2HR5ripLZDTMX1x",
+            "name": "dSOL / SOL",
+            "reserve_usd": 44.6605,
+            "volume_h24_usd": 0.0,
+            "price_usd": 84.1782355516,
+            "created_at": "2025-01-15T05:38:20Z",
+            "base_mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+            "quote_mint": "So11111111111111111111111111111111111111112",
+            "base_price_usd": 84.1782355516,
+            "quote_price_usd": 71.0838433546
+          }
+        ],
+        "depth_usd": 99.33,
+        "unavailable_reason": "the pools it can use hold $99 against a $3,000 sale -- too shallow to model"
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 3149.012733,
+        "impact_pct": 0.0,
+        "route": "Sanctum Infinity \u2192 BisonFi \u2192 Hadron",
+        "quoted_at": "2026-12-06T01:56:43.224Z",
+        "slot": 478004048,
+        "latency_ms": 41
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -166,12 +284,12 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 10485.923042,
+        "out_usd": 10498.228392,
         "impact_pct": 0.0,
-        "route": "Sanctum Infinity \u2192 BisonFi \u2192 Deriverse",
-        "quoted_at": "2026-12-06T01:43:41.014Z",
-        "slot": 478000371,
-        "latency_ms": 43
+        "route": "Sanctum Infinity \u2192 BisonFi \u2192 Byreal",
+        "quoted_at": "2026-12-06T01:56:43.665Z",
+        "slot": 478004052,
+        "latency_ms": 42
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -225,12 +343,12 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 104856.305969,
+        "out_usd": 104952.621709,
         "impact_pct": 0.0,
         "route": "Sanctum Infinity \u2192 BisonFi \u2192 Deriverse",
-        "quoted_at": "2026-12-06T01:43:41.458Z",
-        "slot": 478000373,
-        "latency_ms": 59
+        "quoted_at": "2026-12-06T01:56:44.108Z",
+        "slot": 478004054,
+        "latency_ms": 44
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -284,12 +402,12 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 1038148.888364,
+        "out_usd": 1038618.297416,
         "impact_pct": 0.0,
         "route": "Sanctum \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:41.917Z",
-        "slot": 478000375,
-        "latency_ms": 47
+        "quoted_at": "2026-12-06T01:56:44.552Z",
+        "slot": 478004056,
+        "latency_ms": 38
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -343,12 +461,12 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 1209483.580928,
+        "out_usd": 1209973.898767,
         "impact_pct": 0.0,
         "route": "Sanctum \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:42.364Z",
-        "slot": 478000377,
-        "latency_ms": 42
+        "quoted_at": "2026-12-06T01:56:44.990Z",
+        "slot": 478004058,
+        "latency_ms": 47
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -402,16 +520,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 5772467.986504,
-        "impact_pct": 2.181,
+        "out_usd": 5777066.1604,
+        "impact_pct": 2.096,
         "route": "Sanctum \u2192 Perps",
-        "quoted_at": "2026-12-06T01:43:42.806Z",
-        "slot": 478000379,
-        "latency_ms": 46
+        "quoted_at": "2026-12-06T01:56:45.437Z",
+        "slot": 478004061,
+        "latency_ms": 44
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 1.11
+      "haircut_router_pct": 1.03
     },
     {
       "symbol": "dSOL",
@@ -461,16 +579,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 9798576.739332,
-        "impact_pct": 3.075,
+        "out_usd": 9806881.692928,
+        "impact_pct": 2.986,
         "route": "Sanctum \u2192 Perps",
-        "quoted_at": "2026-12-06T01:43:43.252Z",
-        "slot": 478000381,
-        "latency_ms": 50
+        "quoted_at": "2026-12-06T01:56:45.882Z",
+        "slot": 478004062,
+        "latency_ms": 46
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 2.01
+      "haircut_router_pct": 1.93
     },
     {
       "symbol": "dSOL",
@@ -520,12 +638,12 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 3404438.889119,
-        "impact_pct": 71.154,
+        "out_usd": 3403860.694731,
+        "impact_pct": 71.157,
         "route": "Sanctum \u2192 Raydium",
-        "quoted_at": "2026-12-06T01:43:43.702Z",
-        "slot": 478000383,
-        "latency_ms": 43
+        "quoted_at": "2026-12-06T01:56:46.328Z",
+        "slot": 478004064,
+        "latency_ms": 41
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -579,16 +697,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 4087902.086484,
-        "impact_pct": 86.145,
+        "out_usd": 4087487.422954,
+        "impact_pct": 86.146,
         "route": "Sanctum \u2192 Raydium",
-        "quoted_at": "2026-12-06T01:43:44.146Z",
-        "slot": 478000386,
-        "latency_ms": 46
+        "quoted_at": "2026-12-06T01:56:46.770Z",
+        "slot": 478004066,
+        "latency_ms": 44
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 85.99
+      "haircut_router_pct": 86.0
     },
     {
       "symbol": "dSOL",
@@ -638,12 +756,12 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 85728.019622,
+        "out_usd": 85800.206,
         "impact_pct": 99.855,
         "route": "Sanctum Infinity \u2192 Saber \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:44.592Z",
-        "slot": 478000388,
-        "latency_ms": 44
+        "quoted_at": "2026-12-06T01:56:47.214Z",
+        "slot": 478004068,
+        "latency_ms": 45
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -697,16 +815,66 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 85724.736755,
+        "out_usd": 85798.557748,
         "impact_pct": 99.927,
         "route": "Sanctum Infinity \u2192 Saber \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:45.036Z",
-        "slot": 478000390,
-        "latency_ms": 42
+        "quoted_at": "2026-12-06T01:56:47.659Z",
+        "slot": 478004070,
+        "latency_ms": 43
       },
       "error_pct": null,
       "haircut_model_pct": null,
       "haircut_router_pct": 99.93
+    },
+    {
+      "symbol": "dfdvSOL",
+      "mint": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+      "role": "named position",
+      "decimals": 9,
+      "price_usd": 132.154709442,
+      "price_source": "deepest pool price (no batch price)",
+      "position_tokens": 629714.298189888,
+      "position_nominal_usd": 83219710.11,
+      "size_label": "$100",
+      "tokens": 0.75668889,
+      "raw_amount": 756688887,
+      "nominal_usd": 100.0,
+      "model": {
+        "out_usd": 98.2,
+        "impact_pct": 1.837,
+        "pools_used": 2,
+        "depth_usd": 6434.17,
+        "pools": [
+          {
+            "name": "dfdvSOL / SOL",
+            "reserve_usd": 12860.1121,
+            "price_usd": 132.154709442,
+            "volume_h24_usd": 0.0,
+            "created_at": "2025-06-16T01:55:58Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "dfdvSOL / SOL",
+            "reserve_usd": 8.2342,
+            "price_usd": 149.2980365387,
+            "volume_h24_usd": 0.0,
+            "created_at": "2025-06-01T19:28:51Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 48.943789,
+        "impact_pct": 0.0,
+        "route": "Sanctum \u2192 Hadron",
+        "quoted_at": "2026-12-06T01:56:48.303Z",
+        "slot": 478004073,
+        "latency_ms": 41
+      },
+      "error_pct": 100.64,
+      "haircut_model_pct": 1.8,
+      "haircut_router_pct": 51.06
     },
     {
       "symbol": "dfdvSOL",
@@ -747,16 +915,66 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 489.054777,
-        "impact_pct": 0.025,
-        "route": "Sanctum \u2192 GoonFi V2",
-        "quoted_at": "2026-12-06T01:43:45.871Z",
-        "slot": 478000394,
-        "latency_ms": 40
+        "out_usd": 489.432768,
+        "impact_pct": 0.0,
+        "route": "Sanctum \u2192 Hadron",
+        "quoted_at": "2026-12-06T01:56:48.744Z",
+        "slot": 478004075,
+        "latency_ms": 41
       },
-      "error_pct": 76.53,
+      "error_pct": 76.39,
       "haircut_model_pct": 13.67,
-      "haircut_router_pct": 51.09
+      "haircut_router_pct": 51.06
+    },
+    {
+      "symbol": "dfdvSOL",
+      "mint": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+      "role": "named position",
+      "decimals": 9,
+      "price_usd": 132.154709442,
+      "price_source": "deepest pool price (no batch price)",
+      "position_tokens": 629714.298189888,
+      "position_nominal_usd": 83219710.11,
+      "size_label": "$3,000",
+      "tokens": 22.70066661,
+      "raw_amount": 22700666610,
+      "nominal_usd": 3000.0,
+      "model": {
+        "out_usd": 2041.94,
+        "impact_pct": 31.941,
+        "pools_used": 2,
+        "depth_usd": 6434.17,
+        "pools": [
+          {
+            "name": "dfdvSOL / SOL",
+            "reserve_usd": 12860.1121,
+            "price_usd": 132.154709442,
+            "volume_h24_usd": 0.0,
+            "created_at": "2025-06-16T01:55:58Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "dfdvSOL / SOL",
+            "reserve_usd": 8.2342,
+            "price_usd": 149.2980365387,
+            "volume_h24_usd": 0.0,
+            "created_at": "2025-06-01T19:28:51Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 1468.403888,
+        "impact_pct": 0.0,
+        "route": "Sanctum \u2192 BisonFi \u2192 Hadron",
+        "quoted_at": "2026-12-06T01:56:49.186Z",
+        "slot": 478004077,
+        "latency_ms": 49
+      },
+      "error_pct": 39.06,
+      "haircut_model_pct": 31.94,
+      "haircut_router_pct": 51.05
     },
     {
       "symbol": "dfdvSOL",
@@ -797,16 +1015,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 4886.448505,
-        "impact_pct": 0.109,
-        "route": "Sanctum \u2192 Sanctum Infinity \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:46.311Z",
-        "slot": 478000396,
-        "latency_ms": 52
+        "out_usd": 4889.684287,
+        "impact_pct": 0.036,
+        "route": "Sanctum Infinity \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:49.636Z",
+        "slot": 478004079,
+        "latency_ms": 47
       },
-      "error_pct": -19.97,
+      "error_pct": -20.02,
       "haircut_model_pct": 60.89,
-      "haircut_router_pct": 51.14
+      "haircut_router_pct": 51.1
     },
     {
       "symbol": "dfdvSOL",
@@ -847,16 +1065,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 48845.329269,
-        "impact_pct": 0.148,
-        "route": "Sanctum Infinity \u2192 BisonFi \u2192 Deriverse",
-        "quoted_at": "2026-12-06T01:43:46.764Z",
-        "slot": 478000398,
-        "latency_ms": 54
+        "out_usd": 48901.026976,
+        "impact_pct": 0.028,
+        "route": "Sanctum \u2192 Sanctum Infinity \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:50.083Z",
+        "slot": 478004081,
+        "latency_ms": 50
       },
-      "error_pct": -87.63,
+      "error_pct": -87.64,
       "haircut_model_pct": 93.96,
-      "haircut_router_pct": 51.15
+      "haircut_router_pct": 51.1
     },
     {
       "symbol": "dfdvSOL",
@@ -906,16 +1124,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 406047.616004,
-        "impact_pct": 0.257,
-        "route": "Sanctum Infinity \u2192 BisonFi \u2192 WhaleStreet \u2192 GoonFi V2",
-        "quoted_at": "2026-12-06T01:43:47.219Z",
-        "slot": 478000400,
-        "latency_ms": 48
+        "out_usd": 406486.620556,
+        "impact_pct": 0.142,
+        "route": "Sanctum Infinity \u2192 GoonFi V2 \u2192 WhaleStreet \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:50.533Z",
+        "slot": 478004083,
+        "latency_ms": 45
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 51.21
+      "haircut_router_pct": 51.16
     },
     {
       "symbol": "dfdvSOL",
@@ -965,16 +1183,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 487870.510829,
-        "impact_pct": 0.267,
-        "route": "Sanctum Infinity \u2192 WhaleStreet \u2192 GoonFi V2 \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:47.666Z",
-        "slot": 478000402,
-        "latency_ms": 54
+        "out_usd": 488224.319695,
+        "impact_pct": 0.188,
+        "route": "Sanctum Infinity \u2192 GoonFi V2 \u2192 WhaleStreet \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:50.979Z",
+        "slot": 478004086,
+        "latency_ms": 46
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 51.21
+      "haircut_router_pct": 51.18
     },
     {
       "symbol": "dfdvSOL",
@@ -1024,16 +1242,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 2002561.998624,
-        "impact_pct": 1.616,
+        "out_usd": 2004460.726876,
+        "impact_pct": 1.516,
         "route": "Sanctum \u2192 GoonFi V2 \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:48.121Z",
-        "slot": 478000404,
-        "latency_ms": 46
+        "quoted_at": "2026-12-06T01:56:51.426Z",
+        "slot": 478004088,
+        "latency_ms": 50
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 51.87
+      "haircut_router_pct": 51.83
     },
     {
       "symbol": "dfdvSOL",
@@ -1083,16 +1301,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 3956778.417053,
-        "impact_pct": 2.804,
-        "route": "Sanctum \u2192 Whirlpool \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:48.567Z",
-        "slot": 478000407,
+        "out_usd": 3960981.559133,
+        "impact_pct": 2.694,
+        "route": "Sanctum \u2192 BisonFi \u2192 Whirlpool",
+        "quoted_at": "2026-12-06T01:56:51.876Z",
+        "slot": 478004090,
         "latency_ms": 47
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 52.45
+      "haircut_router_pct": 52.4
     },
     {
       "symbol": "dfdvSOL",
@@ -1142,16 +1360,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 4626616.114056,
-        "impact_pct": 5.421,
+        "out_usd": 4629593.870685,
+        "impact_pct": 5.353,
         "route": "Sanctum \u2192 Perps",
-        "quoted_at": "2026-12-06T01:43:49.015Z",
-        "slot": 478000409,
-        "latency_ms": 45
+        "quoted_at": "2026-12-06T01:56:52.323Z",
+        "slot": 478004092,
+        "latency_ms": 44
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 53.73
+      "haircut_router_pct": 53.7
     },
     {
       "symbol": "dfdvSOL",
@@ -1201,16 +1419,16 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 9501316.97108,
-        "impact_pct": 6.642,
+        "out_usd": 9507410.609521,
+        "impact_pct": 6.576,
         "route": "Sanctum \u2192 Perps",
-        "quoted_at": "2026-12-06T01:43:49.460Z",
-        "slot": 478000411,
-        "latency_ms": 42
+        "quoted_at": "2026-12-06T01:56:52.768Z",
+        "slot": 478004095,
+        "latency_ms": 46
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 54.33
+      "haircut_router_pct": 54.3
     },
     {
       "symbol": "dfdvSOL",
@@ -1260,12 +1478,12 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 3828345.166133,
+        "out_usd": 3828004.054474,
         "impact_pct": 81.192,
         "route": "Sanctum \u2192 Raydium",
-        "quoted_at": "2026-12-06T01:43:49.902Z",
-        "slot": 478000413,
-        "latency_ms": 45
+        "quoted_at": "2026-12-06T01:56:53.215Z",
+        "slot": 478004097,
+        "latency_ms": 39
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -1319,12 +1537,12 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 85724.021701,
+        "out_usd": 85833.697165,
         "impact_pct": 99.789,
         "route": "Sanctum Infinity \u2192 Saber \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:50.348Z",
-        "slot": 478000416,
-        "latency_ms": 42
+        "quoted_at": "2026-12-06T01:56:53.654Z",
+        "slot": 478004099,
+        "latency_ms": 41
       },
       "error_pct": null,
       "haircut_model_pct": null,
@@ -1335,41 +1553,99 @@
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
+      "size_label": "$100",
+      "tokens": 1.30361149,
+      "raw_amount": 1303611491,
+      "nominal_usd": 100.0,
+      "model": {
+        "out_usd": 99.44,
+        "impact_pct": 0.309,
+        "pools_used": 2,
+        "depth_usd": 2642322.29,
+        "pools": [
+          {
+            "name": "JitoSOL / SOL",
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
+            "created_at": "2023-07-05T14:33:05Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JitoSOL / SOL",
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
+            "created_at": "2024-03-20T03:23:17Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JitoSOL / SOL 0.01%",
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
+            "created_at": "2024-02-08T02:04:35Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 99.914471,
+        "impact_pct": 0.021,
+        "route": "JupLend AMM \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:54.294Z",
+        "slot": 478004102,
+        "latency_ms": 38
+      },
+      "error_pct": -0.47,
+      "haircut_model_pct": 0.56,
+      "haircut_router_pct": 0.09
+    },
+    {
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "role": "named position",
+      "decimals": 9,
+      "price_usd": 76.7099712424,
+      "price_source": "coingecko batch price",
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "$1,000",
-      "tokens": 13.06911913,
-      "raw_amount": 13069119129,
+      "tokens": 13.03611491,
+      "raw_amount": 13036114912,
       "nominal_usd": 1000.0,
       "model": {
-        "out_usd": 996.53,
-        "impact_pct": 0.352,
-        "pools_used": 2,
-        "depth_usd": 2640805.55,
+        "out_usd": 993.99,
+        "impact_pct": 0.339,
+        "pools_used": 3,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1377,57 +1653,115 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 1000.108108,
-        "impact_pct": 0.078,
-        "route": "JupLend AMM \u2192 BisonFi \u2192 Hadron \u2192 GoonFi V2",
-        "quoted_at": "2026-12-06T01:43:51.224Z",
-        "slot": 478000420,
-        "latency_ms": 43
+        "out_usd": 999.278526,
+        "impact_pct": 0.007,
+        "route": "JupLend AMM \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:54.733Z",
+        "slot": 478004104,
+        "latency_ms": 42
       },
-      "error_pct": -0.36,
-      "haircut_model_pct": 0.35,
-      "haircut_router_pct": 0.0
+      "error_pct": -0.53,
+      "haircut_model_pct": 0.6,
+      "haircut_router_pct": 0.07
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
+      "size_label": "$3,000",
+      "tokens": 39.10834474,
+      "raw_amount": 39108344736,
+      "nominal_usd": 3000.0,
+      "model": {
+        "out_usd": 2979.71,
+        "impact_pct": 0.413,
+        "pools_used": 3,
+        "depth_usd": 2642322.29,
+        "pools": [
+          {
+            "name": "JitoSOL / SOL",
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
+            "created_at": "2023-07-05T14:33:05Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JitoSOL / SOL",
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
+            "created_at": "2024-03-20T03:23:17Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JitoSOL / SOL 0.01%",
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
+            "created_at": "2024-02-08T02:04:35Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 2998.783341,
+        "impact_pct": 0.0,
+        "route": "JupLend AMM \u2192 Manifest \u2192 Hadron \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:55.175Z",
+        "slot": 478004106,
+        "latency_ms": 46
+      },
+      "error_pct": -0.64,
+      "haircut_model_pct": 0.68,
+      "haircut_router_pct": 0.04
+    },
+    {
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "role": "named position",
+      "decimals": 9,
+      "price_usd": 76.7099712424,
+      "price_source": "coingecko batch price",
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "$10,000",
-      "tokens": 130.69119129,
-      "raw_amount": 130691191294,
+      "tokens": 130.36114912,
+      "raw_amount": 130361149118,
       "nominal_usd": 10000.0,
       "model": {
-        "out_usd": 9929.32,
-        "impact_pct": 0.678,
+        "out_usd": 9906.26,
+        "impact_pct": 0.674,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1435,57 +1769,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 9998.784191,
-        "impact_pct": 0.101,
-        "route": "Manifest \u2192 JupLend AMM \u2192 GoonFi V2 \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:51.667Z",
-        "slot": 478000422,
-        "latency_ms": 52
+        "out_usd": 9995.568757,
+        "impact_pct": 0.0,
+        "route": "JupLend AMM \u2192 Manifest \u2192 Hadron \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:55.622Z",
+        "slot": 478004107,
+        "latency_ms": 48
       },
-      "error_pct": -0.69,
-      "haircut_model_pct": 0.71,
-      "haircut_router_pct": 0.01
+      "error_pct": -0.89,
+      "haircut_model_pct": 0.94,
+      "haircut_router_pct": 0.04
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "$100,000",
-      "tokens": 1306.91191294,
-      "raw_amount": 1306911912939,
+      "tokens": 1303.61149118,
+      "raw_amount": 1303611491184,
       "nominal_usd": 100000.0,
       "model": {
-        "out_usd": 96040.84,
-        "impact_pct": 3.926,
+        "out_usd": 95829.09,
+        "impact_pct": 3.916,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1493,57 +1827,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 99984.975145,
-        "impact_pct": 0.104,
-        "route": "Manifest \u2192 JupLend AMM \u2192 Whirlpool \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:52.120Z",
-        "slot": 478000424,
-        "latency_ms": 53
+        "out_usd": 99915.525405,
+        "impact_pct": 0.019,
+        "route": "JupLend AMM \u2192 Manifest \u2192 Whirlpool \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:56:56.070Z",
+        "slot": 478004110,
+        "latency_ms": 47
       },
-      "error_pct": -3.94,
-      "haircut_model_pct": 3.96,
-      "haircut_router_pct": 0.02
+      "error_pct": -4.09,
+      "haircut_model_pct": 4.17,
+      "haircut_router_pct": 0.08
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "1% of position",
       "tokens": 7510.34436462,
       "raw_amount": 7510344364616,
-      "nominal_usd": 574663.39,
+      "nominal_usd": 576118.3,
       "model": {
-        "out_usd": 470662.18,
-        "impact_pct": 18.069,
+        "out_usd": 470794.93,
+        "impact_pct": 18.064,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1551,57 +1885,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 573788.362268,
-        "impact_pct": 0.241,
-        "route": "Sanctum \u2192 Whirlpool \u2192 BisonFi \u2192 GoonFi V2 \u2192 WhaleStreet",
-        "quoted_at": "2026-12-06T01:43:52.574Z",
-        "slot": 478000426,
-        "latency_ms": 57
+        "out_usd": 574617.684624,
+        "impact_pct": 0.196,
+        "route": "Whirlpool \u2192 Sanctum \u2192 GoonFi V2 \u2192 BisonFi \u2192 WhaleStreet",
+        "quoted_at": "2026-12-06T01:56:56.518Z",
+        "slot": 478004112,
+        "latency_ms": 55
       },
-      "error_pct": -17.97,
-      "haircut_model_pct": 18.1,
-      "haircut_router_pct": 0.15
+      "error_pct": -18.07,
+      "haircut_model_pct": 18.28,
+      "haircut_router_pct": 0.26
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "$1,000,000",
-      "tokens": 13069.11912939,
-      "raw_amount": 13069119129395,
+      "tokens": 13036.11491184,
+      "raw_amount": 13036114911842,
       "nominal_usd": 1000000.0,
       "model": {
-        "out_usd": 723572.62,
-        "impact_pct": 27.618,
+        "out_usd": 722473.38,
+        "impact_pct": 27.56,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1609,57 +1943,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 996544.871209,
-        "impact_pct": 0.434,
-        "route": "Sanctum \u2192 Whirlpool \u2192 GoonFi V2 \u2192 BisonFi \u2192 WhaleStreet",
-        "quoted_at": "2026-12-06T01:43:53.031Z",
-        "slot": 478000428,
+        "out_usd": 995438.628995,
+        "impact_pct": 0.391,
+        "route": "Whirlpool \u2192 Sanctum \u2192 WhaleStreet \u2192 BisonFi \u2192 Scorch",
+        "quoted_at": "2026-12-06T01:56:56.973Z",
+        "slot": 478004114,
         "latency_ms": 64
       },
-      "error_pct": -27.39,
-      "haircut_model_pct": 27.64,
-      "haircut_router_pct": 0.35
+      "error_pct": -27.42,
+      "haircut_model_pct": 27.75,
+      "haircut_router_pct": 0.46
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "5% of position",
       "tokens": 37551.72182308,
       "raw_amount": 37551721823082,
-      "nominal_usd": 2873316.97,
+      "nominal_usd": 2880591.5,
       "model": {
-        "out_usd": 1373869.38,
-        "impact_pct": 52.169,
+        "out_usd": 1374424.23,
+        "impact_pct": 52.16,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1667,115 +2001,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 2843154.369301,
-        "impact_pct": 1.138,
-        "route": "Sanctum \u2192 BisonFi \u2192 Scorch \u2192 GoonFi V2",
-        "quoted_at": "2026-12-06T01:43:53.496Z",
-        "slot": 478000431,
-        "latency_ms": 60
-      },
-      "error_pct": -51.68,
-      "haircut_model_pct": 52.19,
-      "haircut_router_pct": 1.05
-    },
-    {
-      "symbol": "JitoSOL",
-      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
-      "role": "named position",
-      "decimals": 9,
-      "price_usd": 76.5162510265,
-      "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
-      "size_label": "10% of position",
-      "tokens": 75103.44364616,
-      "raw_amount": 75103443646163,
-      "nominal_usd": 5746633.95,
-      "model": {
-        "out_usd": 1807429.94,
-        "impact_pct": 68.537,
-        "pools_used": 3,
-        "depth_usd": 2640805.55,
-        "pools": [
-          {
-            "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
-            "created_at": "2023-07-05T14:33:05Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
-            "created_at": "2024-03-20T03:23:17Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
-            "created_at": "2024-02-08T02:04:35Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 5416713.497991,
-        "impact_pct": 5.825,
-        "route": "Sanctum \u2192 Perps",
-        "quoted_at": "2026-12-06T01:43:53.956Z",
-        "slot": 478000432,
+        "out_usd": 2847701.509167,
+        "impact_pct": 1.077,
+        "route": "Sanctum \u2192 Scorch \u2192 BisonFi \u2192 GoonFi V2",
+        "quoted_at": "2026-12-06T01:56:57.437Z",
+        "slot": 478004116,
         "latency_ms": 53
       },
-      "error_pct": -66.63,
-      "haircut_model_pct": 68.55,
-      "haircut_router_pct": 5.74
+      "error_pct": -51.74,
+      "haircut_model_pct": 52.29,
+      "haircut_router_pct": 1.14
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
-      "size_label": "$10,000,000",
-      "tokens": 130691.19129395,
-      "raw_amount": 130691191293947,
-      "nominal_usd": 10000000.0,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
+      "size_label": "10% of position",
+      "tokens": 75103.44364616,
+      "raw_amount": 75103443646164,
+      "nominal_usd": 5761183.0,
       "model": {
-        "out_usd": 2087646.7,
-        "impact_pct": 79.116,
+        "out_usd": 1808265.35,
+        "impact_pct": 68.529,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1783,57 +2059,115 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 9340370.155145,
-        "impact_pct": 6.679,
+        "out_usd": 5426602.762088,
+        "impact_pct": 5.746,
         "route": "Sanctum \u2192 Perps",
-        "quoted_at": "2026-12-06T01:43:54.409Z",
-        "slot": 478000435,
-        "latency_ms": 43
+        "quoted_at": "2026-12-06T01:56:57.891Z",
+        "slot": 478004117,
+        "latency_ms": 50
       },
-      "error_pct": -77.65,
-      "haircut_model_pct": 79.12,
-      "haircut_router_pct": 6.6
+      "error_pct": -66.68,
+      "haircut_model_pct": 68.61,
+      "haircut_router_pct": 5.81
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
+      "size_label": "$10,000,000",
+      "tokens": 130361.14911842,
+      "raw_amount": 130361149118417,
+      "nominal_usd": 10000000.0,
+      "model": {
+        "out_usd": 2087582.97,
+        "impact_pct": 79.069,
+        "pools_used": 3,
+        "depth_usd": 2642322.29,
+        "pools": [
+          {
+            "name": "JitoSOL / SOL",
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
+            "created_at": "2023-07-05T14:33:05Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JitoSOL / SOL",
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
+            "created_at": "2024-03-20T03:23:17Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JitoSOL / SOL 0.01%",
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
+            "created_at": "2024-02-08T02:04:35Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 9334294.92202,
+        "impact_pct": 6.596,
+        "route": "Sanctum \u2192 Perps",
+        "quoted_at": "2026-12-06T01:56:58.341Z",
+        "slot": 478004119,
+        "latency_ms": 47
+      },
+      "error_pct": -77.64,
+      "haircut_model_pct": 79.12,
+      "haircut_router_pct": 6.66
+    },
+    {
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "role": "named position",
+      "decimals": 9,
+      "price_usd": 76.7099712424,
+      "price_source": "coingecko batch price",
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "25% of position",
       "tokens": 187758.60911541,
       "raw_amount": 187758609115409,
-      "nominal_usd": 14366584.87,
+      "nominal_usd": 14402957.51,
       "model": {
-        "out_usd": 2229594.16,
-        "impact_pct": 84.475,
+        "out_usd": 2230751.36,
+        "impact_pct": 84.471,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1841,57 +2175,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 3549253.04546,
-        "impact_pct": 75.317,
+        "out_usd": 3548912.984579,
+        "impact_pct": 75.344,
         "route": "Sanctum \u2192 Raydium",
-        "quoted_at": "2026-12-06T01:43:54.853Z",
-        "slot": 478000436,
-        "latency_ms": 54
+        "quoted_at": "2026-12-06T01:56:58.789Z",
+        "slot": 478004122,
+        "latency_ms": 46
       },
-      "error_pct": -37.18,
-      "haircut_model_pct": 84.48,
-      "haircut_router_pct": 75.3
+      "error_pct": -37.14,
+      "haircut_model_pct": 84.51,
+      "haircut_router_pct": 75.36
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "50% of position",
       "tokens": 375517.21823082,
-      "raw_amount": 375517218230817,
-      "nominal_usd": 28733169.73,
+      "raw_amount": 375517218230818,
+      "nominal_usd": 28805915.01,
       "model": {
-        "out_usd": 2417840.42,
-        "impact_pct": 91.582,
+        "out_usd": 2419156.56,
+        "impact_pct": 91.58,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1899,57 +2233,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 4051630.947745,
-        "impact_pct": 85.912,
+        "out_usd": 4051295.182386,
+        "impact_pct": 85.927,
         "route": "Sanctum \u2192 Raydium",
-        "quoted_at": "2026-12-06T01:43:55.307Z",
-        "slot": 478000439,
-        "latency_ms": 44
+        "quoted_at": "2026-12-06T01:56:59.235Z",
+        "slot": 478004124,
+        "latency_ms": 47
       },
-      "error_pct": -40.32,
-      "haircut_model_pct": 91.59,
-      "haircut_router_pct": 85.9
+      "error_pct": -40.29,
+      "haircut_model_pct": 91.6,
+      "haircut_router_pct": 85.94
     },
     {
       "symbol": "JitoSOL",
       "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "role": "named position",
       "decimals": 9,
-      "price_usd": 76.5162510265,
+      "price_usd": 76.7099712424,
       "price_source": "coingecko batch price",
-      "position_tokens": 751034.4364616349,
-      "position_nominal_usd": 57466339.47,
+      "position_tokens": 751034.436461636,
+      "position_nominal_usd": 57611830.02,
       "size_label": "100% of position",
-      "tokens": 751034.43646163,
-      "raw_amount": 751034436461635,
-      "nominal_usd": 57466339.47,
+      "tokens": 751034.43646164,
+      "raw_amount": 751034436461636,
+      "nominal_usd": 57611830.02,
       "model": {
-        "out_usd": 2524409.27,
-        "impact_pct": 95.606,
+        "out_usd": 2525819.62,
+        "impact_pct": 95.604,
         "pools_used": 3,
-        "depth_usd": 2640805.55,
+        "depth_usd": 2642322.29,
         "pools": [
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 2862817.015,
-            "price_usd": 76.5162510265,
-            "volume_h24_usd": 3773906.13333459,
+            "reserve_usd": 2861994.9552,
+            "price_usd": 76.5074313297,
+            "volume_h24_usd": 3745298.40031349,
             "created_at": "2023-07-05T14:33:05Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL",
-            "reserve_usd": 1467350.8297,
-            "price_usd": 76.4105430908,
-            "volume_h24_usd": 166430.619026956,
+            "reserve_usd": 1471484.1814,
+            "price_usd": 76.4934694329,
+            "volume_h24_usd": 165630.144824227,
             "created_at": "2024-03-20T03:23:17Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JitoSOL / SOL 0.01%",
-            "reserve_usd": 951443.2591,
-            "price_usd": 76.5311615702,
-            "volume_h24_usd": 531902.204503967,
+            "reserve_usd": 951165.4471,
+            "price_usd": 76.5227898253,
+            "volume_h24_usd": 532130.934751979,
             "created_at": "2024-02-08T02:04:35Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -1957,15 +2291,15 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 495316.275546,
+        "out_usd": 495889.753398,
         "impact_pct": 99.139,
         "route": "Meteora \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:55.751Z",
-        "slot": 478000441,
-        "latency_ms": 43
+        "quoted_at": "2026-12-06T01:56:59.683Z",
+        "slot": 478004126,
+        "latency_ms": 37
       },
-      "error_pct": 409.66,
-      "haircut_model_pct": 95.61,
+      "error_pct": 409.35,
+      "haircut_model_pct": 95.62,
       "haircut_router_pct": 99.14
     },
     {
@@ -1973,41 +2307,99 @@
       "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
       "role": "control",
       "decimals": 9,
-      "price_usd": 82.6787176285,
+      "price_usd": 82.6335664248,
       "price_source": "coingecko batch price",
       "position_tokens": 157239.75830818398,
-      "position_nominal_usd": 13000381.58,
+      "position_nominal_usd": 12993282.01,
+      "size_label": "$100",
+      "tokens": 1.21016198,
+      "raw_amount": 1210161976,
+      "nominal_usd": 100.0,
+      "model": {
+        "out_usd": 99.96,
+        "impact_pct": 0.317,
+        "pools_used": 2,
+        "depth_usd": 818715.87,
+        "pools": [
+          {
+            "name": "mSOL / SOL",
+            "reserve_usd": 973307.4573,
+            "price_usd": 82.8639485802,
+            "volume_h24_usd": 317920.603511863,
+            "created_at": "2026-05-01T00:01:49Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "mSOL / SOL 0.01%",
+            "reserve_usd": 454246.011,
+            "price_usd": 82.8400749165,
+            "volume_h24_usd": 1371053.94937237,
+            "created_at": "2026-05-01T00:01:59Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "mSOL / SOL",
+            "reserve_usd": 209878.2772,
+            "price_usd": 82.719013271,
+            "volume_h24_usd": 69.9801109836,
+            "created_at": "2024-08-06T05:14:00Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 100.202474,
+        "impact_pct": 0.01,
+        "route": "Whirlpool \u2192 JupLend AMM \u2192 Hadron",
+        "quoted_at": "2026-12-06T01:57:00.942Z",
+        "slot": 478004132,
+        "latency_ms": 36
+      },
+      "error_pct": -0.24,
+      "haircut_model_pct": 0.04,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "mSOL",
+      "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 82.6335664248,
+      "price_source": "coingecko batch price",
+      "position_tokens": 157239.75830818398,
+      "position_nominal_usd": 12993282.01,
       "size_label": "$1,000",
-      "tokens": 12.09501101,
-      "raw_amount": 12095011010,
+      "tokens": 12.10161976,
+      "raw_amount": 12101619757,
       "nominal_usd": 1000.0,
       "model": {
-        "out_usd": 996.72,
-        "impact_pct": 0.451,
-        "pools_used": 2,
-        "depth_usd": 817865.77,
+        "out_usd": 998.32,
+        "impact_pct": 0.428,
+        "pools_used": 3,
+        "depth_usd": 818715.87,
         "pools": [
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 972736.7308,
-            "price_usd": 82.8076581027,
-            "volume_h24_usd": 333304.312755561,
+            "reserve_usd": 973307.4573,
+            "price_usd": 82.8639485802,
+            "volume_h24_usd": 317920.603511863,
             "created_at": "2026-05-01T00:01:49Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL 0.01%",
-            "reserve_usd": 453799.9667,
-            "price_usd": 82.6621760343,
-            "volume_h24_usd": 1393436.89659367,
+            "reserve_usd": 454246.011,
+            "price_usd": 82.8400749165,
+            "volume_h24_usd": 1371053.94937237,
             "created_at": "2026-05-01T00:01:59Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 209194.8332,
-            "price_usd": 80.9421646335,
-            "volume_h24_usd": 39.5931756326,
+            "reserve_usd": 209878.2772,
+            "price_usd": 82.719013271,
+            "volume_h24_usd": 69.9801109836,
             "created_at": "2024-08-06T05:14:00Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -2015,57 +2407,115 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 999.468642,
-        "impact_pct": 0.0,
-        "route": "Raydium CLMM \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:56.640Z",
-        "slot": 478000445,
-        "latency_ms": 43
+        "out_usd": 1001.690131,
+        "impact_pct": 0.043,
+        "route": "Meteora \u2192 Raydium CLMM \u2192 Hadron \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:01.379Z",
+        "slot": 478004135,
+        "latency_ms": 52
       },
-      "error_pct": -0.28,
-      "haircut_model_pct": 0.33,
-      "haircut_router_pct": 0.05
+      "error_pct": -0.34,
+      "haircut_model_pct": 0.17,
+      "haircut_router_pct": 0.0
     },
     {
       "symbol": "mSOL",
       "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
       "role": "control",
       "decimals": 9,
-      "price_usd": 82.6787176285,
+      "price_usd": 82.6335664248,
       "price_source": "coingecko batch price",
       "position_tokens": 157239.75830818398,
-      "position_nominal_usd": 13000381.58,
+      "position_nominal_usd": 12993282.01,
+      "size_label": "$3,000",
+      "tokens": 36.30485927,
+      "raw_amount": 36304859270,
+      "nominal_usd": 3000.0,
+      "model": {
+        "out_usd": 2987.55,
+        "impact_pct": 0.666,
+        "pools_used": 3,
+        "depth_usd": 818715.87,
+        "pools": [
+          {
+            "name": "mSOL / SOL",
+            "reserve_usd": 973307.4573,
+            "price_usd": 82.8639485802,
+            "volume_h24_usd": 317920.603511863,
+            "created_at": "2026-05-01T00:01:49Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "mSOL / SOL 0.01%",
+            "reserve_usd": 454246.011,
+            "price_usd": 82.8400749165,
+            "volume_h24_usd": 1371053.94937237,
+            "created_at": "2026-05-01T00:01:59Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "mSOL / SOL",
+            "reserve_usd": 209878.2772,
+            "price_usd": 82.719013271,
+            "volume_h24_usd": 69.9801109836,
+            "created_at": "2024-08-06T05:14:00Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 3004.98293,
+        "impact_pct": 0.046,
+        "route": "Meteora \u2192 Raydium CLMM \u2192 Hadron \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:01.831Z",
+        "slot": 478004137,
+        "latency_ms": 45
+      },
+      "error_pct": -0.58,
+      "haircut_model_pct": 0.41,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "mSOL",
+      "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 82.6335664248,
+      "price_source": "coingecko batch price",
+      "position_tokens": 157239.75830818398,
+      "position_nominal_usd": 12993282.01,
       "size_label": "$10,000",
-      "tokens": 120.9501101,
-      "raw_amount": 120950110099,
+      "tokens": 121.01619757,
+      "raw_amount": 121016197565,
       "nominal_usd": 10000.0,
       "model": {
-        "out_usd": 9843.07,
-        "impact_pct": 1.614,
+        "out_usd": 9874.28,
+        "impact_pct": 1.503,
         "pools_used": 3,
-        "depth_usd": 817865.77,
+        "depth_usd": 818715.87,
         "pools": [
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 972736.7308,
-            "price_usd": 82.8076581027,
-            "volume_h24_usd": 333304.312755561,
+            "reserve_usd": 973307.4573,
+            "price_usd": 82.8639485802,
+            "volume_h24_usd": 317920.603511863,
             "created_at": "2026-05-01T00:01:49Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL 0.01%",
-            "reserve_usd": 453799.9667,
-            "price_usd": 82.6621760343,
-            "volume_h24_usd": 1393436.89659367,
+            "reserve_usd": 454246.011,
+            "price_usd": 82.8400749165,
+            "volume_h24_usd": 1371053.94937237,
             "created_at": "2026-05-01T00:01:59Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 209194.8332,
-            "price_usd": 80.9421646335,
-            "volume_h24_usd": 39.5931756326,
+            "reserve_usd": 209878.2772,
+            "price_usd": 82.719013271,
+            "volume_h24_usd": 69.9801109836,
             "created_at": "2024-08-06T05:14:00Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -2073,57 +2523,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 9994.830324,
-        "impact_pct": 0.0,
-        "route": "Meteora \u2192 Raydium CLMM \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:57.083Z",
-        "slot": 478000448,
-        "latency_ms": 58
+        "out_usd": 10015.206015,
+        "impact_pct": 0.06,
+        "route": "Raydium CLMM \u2192 Meteora \u2192 Hadron \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:02.277Z",
+        "slot": 478004139,
+        "latency_ms": 53
       },
-      "error_pct": -1.52,
-      "haircut_model_pct": 1.57,
-      "haircut_router_pct": 0.05
+      "error_pct": -1.41,
+      "haircut_model_pct": 1.26,
+      "haircut_router_pct": 0.0
     },
     {
       "symbol": "mSOL",
       "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
       "role": "control",
       "decimals": 9,
-      "price_usd": 82.6787176285,
+      "price_usd": 82.6335664248,
       "price_source": "coingecko batch price",
       "position_tokens": 157239.75830818398,
-      "position_nominal_usd": 13000381.58,
+      "position_nominal_usd": 12993282.01,
       "size_label": "$100,000",
-      "tokens": 1209.50110099,
-      "raw_amount": 1209501100989,
+      "tokens": 1210.16197565,
+      "raw_amount": 1210161975654,
       "nominal_usd": 100000.0,
       "model": {
-        "out_usd": 88728.98,
-        "impact_pct": 11.128,
+        "out_usd": 89073.63,
+        "impact_pct": 11.147,
         "pools_used": 3,
-        "depth_usd": 817865.77,
+        "depth_usd": 818715.87,
         "pools": [
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 972736.7308,
-            "price_usd": 82.8076581027,
-            "volume_h24_usd": 333304.312755561,
+            "reserve_usd": 973307.4573,
+            "price_usd": 82.8639485802,
+            "volume_h24_usd": 317920.603511863,
             "created_at": "2026-05-01T00:01:49Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL 0.01%",
-            "reserve_usd": 453799.9667,
-            "price_usd": 82.6621760343,
-            "volume_h24_usd": 1393436.89659367,
+            "reserve_usd": 454246.011,
+            "price_usd": 82.8400749165,
+            "volume_h24_usd": 1371053.94937237,
             "created_at": "2026-05-01T00:01:59Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 209194.8332,
-            "price_usd": 80.9421646335,
-            "volume_h24_usd": 39.5931756326,
+            "reserve_usd": 209878.2772,
+            "price_usd": 82.719013271,
+            "volume_h24_usd": 69.9801109836,
             "created_at": "2024-08-06T05:14:00Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -2131,57 +2581,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 99922.040591,
-        "impact_pct": 0.0,
-        "route": "Whirlpool \u2192 Manifest \u2192 Raydium CLMM \u2192 Meteora \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:57.541Z",
-        "slot": 478000450,
-        "latency_ms": 61
+        "out_usd": 100099.388369,
+        "impact_pct": 0.112,
+        "route": "Raydium CLMM \u2192 Meteora \u2192 Whirlpool \u2192 Manifest \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:02.730Z",
+        "slot": 478004141,
+        "latency_ms": 64
       },
-      "error_pct": -11.2,
-      "haircut_model_pct": 11.27,
-      "haircut_router_pct": 0.08
+      "error_pct": -11.01,
+      "haircut_model_pct": 10.93,
+      "haircut_router_pct": 0.0
     },
     {
       "symbol": "mSOL",
       "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
       "role": "control",
       "decimals": 9,
-      "price_usd": 82.6787176285,
+      "price_usd": 82.6335664248,
       "price_source": "coingecko batch price",
       "position_tokens": 157239.75830818398,
-      "position_nominal_usd": 13000381.58,
+      "position_nominal_usd": 12993282.01,
       "size_label": "$1,000,000",
-      "tokens": 12095.01100989,
-      "raw_amount": 12095011009886,
+      "tokens": 12101.61975654,
+      "raw_amount": 12101619756543,
       "nominal_usd": 1000000.0,
       "model": {
-        "out_usd": 448922.33,
-        "impact_pct": 55.026,
+        "out_usd": 450055.17,
+        "impact_pct": 55.106,
         "pools_used": 3,
-        "depth_usd": 817865.77,
+        "depth_usd": 818715.87,
         "pools": [
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 972736.7308,
-            "price_usd": 82.8076581027,
-            "volume_h24_usd": 333304.312755561,
+            "reserve_usd": 973307.4573,
+            "price_usd": 82.8639485802,
+            "volume_h24_usd": 317920.603511863,
             "created_at": "2026-05-01T00:01:49Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL 0.01%",
-            "reserve_usd": 453799.9667,
-            "price_usd": 82.6621760343,
-            "volume_h24_usd": 1393436.89659367,
+            "reserve_usd": 454246.011,
+            "price_usd": 82.8400749165,
+            "volume_h24_usd": 1371053.94937237,
             "created_at": "2026-05-01T00:01:59Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 209194.8332,
-            "price_usd": 80.9421646335,
-            "volume_h24_usd": 39.5931756326,
+            "reserve_usd": 209878.2772,
+            "price_usd": 82.719013271,
+            "volume_h24_usd": 69.9801109836,
             "created_at": "2024-08-06T05:14:00Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -2189,57 +2639,57 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 917727.512058,
-        "impact_pct": 8.068,
-        "route": "Sanctum Infinity \u2192 Saber \u2192 BisonFi \u2192 GoonFi V2",
-        "quoted_at": "2026-12-06T01:43:58.003Z",
-        "slot": 478000452,
-        "latency_ms": 49
+        "out_usd": 913756.645982,
+        "impact_pct": 8.818,
+        "route": "Saber \u2192 Sanctum Infinity \u2192 GoonFi V2 \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:03.195Z",
+        "slot": 478004143,
+        "latency_ms": 51
       },
-      "error_pct": -51.08,
-      "haircut_model_pct": 55.11,
-      "haircut_router_pct": 8.23
+      "error_pct": -50.75,
+      "haircut_model_pct": 54.99,
+      "haircut_router_pct": 8.62
     },
     {
       "symbol": "mSOL",
       "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
       "role": "control",
       "decimals": 9,
-      "price_usd": 82.6787176285,
+      "price_usd": 82.6335664248,
       "price_source": "coingecko batch price",
       "position_tokens": 157239.75830818398,
-      "position_nominal_usd": 13000381.58,
+      "position_nominal_usd": 12993282.01,
       "size_label": "$10,000,000",
-      "tokens": 120950.11009886,
-      "raw_amount": 120950110098864,
+      "tokens": 121016.19756543,
+      "raw_amount": 121016197565434,
       "nominal_usd": 10000000.0,
       "model": {
-        "out_usd": 755754.04,
-        "impact_pct": 92.429,
+        "out_usd": 756728.77,
+        "impact_pct": 92.451,
         "pools_used": 3,
-        "depth_usd": 817865.77,
+        "depth_usd": 818715.87,
         "pools": [
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 972736.7308,
-            "price_usd": 82.8076581027,
-            "volume_h24_usd": 333304.312755561,
+            "reserve_usd": 973307.4573,
+            "price_usd": 82.8639485802,
+            "volume_h24_usd": 317920.603511863,
             "created_at": "2026-05-01T00:01:49Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL 0.01%",
-            "reserve_usd": 453799.9667,
-            "price_usd": 82.6621760343,
-            "volume_h24_usd": 1393436.89659367,
+            "reserve_usd": 454246.011,
+            "price_usd": 82.8400749165,
+            "volume_h24_usd": 1371053.94937237,
             "created_at": "2026-05-01T00:01:59Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "mSOL / SOL",
-            "reserve_usd": 209194.8332,
-            "price_usd": 80.9421646335,
-            "volume_h24_usd": 39.5931756326,
+            "reserve_usd": 209878.2772,
+            "price_usd": 82.719013271,
+            "volume_h24_usd": 69.9801109836,
             "created_at": "2024-08-06T05:14:00Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -2247,15 +2697,15 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 1102328.531531,
-        "impact_pct": 88.958,
-        "route": "Meteora \u2192 Orca V2 \u2192 Saber \u2192 GoonFi V2 \u2192 BisonFi \u2192 WhaleStreet",
-        "quoted_at": "2026-12-06T01:43:58.453Z",
-        "slot": 478000455,
-        "latency_ms": 49
+        "out_usd": 1102313.003037,
+        "impact_pct": 89.0,
+        "route": "Saber \u2192 Meteora \u2192 Orca V2 \u2192 WhaleStreet \u2192 BisonFi \u2192 GoonFi V2",
+        "quoted_at": "2026-12-06T01:57:03.646Z",
+        "slot": 478004146,
+        "latency_ms": 46
       },
-      "error_pct": -31.44,
-      "haircut_model_pct": 92.44,
+      "error_pct": -31.35,
+      "haircut_model_pct": 92.43,
       "haircut_router_pct": 88.98
     },
     {
@@ -2263,33 +2713,33 @@
       "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
       "role": "control",
       "decimals": 9,
-      "price_usd": 68.4392568934,
+      "price_usd": 68.395723159,
       "price_source": "coingecko batch price",
       "position_tokens": 141400.103677053,
-      "position_nominal_usd": 9677318.02,
-      "size_label": "$1,000",
-      "tokens": 14.61149705,
-      "raw_amount": 14611497047,
-      "nominal_usd": 1000.0,
+      "position_nominal_usd": 9671162.35,
+      "size_label": "$100",
+      "tokens": 1.46207972,
+      "raw_amount": 1462079723,
+      "nominal_usd": 100.0,
       "model": {
-        "out_usd": 997.58,
-        "impact_pct": 0.698,
-        "pools_used": 2,
-        "depth_usd": 473709.01,
+        "out_usd": 101.52,
+        "impact_pct": 0.821,
+        "pools_used": 1,
+        "depth_usd": 467516.27,
         "pools": [
           {
             "name": "hSOL / SOL",
-            "reserve_usd": 908607.3756,
-            "price_usd": 68.4392568934,
-            "volume_h24_usd": 96944.421627705,
+            "reserve_usd": 896195.6023,
+            "price_usd": 68.395723159,
+            "volume_h24_usd": 96975.7966139534,
             "created_at": "2026-11-10T14:48:25Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "hSOL / SOL",
-            "reserve_usd": 38810.6464,
-            "price_usd": 69.8311770149,
-            "volume_h24_usd": 479129.587489436,
+            "reserve_usd": 38836.9336,
+            "price_usd": 70.007340007,
+            "volume_h24_usd": 479014.074142058,
             "created_at": "2026-09-10T17:26:57Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -2297,429 +2747,355 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 1020.378765,
-        "impact_pct": 0.076,
-        "route": "Raydium CLMM \u2192 Hadron \u2192 BisonFi \u2192 GoonFi V2",
-        "quoted_at": "2026-12-06T01:43:59.367Z",
-        "slot": 478000458,
-        "latency_ms": 47
-      },
-      "error_pct": -2.23,
-      "haircut_model_pct": 0.24,
-      "haircut_router_pct": 0.0
-    },
-    {
-      "symbol": "hSOL",
-      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
-      "role": "control",
-      "decimals": 9,
-      "price_usd": 68.4392568934,
-      "price_source": "coingecko batch price",
-      "position_tokens": 141400.103677053,
-      "position_nominal_usd": 9677318.02,
-      "size_label": "$10,000",
-      "tokens": 146.11497047,
-      "raw_amount": 146114970470,
-      "nominal_usd": 10000.0,
-      "model": {
-        "out_usd": 9774.14,
-        "impact_pct": 2.376,
-        "pools_used": 2,
-        "depth_usd": 473709.01,
-        "pools": [
-          {
-            "name": "hSOL / SOL",
-            "reserve_usd": 908607.3756,
-            "price_usd": 68.4392568934,
-            "volume_h24_usd": 96944.421627705,
-            "created_at": "2026-11-10T14:48:25Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "hSOL / SOL",
-            "reserve_usd": 38810.6464,
-            "price_usd": 69.8311770149,
-            "volume_h24_usd": 479129.587489436,
-            "created_at": "2026-09-10T17:26:57Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 10200.321029,
-        "impact_pct": 0.109,
-        "route": "Raydium CLMM \u2192 Meteora DLMM \u2192 Hadron \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:43:59.815Z",
-        "slot": 478000461,
-        "latency_ms": 49
-      },
-      "error_pct": -4.18,
-      "haircut_model_pct": 2.26,
-      "haircut_router_pct": 0.0
-    },
-    {
-      "symbol": "hSOL",
-      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
-      "role": "control",
-      "decimals": 9,
-      "price_usd": 68.4392568934,
-      "price_source": "coingecko batch price",
-      "position_tokens": 141400.103677053,
-      "position_nominal_usd": 9677318.02,
-      "size_label": "$100,000",
-      "tokens": 1461.1497047,
-      "raw_amount": 1461149704705,
-      "nominal_usd": 100000.0,
-      "model": {
-        "out_usd": 82422.06,
-        "impact_pct": 17.649,
-        "pools_used": 2,
-        "depth_usd": 473709.01,
-        "pools": [
-          {
-            "name": "hSOL / SOL",
-            "reserve_usd": 908607.3756,
-            "price_usd": 68.4392568934,
-            "volume_h24_usd": 96944.421627705,
-            "created_at": "2026-11-10T14:48:25Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "hSOL / SOL",
-            "reserve_usd": 38810.6464,
-            "price_usd": 69.8311770149,
-            "volume_h24_usd": 479129.587489436,
-            "created_at": "2026-09-10T17:26:57Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 101873.347432,
-        "impact_pct": 0.237,
-        "route": "Sanctum Infinity \u2192 Raydium CLMM \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:00.264Z",
-        "slot": 478000463,
-        "latency_ms": 49
-      },
-      "error_pct": -19.09,
-      "haircut_model_pct": 17.58,
-      "haircut_router_pct": 0.0
-    },
-    {
-      "symbol": "hSOL",
-      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
-      "role": "control",
-      "decimals": 9,
-      "price_usd": 68.4392568934,
-      "price_source": "coingecko batch price",
-      "position_tokens": 141400.103677053,
-      "position_nominal_usd": 9677318.02,
-      "size_label": "$1,000,000",
-      "tokens": 14611.49704705,
-      "raw_amount": 14611497047047,
-      "nominal_usd": 1000000.0,
-      "model": {
-        "out_usd": 321214.47,
-        "impact_pct": 67.905,
-        "pools_used": 2,
-        "depth_usd": 473709.01,
-        "pools": [
-          {
-            "name": "hSOL / SOL",
-            "reserve_usd": 908607.3756,
-            "price_usd": 68.4392568934,
-            "volume_h24_usd": 96944.421627705,
-            "created_at": "2026-11-10T14:48:25Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "hSOL / SOL",
-            "reserve_usd": 38810.6464,
-            "price_usd": 69.8311770149,
-            "volume_h24_usd": 479129.587489436,
-            "created_at": "2026-09-10T17:26:57Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 1008021.942848,
-        "impact_pct": 1.286,
-        "route": "Sanctum \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:00.714Z",
-        "slot": 478000464,
-        "latency_ms": 42
-      },
-      "error_pct": -68.13,
-      "haircut_model_pct": 67.88,
-      "haircut_router_pct": 0.0
-    },
-    {
-      "symbol": "hSOL",
-      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
-      "role": "control",
-      "decimals": 9,
-      "price_usd": 68.4392568934,
-      "price_source": "coingecko batch price",
-      "position_tokens": 141400.103677053,
-      "position_nominal_usd": 9677318.02,
-      "size_label": "$10,000,000",
-      "tokens": 146114.97047047,
-      "raw_amount": 146114970470469,
-      "nominal_usd": 10000000.0,
-      "model": {
-        "out_usd": 452239.2,
-        "impact_pct": 95.481,
-        "pools_used": 2,
-        "depth_usd": 473709.01,
-        "pools": [
-          {
-            "name": "hSOL / SOL",
-            "reserve_usd": 908607.3756,
-            "price_usd": 68.4392568934,
-            "volume_h24_usd": 96944.421627705,
-            "created_at": "2026-11-10T14:48:25Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "hSOL / SOL",
-            "reserve_usd": 38810.6464,
-            "price_usd": 69.8311770149,
-            "volume_h24_usd": 479129.587489436,
-            "created_at": "2026-09-10T17:26:57Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 9520091.009322,
-        "impact_pct": 6.771,
-        "route": "Sanctum \u2192 Perps",
-        "quoted_at": "2026-12-06T01:44:01.156Z",
-        "slot": 478000467,
+        "out_usd": 102.291541,
+        "impact_pct": 0.007,
+        "route": "Raydium CLMM \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:04.689Z",
+        "slot": 478004150,
         "latency_ms": 43
       },
-      "error_pct": -95.25,
-      "haircut_model_pct": 95.48,
-      "haircut_router_pct": 4.8
+      "error_pct": -0.75,
+      "haircut_model_pct": 0.0,
+      "haircut_router_pct": 0.0
     },
     {
-      "symbol": "jupSOL",
-      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+      "symbol": "hSOL",
+      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
       "role": "control",
       "decimals": 9,
-      "price_usd": 71.218961253,
+      "price_usd": 68.395723159,
       "price_source": "coingecko batch price",
-      "position_tokens": 284171.35531473,
-      "position_nominal_usd": 20238388.74,
+      "position_tokens": 141400.103677053,
+      "position_nominal_usd": 9671162.35,
       "size_label": "$1,000",
-      "tokens": 14.04120451,
-      "raw_amount": 14041204511,
+      "tokens": 14.62079723,
+      "raw_amount": 14620797234,
       "nominal_usd": 1000.0,
       "model": {
-        "out_usd": 980.0,
-        "impact_pct": 1.937,
-        "pools_used": 3,
-        "depth_usd": 59871.81,
+        "out_usd": 998.32,
+        "impact_pct": 0.764,
+        "pools_used": 2,
+        "depth_usd": 467516.27,
         "pools": [
           {
-            "name": "JupSOL / SOL",
-            "reserve_usd": 93522.9913,
-            "price_usd": 71.1298299167,
-            "volume_h24_usd": 1098952.0095175,
-            "created_at": "2024-04-20T20:46:00Z",
+            "name": "hSOL / SOL",
+            "reserve_usd": 896195.6023,
+            "price_usd": 68.395723159,
+            "volume_h24_usd": 96975.7966139534,
+            "created_at": "2026-11-10T14:48:25Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
-            "name": "JupSOL / SOL",
-            "reserve_usd": 24424.0492,
-            "price_usd": 71.3619045038,
-            "volume_h24_usd": 60902.4683880858,
-            "created_at": "2024-04-10T13:46:01Z",
+            "name": "hSOL / SOL",
+            "reserve_usd": 38836.9336,
+            "price_usd": 70.007340007,
+            "volume_h24_usd": 479014.074142058,
+            "created_at": "2026-09-10T17:26:57Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "JupSOL / USDC",
-            "reserve_usd": 1796.5852,
-            "price_usd": 70.3879096354,
-            "volume_h24_usd": 461.8911185386,
-            "created_at": "2025-11-02T19:12:45Z",
-            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
           }
         ]
       },
       "router": {
         "ok": true,
-        "out_usd": 998.376143,
-        "impact_pct": 0.165,
-        "route": "Meteora DLMM \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:02.104Z",
-        "slot": 478000470,
-        "latency_ms": 48
-      },
-      "error_pct": -1.84,
-      "haircut_model_pct": 2.0,
-      "haircut_router_pct": 0.16
-    },
-    {
-      "symbol": "jupSOL",
-      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
-      "role": "control",
-      "decimals": 9,
-      "price_usd": 71.218961253,
-      "price_source": "coingecko batch price",
-      "position_tokens": 284171.35531473,
-      "position_nominal_usd": 20238388.74,
-      "size_label": "$10,000",
-      "tokens": 140.41204511,
-      "raw_amount": 140412045108,
-      "nominal_usd": 10000.0,
-      "model": {
-        "out_usd": 8541.35,
-        "impact_pct": 14.524,
-        "pools_used": 3,
-        "depth_usd": 59871.81,
-        "pools": [
-          {
-            "name": "JupSOL / SOL",
-            "reserve_usd": 93522.9913,
-            "price_usd": 71.1298299167,
-            "volume_h24_usd": 1098952.0095175,
-            "created_at": "2024-04-20T20:46:00Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "JupSOL / SOL",
-            "reserve_usd": 24424.0492,
-            "price_usd": 71.3619045038,
-            "volume_h24_usd": 60902.4683880858,
-            "created_at": "2024-04-10T13:46:01Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "JupSOL / USDC",
-            "reserve_usd": 1796.5852,
-            "price_usd": 70.3879096354,
-            "volume_h24_usd": 461.8911185386,
-            "created_at": "2025-11-02T19:12:45Z",
-            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 9981.969018,
-        "impact_pct": 0.183,
-        "route": "Whirlpool \u2192 Raydium CLMM \u2192 Meteora DLMM \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:02.552Z",
-        "slot": 478000472,
-        "latency_ms": 49
-      },
-      "error_pct": -14.43,
-      "haircut_model_pct": 14.59,
-      "haircut_router_pct": 0.18
-    },
-    {
-      "symbol": "jupSOL",
-      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
-      "role": "control",
-      "decimals": 9,
-      "price_usd": 71.218961253,
-      "price_source": "coingecko batch price",
-      "position_tokens": 284171.35531473,
-      "position_nominal_usd": 20238388.74,
-      "size_label": "$100,000",
-      "tokens": 1404.12045108,
-      "raw_amount": 1404120451080,
-      "nominal_usd": 100000.0,
-      "model": {
-        "out_usd": 37397.27,
-        "impact_pct": 62.575,
-        "pools_used": 3,
-        "depth_usd": 59871.81,
-        "pools": [
-          {
-            "name": "JupSOL / SOL",
-            "reserve_usd": 93522.9913,
-            "price_usd": 71.1298299167,
-            "volume_h24_usd": 1098952.0095175,
-            "created_at": "2024-04-20T20:46:00Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "JupSOL / SOL",
-            "reserve_usd": 24424.0492,
-            "price_usd": 71.3619045038,
-            "volume_h24_usd": 60902.4683880858,
-            "created_at": "2024-04-10T13:46:01Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "JupSOL / USDC",
-            "reserve_usd": 1796.5852,
-            "price_usd": 70.3879096354,
-            "volume_h24_usd": 461.8911185386,
-            "created_at": "2025-11-02T19:12:45Z",
-            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 99758.613012,
-        "impact_pct": 0.244,
-        "route": "Whirlpool \u2192 Sanctum Infinity \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:03.002Z",
-        "slot": 478000474,
+        "out_usd": 1022.777085,
+        "impact_pct": 0.021,
+        "route": "Raydium CLMM \u2192 Scorch \u2192 BisonFi \u2192 Hadron",
+        "quoted_at": "2026-12-06T01:57:05.132Z",
+        "slot": 478004152,
         "latency_ms": 53
       },
-      "error_pct": -62.51,
-      "haircut_model_pct": 62.6,
-      "haircut_router_pct": 0.24
+      "error_pct": -2.39,
+      "haircut_model_pct": 0.17,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "hSOL",
+      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 68.395723159,
+      "price_source": "coingecko batch price",
+      "position_tokens": 141400.103677053,
+      "position_nominal_usd": 9671162.35,
+      "size_label": "$3,000",
+      "tokens": 43.8623917,
+      "raw_amount": 43862391703,
+      "nominal_usd": 3000.0,
+      "model": {
+        "out_usd": 2977.29,
+        "impact_pct": 1.019,
+        "pools_used": 2,
+        "depth_usd": 467516.27,
+        "pools": [
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 896195.6023,
+            "price_usd": 68.395723159,
+            "volume_h24_usd": 96975.7966139534,
+            "created_at": "2026-11-10T14:48:25Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 38836.9336,
+            "price_usd": 70.007340007,
+            "volume_h24_usd": 479014.074142058,
+            "created_at": "2026-09-10T17:26:57Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 3068.151342,
+        "impact_pct": 0.027,
+        "route": "Raydium CLMM \u2192 BisonFi \u2192 Hadron",
+        "quoted_at": "2026-12-06T01:57:05.585Z",
+        "slot": 478004155,
+        "latency_ms": 48
+      },
+      "error_pct": -2.96,
+      "haircut_model_pct": 0.76,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "hSOL",
+      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 68.395723159,
+      "price_source": "coingecko batch price",
+      "position_tokens": 141400.103677053,
+      "position_nominal_usd": 9671162.35,
+      "size_label": "$10,000",
+      "tokens": 146.20797234,
+      "raw_amount": 146207972343,
+      "nominal_usd": 10000.0,
+      "model": {
+        "out_usd": 9773.42,
+        "impact_pct": 2.409,
+        "pools_used": 2,
+        "depth_usd": 467516.27,
+        "pools": [
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 896195.6023,
+            "price_usd": 68.395723159,
+            "volume_h24_usd": 96975.7966139534,
+            "created_at": "2026-11-10T14:48:25Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 38836.9336,
+            "price_usd": 70.007340007,
+            "volume_h24_usd": 479014.074142058,
+            "created_at": "2026-09-10T17:26:57Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 10226.717632,
+        "impact_pct": 0.031,
+        "route": "Raydium CLMM \u2192 Hadron \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:06.034Z",
+        "slot": 478004157,
+        "latency_ms": 49
+      },
+      "error_pct": -4.43,
+      "haircut_model_pct": 2.27,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "hSOL",
+      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 68.395723159,
+      "price_source": "coingecko batch price",
+      "position_tokens": 141400.103677053,
+      "position_nominal_usd": 9671162.35,
+      "size_label": "$100,000",
+      "tokens": 1462.07972343,
+      "raw_amount": 1462079723428,
+      "nominal_usd": 100000.0,
+      "model": {
+        "out_usd": 82242.53,
+        "impact_pct": 17.841,
+        "pools_used": 2,
+        "depth_usd": 467516.27,
+        "pools": [
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 896195.6023,
+            "price_usd": 68.395723159,
+            "volume_h24_usd": 96975.7966139534,
+            "created_at": "2026-11-10T14:48:25Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 38836.9336,
+            "price_usd": 70.007340007,
+            "volume_h24_usd": 479014.074142058,
+            "created_at": "2026-09-10T17:26:57Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 102137.098776,
+        "impact_pct": 0.158,
+        "route": "Sanctum Infinity \u2192 Raydium CLMM \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:06.483Z",
+        "slot": 478004159,
+        "latency_ms": 48
+      },
+      "error_pct": -19.48,
+      "haircut_model_pct": 17.76,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "hSOL",
+      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 68.395723159,
+      "price_source": "coingecko batch price",
+      "position_tokens": 141400.103677053,
+      "position_nominal_usd": 9671162.35,
+      "size_label": "$1,000,000",
+      "tokens": 14620.79723428,
+      "raw_amount": 14620797234285,
+      "nominal_usd": 1000000.0,
+      "model": {
+        "out_usd": 318369.43,
+        "impact_pct": 68.194,
+        "pools_used": 2,
+        "depth_usd": 467516.27,
+        "pools": [
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 896195.6023,
+            "price_usd": 68.395723159,
+            "volume_h24_usd": 96975.7966139534,
+            "created_at": "2026-11-10T14:48:25Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 38836.9336,
+            "price_usd": 70.007340007,
+            "volume_h24_usd": 479014.074142058,
+            "created_at": "2026-09-10T17:26:57Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 1010521.588668,
+        "impact_pct": 1.219,
+        "route": "Sanctum \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:06.931Z",
+        "slot": 478004161,
+        "latency_ms": 43
+      },
+      "error_pct": -68.49,
+      "haircut_model_pct": 68.16,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "hSOL",
+      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 68.395723159,
+      "price_source": "coingecko batch price",
+      "position_tokens": 141400.103677053,
+      "position_nominal_usd": 9671162.35,
+      "size_label": "$10,000,000",
+      "tokens": 146207.97234285,
+      "raw_amount": 146207972342846,
+      "nominal_usd": 10000000.0,
+      "model": {
+        "out_usd": 446594.56,
+        "impact_pct": 95.538,
+        "pools_used": 2,
+        "depth_usd": 467516.27,
+        "pools": [
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 896195.6023,
+            "price_usd": 68.395723159,
+            "volume_h24_usd": 96975.7966139534,
+            "created_at": "2026-11-10T14:48:25Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "hSOL / SOL",
+            "reserve_usd": 38836.9336,
+            "price_usd": 70.007340007,
+            "volume_h24_usd": 479014.074142058,
+            "created_at": "2026-09-10T17:26:57Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 9543169.26074,
+        "impact_pct": 6.713,
+        "route": "Sanctum \u2192 Perps",
+        "quoted_at": "2026-12-06T01:57:07.374Z",
+        "slot": 478004163,
+        "latency_ms": 38
+      },
+      "error_pct": -95.32,
+      "haircut_model_pct": 95.53,
+      "haircut_router_pct": 4.57
     },
     {
       "symbol": "jupSOL",
       "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
       "role": "control",
       "decimals": 9,
-      "price_usd": 71.218961253,
+      "price_usd": 71.3009091266,
       "price_source": "coingecko batch price",
       "position_tokens": 284171.35531473,
-      "position_nominal_usd": 20238388.74,
-      "size_label": "$1,000,000",
-      "tokens": 14041.2045108,
-      "raw_amount": 14041204510798,
-      "nominal_usd": 1000000.0,
+      "position_nominal_usd": 20261675.98,
+      "size_label": "$100",
+      "tokens": 1.40250666,
+      "raw_amount": 1402506661,
+      "nominal_usd": 100.0,
       "model": {
-        "out_usd": 56477.69,
-        "impact_pct": 94.348,
-        "pools_used": 3,
-        "depth_usd": 59871.81,
+        "out_usd": 99.53,
+        "impact_pct": 0.468,
+        "pools_used": 2,
+        "depth_usd": 59960.24,
         "pools": [
           {
             "name": "JupSOL / SOL",
-            "reserve_usd": 93522.9913,
-            "price_usd": 71.1298299167,
-            "volume_h24_usd": 1098952.0095175,
+            "reserve_usd": 93694.0815,
+            "price_usd": 71.3019174888,
+            "volume_h24_usd": 1042280.39493804,
             "created_at": "2024-04-20T20:46:00Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JupSOL / SOL",
-            "reserve_usd": 24424.0492,
-            "price_usd": 71.3619045038,
-            "volume_h24_usd": 60902.4683880858,
+            "reserve_usd": 24431.5019,
+            "price_usd": 71.3013458536,
+            "volume_h24_usd": 60114.8338050267,
             "created_at": "2024-04-10T13:46:01Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "JupSOL / USDC",
-            "reserve_usd": 1796.5852,
+            "reserve_usd": 1794.8973,
             "price_usd": 70.3879096354,
             "volume_h24_usd": 461.8911185386,
             "created_at": "2025-11-02T19:12:45Z",
@@ -2729,29 +3105,319 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 987469.79017,
-        "impact_pct": 1.256,
+        "out_usd": 99.936637,
+        "impact_pct": 0.0,
+        "route": "Whirlpool \u2192 JupLend AMM \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:08.767Z",
+        "slot": 478004169,
+        "latency_ms": 36
+      },
+      "error_pct": -0.41,
+      "haircut_model_pct": 0.47,
+      "haircut_router_pct": 0.06
+    },
+    {
+      "symbol": "jupSOL",
+      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 71.3009091266,
+      "price_source": "coingecko batch price",
+      "position_tokens": 284171.35531473,
+      "position_nominal_usd": 20261675.98,
+      "size_label": "$1,000",
+      "tokens": 14.02506661,
+      "raw_amount": 14025066612,
+      "nominal_usd": 1000.0,
+      "model": {
+        "out_usd": 980.55,
+        "impact_pct": 1.934,
+        "pools_used": 3,
+        "depth_usd": 59960.24,
+        "pools": [
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 93694.0815,
+            "price_usd": 71.3019174888,
+            "volume_h24_usd": 1042280.39493804,
+            "created_at": "2024-04-20T20:46:00Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 24431.5019,
+            "price_usd": 71.3013458536,
+            "volume_h24_usd": 60114.8338050267,
+            "created_at": "2024-04-10T13:46:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / USDC",
+            "reserve_usd": 1794.8973,
+            "price_usd": 70.3879096354,
+            "volume_h24_usd": 461.8911185386,
+            "created_at": "2025-11-02T19:12:45Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 999.204616,
+        "impact_pct": 0.006,
+        "route": "Meteora DLMM \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:09.203Z",
+        "slot": 478004171,
+        "latency_ms": 38
+      },
+      "error_pct": -1.87,
+      "haircut_model_pct": 1.95,
+      "haircut_router_pct": 0.08
+    },
+    {
+      "symbol": "jupSOL",
+      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 71.3009091266,
+      "price_source": "coingecko batch price",
+      "position_tokens": 284171.35531473,
+      "position_nominal_usd": 20261675.98,
+      "size_label": "$3,000",
+      "tokens": 42.07519984,
+      "raw_amount": 42075199836,
+      "nominal_usd": 3000.0,
+      "model": {
+        "out_usd": 2848.43,
+        "impact_pct": 5.038,
+        "pools_used": 3,
+        "depth_usd": 59960.24,
+        "pools": [
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 93694.0815,
+            "price_usd": 71.3019174888,
+            "volume_h24_usd": 1042280.39493804,
+            "created_at": "2024-04-20T20:46:00Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 24431.5019,
+            "price_usd": 71.3013458536,
+            "volume_h24_usd": 60114.8338050267,
+            "created_at": "2024-04-10T13:46:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / USDC",
+            "reserve_usd": 1794.8973,
+            "price_usd": 70.3879096354,
+            "volume_h24_usd": 461.8911185386,
+            "created_at": "2025-11-02T19:12:45Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 2997.538565,
+        "impact_pct": 0.009,
+        "route": "Meteora DLMM \u2192 Whirlpool \u2192 Manifest \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:09.642Z",
+        "slot": 478004173,
+        "latency_ms": 49
+      },
+      "error_pct": -4.97,
+      "haircut_model_pct": 5.05,
+      "haircut_router_pct": 0.08
+    },
+    {
+      "symbol": "jupSOL",
+      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 71.3009091266,
+      "price_source": "coingecko batch price",
+      "position_tokens": 284171.35531473,
+      "position_nominal_usd": 20261675.98,
+      "size_label": "$10,000",
+      "tokens": 140.25066612,
+      "raw_amount": 140250666120,
+      "nominal_usd": 10000.0,
+      "model": {
+        "out_usd": 8547.27,
+        "impact_pct": 14.512,
+        "pools_used": 3,
+        "depth_usd": 59960.24,
+        "pools": [
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 93694.0815,
+            "price_usd": 71.3019174888,
+            "volume_h24_usd": 1042280.39493804,
+            "created_at": "2024-04-20T20:46:00Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 24431.5019,
+            "price_usd": 71.3013458536,
+            "volume_h24_usd": 60114.8338050267,
+            "created_at": "2024-04-10T13:46:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / USDC",
+            "reserve_usd": 1794.8973,
+            "price_usd": 70.3879096354,
+            "volume_h24_usd": 461.8911185386,
+            "created_at": "2025-11-02T19:12:45Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 9990.924124,
+        "impact_pct": 0.017,
+        "route": "Whirlpool \u2192 Manifest \u2192 Meteora DLMM \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:10.092Z",
+        "slot": 478004175,
+        "latency_ms": 42
+      },
+      "error_pct": -14.45,
+      "haircut_model_pct": 14.53,
+      "haircut_router_pct": 0.09
+    },
+    {
+      "symbol": "jupSOL",
+      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 71.3009091266,
+      "price_source": "coingecko batch price",
+      "position_tokens": 284171.35531473,
+      "position_nominal_usd": 20261675.98,
+      "size_label": "$100,000",
+      "tokens": 1402.5066612,
+      "raw_amount": 1402506661205,
+      "nominal_usd": 100000.0,
+      "model": {
+        "out_usd": 37439.69,
+        "impact_pct": 62.554,
+        "pools_used": 3,
+        "depth_usd": 59960.24,
+        "pools": [
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 93694.0815,
+            "price_usd": 71.3019174888,
+            "volume_h24_usd": 1042280.39493804,
+            "created_at": "2024-04-20T20:46:00Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 24431.5019,
+            "price_usd": 71.3013458536,
+            "volume_h24_usd": 60114.8338050267,
+            "created_at": "2024-04-10T13:46:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / USDC",
+            "reserve_usd": 1794.8973,
+            "price_usd": 70.3879096354,
+            "volume_h24_usd": 461.8911185386,
+            "created_at": "2025-11-02T19:12:45Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 99859.995235,
+        "impact_pct": 0.067,
+        "route": "Sanctum Infinity \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:10.534Z",
+        "slot": 478004177,
+        "latency_ms": 36
+      },
+      "error_pct": -62.51,
+      "haircut_model_pct": 62.56,
+      "haircut_router_pct": 0.14
+    },
+    {
+      "symbol": "jupSOL",
+      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+      "role": "control",
+      "decimals": 9,
+      "price_usd": 71.3009091266,
+      "price_source": "coingecko batch price",
+      "position_tokens": 284171.35531473,
+      "position_nominal_usd": 20261675.98,
+      "size_label": "$1,000,000",
+      "tokens": 14025.06661205,
+      "raw_amount": 14025066612046,
+      "nominal_usd": 1000000.0,
+      "model": {
+        "out_usd": 56558.18,
+        "impact_pct": 94.343,
+        "pools_used": 3,
+        "depth_usd": 59960.24,
+        "pools": [
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 93694.0815,
+            "price_usd": 71.3019174888,
+            "volume_h24_usd": 1042280.39493804,
+            "created_at": "2024-04-20T20:46:00Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / SOL",
+            "reserve_usd": 24431.5019,
+            "price_usd": 71.3013458536,
+            "volume_h24_usd": 60114.8338050267,
+            "created_at": "2024-04-10T13:46:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "JupSOL / USDC",
+            "reserve_usd": 1794.8973,
+            "price_usd": 70.3879096354,
+            "volume_h24_usd": 461.8911185386,
+            "created_at": "2025-11-02T19:12:45Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 988780.344759,
+        "impact_pct": 1.049,
         "route": "Sanctum \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:03.455Z",
-        "slot": 478000475,
+        "quoted_at": "2026-12-06T01:57:10.971Z",
+        "slot": 478004179,
         "latency_ms": 44
       },
       "error_pct": -94.28,
-      "haircut_model_pct": 94.35,
-      "haircut_router_pct": 1.25
+      "haircut_model_pct": 94.34,
+      "haircut_router_pct": 1.12
     },
     {
       "symbol": "jupSOL",
       "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
       "role": "control",
       "decimals": 9,
-      "price_usd": 71.218961253,
+      "price_usd": 71.3009091266,
       "price_source": "coingecko batch price",
       "position_tokens": 284171.35531473,
-      "position_nominal_usd": 20238388.74,
+      "position_nominal_usd": 20261675.98,
       "size_label": "$10,000,000",
-      "tokens": 140412.04510798,
-      "raw_amount": 140412045107984,
+      "tokens": 140250.66612046,
+      "raw_amount": 140250666120460,
       "nominal_usd": 10000000.0,
       "model": {
         "out_usd": null,
@@ -2761,31 +3427,31 @@
           {
             "address": "DtYKbQELgMZ3ihFUrCcCs9gy4djcUuhwgR7UpxVpP2Tg",
             "name": "JupSOL / SOL",
-            "reserve_usd": 93522.9913,
-            "volume_h24_usd": 1098952.0095175,
-            "price_usd": 71.1298299167,
+            "reserve_usd": 93694.0815,
+            "volume_h24_usd": 1042280.39493804,
+            "price_usd": 71.3019174888,
             "created_at": "2024-04-20T20:46:00Z",
             "base_mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
             "quote_mint": "So11111111111111111111111111111111111111112",
-            "base_price_usd": 71.1298299167,
-            "quote_price_usd": 58.242645159120144
+            "base_price_usd": 71.3019174888,
+            "quote_price_usd": 58.3833085741697
           },
           {
             "address": "bNcdL9Hy85c9qb4hRavAUFtJUiyRPh3u96jerFqZQq6",
             "name": "JupSOL / SOL",
-            "reserve_usd": 24424.0492,
-            "volume_h24_usd": 60902.4683880858,
-            "price_usd": 71.3619045038,
+            "reserve_usd": 24431.5019,
+            "volume_h24_usd": 60114.8338050267,
+            "price_usd": 71.3013458536,
             "created_at": "2024-04-10T13:46:01Z",
             "base_mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
             "quote_mint": "So11111111111111111111111111111111111111112",
-            "base_price_usd": 71.3619045038,
-            "quote_price_usd": 58.42092727287084
+            "base_price_usd": 71.3013458536,
+            "quote_price_usd": 58.353342794565464
           },
           {
             "address": "2c8t845Piebguzo4BoeAdhKc536L7QPDHy5UMf8MYcn1",
             "name": "JupSOL / USDC",
-            "reserve_usd": 1796.5852,
+            "reserve_usd": 1794.8973,
             "volume_h24_usd": 461.8911185386,
             "price_usd": 70.3879096354,
             "created_at": "2025-11-02T19:12:45Z",
@@ -2795,62 +3461,62 @@
             "quote_price_usd": 1.003110716914589
           }
         ],
-        "depth_usd": 59871.81,
-        "unavailable_reason": "the pools it can use hold $59,872 against a $10,000,000 sale -- too shallow to model"
+        "depth_usd": 59960.24,
+        "unavailable_reason": "the pools it can use hold $59,960 against a $10,000,000 sale -- too shallow to model"
       },
       "router": {
         "ok": true,
-        "out_usd": 9330287.688404,
-        "impact_pct": 6.7,
+        "out_usd": 9339502.984132,
+        "impact_pct": 6.536,
         "route": "Sanctum \u2192 Perps",
-        "quoted_at": "2026-12-06T01:44:03.899Z",
-        "slot": 478000478,
-        "latency_ms": 43
+        "quoted_at": "2026-12-06T01:57:11.415Z",
+        "slot": 478004181,
+        "latency_ms": 44
       },
       "error_pct": null,
       "haircut_model_pct": null,
-      "haircut_router_pct": 6.7
+      "haircut_router_pct": 6.6
     },
     {
       "symbol": "BONK",
       "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
       "role": "control",
       "decimals": 5,
-      "price_usd": 1.767716543e-06,
+      "price_usd": 1.762186221e-06,
       "price_source": "coingecko batch price",
       "position_tokens": 8328147.7738,
-      "position_nominal_usd": 14.72,
-      "size_label": "$1,000",
-      "tokens": 565701556.598489,
-      "raw_amount": 56570155659849,
-      "nominal_usd": 1000.0,
+      "position_nominal_usd": 14.68,
+      "size_label": "$100",
+      "tokens": 56747691.48021843,
+      "raw_amount": 5674769148022,
+      "nominal_usd": 100.0,
       "model": {
-        "out_usd": 992.42,
-        "impact_pct": 0.811,
-        "pools_used": 3,
-        "depth_usd": 213054.41,
+        "out_usd": 99.78,
+        "impact_pct": 0.391,
+        "pools_used": 2,
+        "depth_usd": 212772.89,
         "pools": [
           {
             "name": "Bonk / SOL",
-            "reserve_usd": 175388.657,
-            "price_usd": 1.772384223e-06,
-            "volume_h24_usd": 325740.332387675,
+            "reserve_usd": 175063.2552,
+            "price_usd": 1.762445639e-06,
+            "volume_h24_usd": 317374.675742111,
             "created_at": "2026-05-01T00:00:04Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "Bonk / USDC",
-            "reserve_usd": 174093.1602,
+            "reserve_usd": 173925.2146,
             "price_usd": 1.765575801e-06,
-            "volume_h24_usd": 104336.625929779,
+            "volume_h24_usd": 103827.713377159,
             "created_at": "2026-05-01T01:08:20Z",
             "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
           },
           {
             "name": "Bonk / SOL",
-            "reserve_usd": 76626.9971,
-            "price_usd": 1.758005183e-06,
-            "volume_h24_usd": 633.5802371791,
+            "reserve_usd": 76557.3068,
+            "price_usd": 1.761063124e-06,
+            "volume_h24_usd": 646.1180064047,
             "created_at": "2023-07-05T14:39:01Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -2858,15 +3524,15 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 1001.277966,
-        "impact_pct": 0.115,
-        "route": "Whirlpool \u2192 PancakeSwap \u2192 BisonFi \u2192 Scorch \u2192 Deriverse",
-        "quoted_at": "2026-12-06T01:44:04.809Z",
-        "slot": 478000482,
-        "latency_ms": 60
+        "out_usd": 100.133114,
+        "impact_pct": 0.0,
+        "route": "Scorch \u2192 BisonFi \u2192 Hadron",
+        "quoted_at": "2026-12-06T01:57:12.403Z",
+        "slot": 478004186,
+        "latency_ms": 36
       },
-      "error_pct": -0.88,
-      "haircut_model_pct": 0.76,
+      "error_pct": -0.35,
+      "haircut_model_pct": 0.22,
       "haircut_router_pct": 0.0
     },
     {
@@ -2874,41 +3540,41 @@
       "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
       "role": "control",
       "decimals": 5,
-      "price_usd": 1.767716543e-06,
+      "price_usd": 1.762186221e-06,
       "price_source": "coingecko batch price",
       "position_tokens": 8328147.7738,
-      "position_nominal_usd": 14.72,
-      "size_label": "$10,000",
-      "tokens": 5657015565.984891,
-      "raw_amount": 565701556598489,
-      "nominal_usd": 10000.0,
+      "position_nominal_usd": 14.68,
+      "size_label": "$1,000",
+      "tokens": 567476914.8021842,
+      "raw_amount": 56747691480218,
+      "nominal_usd": 1000.0,
       "model": {
-        "out_usd": 9521.07,
-        "impact_pct": 4.76,
+        "out_usd": 993.13,
+        "impact_pct": 0.771,
         "pools_used": 3,
-        "depth_usd": 213054.41,
+        "depth_usd": 212772.89,
         "pools": [
           {
             "name": "Bonk / SOL",
-            "reserve_usd": 175388.657,
-            "price_usd": 1.772384223e-06,
-            "volume_h24_usd": 325740.332387675,
+            "reserve_usd": 175063.2552,
+            "price_usd": 1.762445639e-06,
+            "volume_h24_usd": 317374.675742111,
             "created_at": "2026-05-01T00:00:04Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "Bonk / USDC",
-            "reserve_usd": 174093.1602,
+            "reserve_usd": 173925.2146,
             "price_usd": 1.765575801e-06,
-            "volume_h24_usd": 104336.625929779,
+            "volume_h24_usd": 103827.713377159,
             "created_at": "2026-05-01T01:08:20Z",
             "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
           },
           {
             "name": "Bonk / SOL",
-            "reserve_usd": 76626.9971,
-            "price_usd": 1.758005183e-06,
-            "volume_h24_usd": 633.5802371791,
+            "reserve_usd": 76557.3068,
+            "price_usd": 1.761063124e-06,
+            "volume_h24_usd": 646.1180064047,
             "created_at": "2023-07-05T14:39:01Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -2916,131 +3582,247 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 9967.347735,
-        "impact_pct": 0.568,
-        "route": "Scorch \u2192 Whirlpool",
-        "quoted_at": "2026-12-06T01:44:05.270Z",
-        "slot": 478000485,
-        "latency_ms": 69
-      },
-      "error_pct": -4.48,
-      "haircut_model_pct": 4.79,
-      "haircut_router_pct": 0.33
-    },
-    {
-      "symbol": "BONK",
-      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-      "role": "control",
-      "decimals": 5,
-      "price_usd": 1.767716543e-06,
-      "price_source": "coingecko batch price",
-      "position_tokens": 8328147.7738,
-      "position_nominal_usd": 14.72,
-      "size_label": "$100,000",
-      "tokens": 56570155659.84891,
-      "raw_amount": 5657015565984891,
-      "nominal_usd": 100000.0,
-      "model": {
-        "out_usd": 67899.18,
-        "impact_pct": 32.074,
-        "pools_used": 3,
-        "depth_usd": 213054.41,
-        "pools": [
-          {
-            "name": "Bonk / SOL",
-            "reserve_usd": 175388.657,
-            "price_usd": 1.772384223e-06,
-            "volume_h24_usd": 325740.332387675,
-            "created_at": "2026-05-01T00:00:04Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "Bonk / USDC",
-            "reserve_usd": 174093.1602,
-            "price_usd": 1.765575801e-06,
-            "volume_h24_usd": 104336.625929779,
-            "created_at": "2026-05-01T01:08:20Z",
-            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-          },
-          {
-            "name": "Bonk / SOL",
-            "reserve_usd": 76626.9971,
-            "price_usd": 1.758005183e-06,
-            "volume_h24_usd": 633.5802371791,
-            "created_at": "2023-07-05T14:39:01Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 73006.292741,
-        "impact_pct": 27.171,
-        "route": "Meteora DLMM \u2192 Bonkswap \u2192 Whirlpool \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:05.740Z",
-        "slot": 478000487,
-        "latency_ms": 89
-      },
-      "error_pct": -7.0,
-      "haircut_model_pct": 32.1,
-      "haircut_router_pct": 26.99
-    },
-    {
-      "symbol": "BONK",
-      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-      "role": "control",
-      "decimals": 5,
-      "price_usd": 1.767716543e-06,
-      "price_source": "coingecko batch price",
-      "position_tokens": 8328147.7738,
-      "position_nominal_usd": 14.72,
-      "size_label": "$1,000,000",
-      "tokens": 565701556598.4891,
-      "raw_amount": 56570155659848912,
-      "nominal_usd": 1000000.0,
-      "model": {
-        "out_usd": 175529.47,
-        "impact_pct": 82.44,
-        "pools_used": 3,
-        "depth_usd": 213054.41,
-        "pools": [
-          {
-            "name": "Bonk / SOL",
-            "reserve_usd": 175388.657,
-            "price_usd": 1.772384223e-06,
-            "volume_h24_usd": 325740.332387675,
-            "created_at": "2026-05-01T00:00:04Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          },
-          {
-            "name": "Bonk / USDC",
-            "reserve_usd": 174093.1602,
-            "price_usd": 1.765575801e-06,
-            "volume_h24_usd": 104336.625929779,
-            "created_at": "2026-05-01T01:08:20Z",
-            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-          },
-          {
-            "name": "Bonk / SOL",
-            "reserve_usd": 76626.9971,
-            "price_usd": 1.758005183e-06,
-            "volume_h24_usd": 633.5802371791,
-            "created_at": "2023-07-05T14:39:01Z",
-            "quote_mint": "So11111111111111111111111111111111111111112"
-          }
-        ]
-      },
-      "router": {
-        "ok": true,
-        "out_usd": 97783.729879,
-        "impact_pct": 90.245,
-        "route": "Bonkswap \u2192 Whirlpool \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:06.229Z",
-        "slot": 478000489,
+        "out_usd": 1000.834611,
+        "impact_pct": 0.008,
+        "route": "Whirlpool \u2192 Scorch \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:12.840Z",
+        "slot": 478004188,
         "latency_ms": 62
       },
-      "error_pct": 79.51,
-      "haircut_model_pct": 82.45,
+      "error_pct": -0.77,
+      "haircut_model_pct": 0.69,
+      "haircut_router_pct": 0.0
+    },
+    {
+      "symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "role": "control",
+      "decimals": 5,
+      "price_usd": 1.762186221e-06,
+      "price_source": "coingecko batch price",
+      "position_tokens": 8328147.7738,
+      "position_nominal_usd": 14.68,
+      "size_label": "$3,000",
+      "tokens": 1702430744.4065528,
+      "raw_amount": 170243074440655,
+      "nominal_usd": 3000.0,
+      "model": {
+        "out_usd": 2951.72,
+        "impact_pct": 1.685,
+        "pools_used": 3,
+        "depth_usd": 212772.89,
+        "pools": [
+          {
+            "name": "Bonk / SOL",
+            "reserve_usd": 175063.2552,
+            "price_usd": 1.762445639e-06,
+            "volume_h24_usd": 317374.675742111,
+            "created_at": "2026-05-01T00:00:04Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "Bonk / USDC",
+            "reserve_usd": 173925.2146,
+            "price_usd": 1.765575801e-06,
+            "volume_h24_usd": 103827.713377159,
+            "created_at": "2026-05-01T01:08:20Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          },
+          {
+            "name": "Bonk / SOL",
+            "reserve_usd": 76557.3068,
+            "price_usd": 1.761063124e-06,
+            "volume_h24_usd": 646.1180064047,
+            "created_at": "2023-07-05T14:39:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 2997.086991,
+        "impact_pct": 0.189,
+        "route": "Whirlpool \u2192 BisonFi \u2192 Scorch",
+        "quoted_at": "2026-12-06T01:57:13.303Z",
+        "slot": 478004191,
+        "latency_ms": 65
+      },
+      "error_pct": -1.51,
+      "haircut_model_pct": 1.61,
+      "haircut_router_pct": 0.1
+    },
+    {
+      "symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "role": "control",
+      "decimals": 5,
+      "price_usd": 1.762186221e-06,
+      "price_source": "coingecko batch price",
+      "position_tokens": 8328147.7738,
+      "position_nominal_usd": 14.68,
+      "size_label": "$10,000",
+      "tokens": 5674769148.021843,
+      "raw_amount": 567476914802184,
+      "nominal_usd": 10000.0,
+      "model": {
+        "out_usd": 9530.45,
+        "impact_pct": 4.766,
+        "pools_used": 3,
+        "depth_usd": 212772.89,
+        "pools": [
+          {
+            "name": "Bonk / SOL",
+            "reserve_usd": 175063.2552,
+            "price_usd": 1.762445639e-06,
+            "volume_h24_usd": 317374.675742111,
+            "created_at": "2026-05-01T00:00:04Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "Bonk / USDC",
+            "reserve_usd": 173925.2146,
+            "price_usd": 1.765575801e-06,
+            "volume_h24_usd": 103827.713377159,
+            "created_at": "2026-05-01T01:08:20Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          },
+          {
+            "name": "Bonk / SOL",
+            "reserve_usd": 76557.3068,
+            "price_usd": 1.761063124e-06,
+            "volume_h24_usd": 646.1180064047,
+            "created_at": "2023-07-05T14:39:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 9965.691648,
+        "impact_pct": 0.435,
+        "route": "Meteora DLMM \u2192 Whirlpool \u2192 BisonFi \u2192 Scorch",
+        "quoted_at": "2026-12-06T01:57:13.768Z",
+        "slot": 478004193,
+        "latency_ms": 60
+      },
+      "error_pct": -4.37,
+      "haircut_model_pct": 4.7,
+      "haircut_router_pct": 0.34
+    },
+    {
+      "symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "role": "control",
+      "decimals": 5,
+      "price_usd": 1.762186221e-06,
+      "price_source": "coingecko batch price",
+      "position_tokens": 8328147.7738,
+      "position_nominal_usd": 14.68,
+      "size_label": "$100,000",
+      "tokens": 56747691480.21843,
+      "raw_amount": 5674769148021843,
+      "nominal_usd": 100000.0,
+      "model": {
+        "out_usd": 67922.78,
+        "impact_pct": 32.127,
+        "pools_used": 3,
+        "depth_usd": 212772.89,
+        "pools": [
+          {
+            "name": "Bonk / SOL",
+            "reserve_usd": 175063.2552,
+            "price_usd": 1.762445639e-06,
+            "volume_h24_usd": 317374.675742111,
+            "created_at": "2026-05-01T00:00:04Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "Bonk / USDC",
+            "reserve_usd": 173925.2146,
+            "price_usd": 1.765575801e-06,
+            "volume_h24_usd": 103827.713377159,
+            "created_at": "2026-05-01T01:08:20Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          },
+          {
+            "name": "Bonk / SOL",
+            "reserve_usd": 76557.3068,
+            "price_usd": 1.761063124e-06,
+            "volume_h24_usd": 646.1180064047,
+            "created_at": "2023-07-05T14:39:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 73093.263546,
+        "impact_pct": 26.974,
+        "route": "Bonkswap \u2192 Whirlpool \u2192 BisonFi \u2192 Meteora DLMM",
+        "quoted_at": "2026-12-06T01:57:14.228Z",
+        "slot": 478004195,
+        "latency_ms": 80
+      },
+      "error_pct": -7.07,
+      "haircut_model_pct": 32.08,
+      "haircut_router_pct": 26.91
+    },
+    {
+      "symbol": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "role": "control",
+      "decimals": 5,
+      "price_usd": 1.762186221e-06,
+      "price_source": "coingecko batch price",
+      "position_tokens": 8328147.7738,
+      "position_nominal_usd": 14.68,
+      "size_label": "$1,000,000",
+      "tokens": 567476914802.1842,
+      "raw_amount": 56747691480218424,
+      "nominal_usd": 1000000.0,
+      "model": {
+        "out_usd": 175373.28,
+        "impact_pct": 82.475,
+        "pools_used": 3,
+        "depth_usd": 212772.89,
+        "pools": [
+          {
+            "name": "Bonk / SOL",
+            "reserve_usd": 175063.2552,
+            "price_usd": 1.762445639e-06,
+            "volume_h24_usd": 317374.675742111,
+            "created_at": "2026-05-01T00:00:04Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "name": "Bonk / USDC",
+            "reserve_usd": 173925.2146,
+            "price_usd": 1.765575801e-06,
+            "volume_h24_usd": 103827.713377159,
+            "created_at": "2026-05-01T01:08:20Z",
+            "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          },
+          {
+            "name": "Bonk / SOL",
+            "reserve_usd": 76557.3068,
+            "price_usd": 1.761063124e-06,
+            "volume_h24_usd": 646.1180064047,
+            "created_at": "2023-07-05T14:39:01Z",
+            "quote_mint": "So11111111111111111111111111111111111111112"
+          }
+        ]
+      },
+      "router": {
+        "ok": true,
+        "out_usd": 97826.895696,
+        "impact_pct": 90.226,
+        "route": "Bonkswap \u2192 Whirlpool \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:14.709Z",
+        "slot": 478004197,
+        "latency_ms": 59
+      },
+      "error_pct": 79.27,
+      "haircut_model_pct": 82.46,
       "haircut_router_pct": 90.22
     },
     {
@@ -3048,41 +3830,41 @@
       "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
       "role": "control",
       "decimals": 5,
-      "price_usd": 1.767716543e-06,
+      "price_usd": 1.762186221e-06,
       "price_source": "coingecko batch price",
       "position_tokens": 8328147.7738,
-      "position_nominal_usd": 14.72,
+      "position_nominal_usd": 14.68,
       "size_label": "$10,000,000",
-      "tokens": 5657015565984.891,
-      "raw_amount": 565701556598489088,
+      "tokens": 5674769148021.843,
+      "raw_amount": 567476914802184256,
       "nominal_usd": 10000000.0,
       "model": {
-        "out_usd": 208595.03,
-        "impact_pct": 97.913,
+        "out_usd": 208330.1,
+        "impact_pct": 97.918,
         "pools_used": 3,
-        "depth_usd": 213054.41,
+        "depth_usd": 212772.89,
         "pools": [
           {
             "name": "Bonk / SOL",
-            "reserve_usd": 175388.657,
-            "price_usd": 1.772384223e-06,
-            "volume_h24_usd": 325740.332387675,
+            "reserve_usd": 175063.2552,
+            "price_usd": 1.762445639e-06,
+            "volume_h24_usd": 317374.675742111,
             "created_at": "2026-05-01T00:00:04Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           },
           {
             "name": "Bonk / USDC",
-            "reserve_usd": 174093.1602,
+            "reserve_usd": 173925.2146,
             "price_usd": 1.765575801e-06,
-            "volume_h24_usd": 104336.625929779,
+            "volume_h24_usd": 103827.713377159,
             "created_at": "2026-05-01T01:08:20Z",
             "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
           },
           {
             "name": "Bonk / SOL",
-            "reserve_usd": 76626.9971,
-            "price_usd": 1.758005183e-06,
-            "volume_h24_usd": 633.5802371791,
+            "reserve_usd": 76557.3068,
+            "price_usd": 1.761063124e-06,
+            "volume_h24_usd": 646.1180064047,
             "created_at": "2023-07-05T14:39:01Z",
             "quote_mint": "So11111111111111111111111111111111111111112"
           }
@@ -3090,200 +3872,200 @@
       },
       "router": {
         "ok": true,
-        "out_usd": 85290.142161,
-        "impact_pct": 99.149,
-        "route": "Bonkswap \u2192 Raydium \u2192 BisonFi",
-        "quoted_at": "2026-12-06T01:44:06.692Z",
-        "slot": 478000492,
-        "latency_ms": 53
+        "out_usd": 85326.102104,
+        "impact_pct": 99.148,
+        "route": "Raydium \u2192 Bonkswap \u2192 BisonFi",
+        "quoted_at": "2026-12-06T01:57:15.169Z",
+        "slot": 478004199,
+        "latency_ms": 59
       },
-      "error_pct": 144.57,
-      "haircut_model_pct": 97.91,
+      "error_pct": 144.16,
+      "haircut_model_pct": 97.92,
       "haircut_router_pct": 99.15
     }
   ],
   "summary": {
     "dSOL": {
-      "rows": 11,
-      "quotes": 11,
+      "rows": 13,
+      "quotes": 13,
       "route_failures": 0,
-      "model_unavailable_rows": 11,
+      "model_unavailable_rows": 13,
       "executable_band": null,
       "all_quotes": null,
       "bands": {},
       "non_monotonic_pairs": 3,
       "best_quote": {
         "size": "$10,000,000",
-        "out_usd": 9798576.74
+        "out_usd": 9806881.69
       }
     },
     "dfdvSOL": {
-      "rows": 11,
-      "quotes": 11,
+      "rows": 13,
+      "quotes": 13,
       "route_failures": 0,
       "model_unavailable_rows": 8,
       "executable_band": {
-        "n": 3,
-        "median_abs_pct": 76.53,
-        "max_abs_pct": 87.63
+        "n": 5,
+        "median_abs_pct": 76.39,
+        "max_abs_pct": 100.64
       },
       "all_quotes": {
-        "n": 3,
-        "median_abs_pct": 76.53,
-        "max_abs_pct": 87.63
+        "n": 5,
+        "median_abs_pct": 76.39,
+        "max_abs_pct": 100.64
       },
       "bands": {
         "< $10k": {
-          "n": 1,
-          "median_abs_pct": 76.53,
-          "max_abs_pct": 76.53
+          "n": 3,
+          "median_abs_pct": 76.39,
+          "max_abs_pct": 100.64
         },
         "$10k\u2013$1M": {
           "n": 2,
-          "median_abs_pct": 87.63,
-          "max_abs_pct": 87.63
+          "median_abs_pct": 87.64,
+          "max_abs_pct": 87.64
         }
       },
       "non_monotonic_pairs": 2,
       "best_quote": {
         "size": "25% of position",
-        "out_usd": 9501316.97
+        "out_usd": 9507410.61
       }
     },
     "JitoSOL": {
-      "rows": 11,
-      "quotes": 11,
+      "rows": 13,
+      "quotes": 13,
       "route_failures": 0,
       "model_unavailable_rows": 0,
       "executable_band": {
-        "n": 6,
-        "median_abs_pct": 17.97,
-        "max_abs_pct": 51.68
+        "n": 8,
+        "median_abs_pct": 4.09,
+        "max_abs_pct": 51.74
       },
       "all_quotes": {
-        "n": 11,
-        "median_abs_pct": 37.18,
-        "max_abs_pct": 409.66
+        "n": 13,
+        "median_abs_pct": 27.42,
+        "max_abs_pct": 409.35
       },
       "bands": {
         "< $10k": {
-          "n": 1,
-          "median_abs_pct": 0.36,
-          "max_abs_pct": 0.36
+          "n": 3,
+          "median_abs_pct": 0.53,
+          "max_abs_pct": 0.64
         },
         "$10k\u2013$1M": {
           "n": 3,
-          "median_abs_pct": 3.94,
-          "max_abs_pct": 17.97
+          "median_abs_pct": 4.09,
+          "max_abs_pct": 18.07
         },
         "> $1M": {
           "n": 7,
-          "median_abs_pct": 51.68,
-          "max_abs_pct": 409.66
+          "median_abs_pct": 51.74,
+          "max_abs_pct": 409.35
         }
       },
       "non_monotonic_pairs": 2,
       "best_quote": {
         "size": "$10,000,000",
-        "out_usd": 9340370.16
+        "out_usd": 9334294.92
       }
     },
     "mSOL": {
-      "rows": 5,
-      "quotes": 5,
+      "rows": 7,
+      "quotes": 7,
       "route_failures": 0,
       "model_unavailable_rows": 0,
       "executable_band": {
-        "n": 3,
-        "median_abs_pct": 1.52,
-        "max_abs_pct": 11.2
+        "n": 5,
+        "median_abs_pct": 0.58,
+        "max_abs_pct": 11.01
       },
       "all_quotes": {
-        "n": 5,
-        "median_abs_pct": 11.2,
-        "max_abs_pct": 51.08
+        "n": 7,
+        "median_abs_pct": 1.41,
+        "max_abs_pct": 50.75
       },
       "bands": {
         "< $10k": {
-          "n": 1,
-          "median_abs_pct": 0.28,
-          "max_abs_pct": 0.28
+          "n": 3,
+          "median_abs_pct": 0.34,
+          "max_abs_pct": 0.58
         },
         "$10k\u2013$1M": {
           "n": 2,
-          "median_abs_pct": 11.2,
-          "max_abs_pct": 11.2
+          "median_abs_pct": 11.01,
+          "max_abs_pct": 11.01
         },
         "> $1M": {
           "n": 2,
-          "median_abs_pct": 51.08,
-          "max_abs_pct": 51.08
+          "median_abs_pct": 50.75,
+          "max_abs_pct": 50.75
         }
       },
       "non_monotonic_pairs": 0,
       "best_quote": {
         "size": "$10,000,000",
-        "out_usd": 1102328.53
+        "out_usd": 1102313.0
       }
     },
     "hSOL": {
-      "rows": 5,
-      "quotes": 5,
+      "rows": 7,
+      "quotes": 7,
       "route_failures": 0,
       "model_unavailable_rows": 0,
       "executable_band": {
-        "n": 4,
-        "median_abs_pct": 19.09,
-        "max_abs_pct": 68.13
+        "n": 6,
+        "median_abs_pct": 4.43,
+        "max_abs_pct": 68.49
       },
       "all_quotes": {
-        "n": 5,
-        "median_abs_pct": 19.09,
-        "max_abs_pct": 95.25
+        "n": 7,
+        "median_abs_pct": 4.43,
+        "max_abs_pct": 95.32
       },
       "bands": {
         "< $10k": {
-          "n": 1,
-          "median_abs_pct": 2.23,
-          "max_abs_pct": 2.23
+          "n": 3,
+          "median_abs_pct": 2.39,
+          "max_abs_pct": 2.96
         },
         "$10k\u2013$1M": {
           "n": 2,
-          "median_abs_pct": 19.09,
-          "max_abs_pct": 19.09
+          "median_abs_pct": 19.48,
+          "max_abs_pct": 19.48
         },
         "> $1M": {
           "n": 2,
-          "median_abs_pct": 95.25,
-          "max_abs_pct": 95.25
+          "median_abs_pct": 95.32,
+          "max_abs_pct": 95.32
         }
       },
       "non_monotonic_pairs": 0,
       "best_quote": {
         "size": "$10,000,000",
-        "out_usd": 9520091.01
+        "out_usd": 9543169.26
       }
     },
     "jupSOL": {
-      "rows": 5,
-      "quotes": 5,
+      "rows": 7,
+      "quotes": 7,
       "route_failures": 0,
       "model_unavailable_rows": 1,
       "executable_band": {
-        "n": 4,
-        "median_abs_pct": 62.51,
+        "n": 6,
+        "median_abs_pct": 14.45,
         "max_abs_pct": 94.28
       },
       "all_quotes": {
-        "n": 4,
-        "median_abs_pct": 62.51,
+        "n": 6,
+        "median_abs_pct": 14.45,
         "max_abs_pct": 94.28
       },
       "bands": {
         "< $10k": {
-          "n": 1,
-          "median_abs_pct": 1.84,
-          "max_abs_pct": 1.84
+          "n": 3,
+          "median_abs_pct": 1.87,
+          "max_abs_pct": 4.97
         },
         "$10k\u2013$1M": {
           "n": 2,
@@ -3299,155 +4081,155 @@
       "non_monotonic_pairs": 0,
       "best_quote": {
         "size": "$10,000,000",
-        "out_usd": 9330287.69
+        "out_usd": 9339502.98
       }
     },
     "BONK": {
-      "rows": 5,
-      "quotes": 5,
+      "rows": 7,
+      "quotes": 7,
       "route_failures": 0,
       "model_unavailable_rows": 0,
       "executable_band": {
-        "n": 2,
-        "median_abs_pct": 4.48,
-        "max_abs_pct": 4.48
+        "n": 4,
+        "median_abs_pct": 1.51,
+        "max_abs_pct": 4.37
       },
       "all_quotes": {
-        "n": 5,
-        "median_abs_pct": 7.0,
-        "max_abs_pct": 144.57
+        "n": 7,
+        "median_abs_pct": 4.37,
+        "max_abs_pct": 144.16
       },
       "bands": {
         "< $10k": {
-          "n": 1,
-          "median_abs_pct": 0.88,
-          "max_abs_pct": 0.88
+          "n": 3,
+          "median_abs_pct": 0.77,
+          "max_abs_pct": 1.51
         },
         "$10k\u2013$1M": {
           "n": 2,
-          "median_abs_pct": 7.0,
-          "max_abs_pct": 7.0
+          "median_abs_pct": 7.07,
+          "max_abs_pct": 7.07
         },
         "> $1M": {
           "n": 2,
-          "median_abs_pct": 144.57,
-          "max_abs_pct": 144.57
+          "median_abs_pct": 144.16,
+          "max_abs_pct": 144.16
         }
       },
       "non_monotonic_pairs": 1,
       "best_quote": {
         "size": "$1,000,000",
-        "out_usd": 97783.73
+        "out_usd": 97826.9
       }
     }
   },
   "price_check": {
     "dSOL": {
-      "size": "$1,000",
-      "tokens": 14.69604822,
+      "size": "$100",
+      "tokens": 1.46960482,
       "screen_price_usd": 68.0455034416,
-      "implied_price_usd": 71.35616788,
-      "deviation_pct": 4.87,
-      "quoted_at": "2026-12-06T01:43:40.572Z"
+      "implied_price_usd": 71.42043737,
+      "deviation_pct": 4.96,
+      "quoted_at": "2026-12-06T01:56:42.329Z"
     },
     "dfdvSOL": {
-      "size": "$1,000",
-      "tokens": 7.56688887,
+      "size": "$100",
+      "tokens": 0.75668889,
       "screen_price_usd": 132.154709442,
-      "implied_price_usd": 64.63089196,
-      "deviation_pct": -51.09,
-      "quoted_at": "2026-12-06T01:43:45.871Z"
+      "implied_price_usd": 64.68152189,
+      "deviation_pct": -51.06,
+      "quoted_at": "2026-12-06T01:56:48.303Z"
     },
     "JitoSOL": {
-      "size": "$1,000",
-      "tokens": 13.06911913,
-      "screen_price_usd": 76.5162510265,
-      "implied_price_usd": 76.52452304,
-      "deviation_pct": 0.01,
-      "quoted_at": "2026-12-06T01:43:51.224Z"
+      "size": "$100",
+      "tokens": 1.30361149,
+      "screen_price_usd": 76.7099712424,
+      "implied_price_usd": 76.64436204,
+      "deviation_pct": -0.09,
+      "quoted_at": "2026-12-06T01:56:54.294Z"
     },
     "mSOL": {
-      "size": "$1,000",
-      "tokens": 12.09501101,
-      "screen_price_usd": 82.6787176285,
-      "implied_price_usd": 82.63478563,
-      "deviation_pct": -0.05,
-      "quoted_at": "2026-12-06T01:43:56.640Z"
+      "size": "$100",
+      "tokens": 1.21016198,
+      "screen_price_usd": 82.6335664248,
+      "implied_price_usd": 82.80087761,
+      "deviation_pct": 0.2,
+      "quoted_at": "2026-12-06T01:57:00.942Z"
     },
     "hSOL": {
-      "size": "$1,000",
-      "tokens": 14.61149705,
-      "screen_price_usd": 68.4392568934,
-      "implied_price_usd": 69.83396441,
-      "deviation_pct": 2.04,
-      "quoted_at": "2026-12-06T01:43:59.367Z"
+      "size": "$100",
+      "tokens": 1.46207972,
+      "screen_price_usd": 68.395723159,
+      "implied_price_usd": 69.96303936,
+      "deviation_pct": 2.29,
+      "quoted_at": "2026-12-06T01:57:04.689Z"
     },
     "jupSOL": {
-      "size": "$1,000",
-      "tokens": 14.04120451,
-      "screen_price_usd": 71.218961253,
-      "implied_price_usd": 71.10331185,
-      "deviation_pct": -0.16,
-      "quoted_at": "2026-12-06T01:44:02.104Z"
+      "size": "$100",
+      "tokens": 1.40250666,
+      "screen_price_usd": 71.3009091266,
+      "implied_price_usd": 71.25573079,
+      "deviation_pct": -0.06,
+      "quoted_at": "2026-12-06T01:57:08.767Z"
     },
     "BONK": {
-      "size": "$1,000",
-      "tokens": 565701556.598489,
-      "screen_price_usd": 1.767716543e-06,
-      "implied_price_usd": 1.77e-06,
+      "size": "$100",
+      "tokens": 56747691.48021843,
+      "screen_price_usd": 1.762186221e-06,
+      "implied_price_usd": 1.76e-06,
       "deviation_pct": 0.13,
-      "quoted_at": "2026-12-06T01:44:04.809Z"
+      "quoted_at": "2026-12-06T01:57:12.403Z"
     }
   },
   "overall": {
-    "quotes": 53,
-    "rows": 53,
+    "quotes": 67,
+    "rows": 67,
     "route_failures": 0,
-    "model_declined": 20,
+    "model_declined": 22,
     "non_monotonic_pairs": 8,
     "executable_band": {
-      "n": 22,
-      "median_abs_pct": 14.43,
-      "max_abs_pct": 94.28
+      "n": 34,
+      "median_abs_pct": 4.37,
+      "max_abs_pct": 100.64
     },
     "bands": {
       "< $10k": {
-        "n": 6,
-        "median_abs_pct": 1.84,
-        "max_abs_pct": 76.53,
+        "n": 18,
+        "median_abs_pct": 0.77,
+        "max_abs_pct": 100.64,
         "tokens": 6
       },
       "$10k\u2013$1M": {
         "n": 13,
-        "median_abs_pct": 11.2,
-        "max_abs_pct": 87.63,
+        "median_abs_pct": 11.01,
+        "max_abs_pct": 87.64,
         "tokens": 6
       },
       "> $1M": {
         "n": 14,
-        "median_abs_pct": 68.13,
-        "max_abs_pct": 409.66,
+        "median_abs_pct": 68.49,
+        "max_abs_pct": 409.35,
         "tokens": 5
       }
     },
-    "market_price_rows": 30,
+    "market_price_rows": 40,
     "market_price_bands": {
       "< $10k": {
-        "n": 5,
-        "median_abs_pct": 0.88,
-        "max_abs_pct": 2.23,
+        "n": 15,
+        "median_abs_pct": 0.64,
+        "max_abs_pct": 4.97,
         "tokens": 5
       },
       "$10k\u2013$1M": {
         "n": 11,
-        "median_abs_pct": 7.0,
+        "median_abs_pct": 7.07,
         "max_abs_pct": 62.51,
         "tokens": 5
       },
       "> $1M": {
         "n": 14,
-        "median_abs_pct": 68.13,
-        "max_abs_pct": 409.66,
+        "median_abs_pct": 68.49,
+        "max_abs_pct": 409.35,
         "tokens": 5
       }
     }

@@ -60,7 +60,7 @@
     const nominal=el('div');nominal.append(el('div','value-label','Wallet shows'),el('div','value',money(row.nominal_usd)));
     const real=el('div');real.append(el('div','value-label','Sellable today'),el('div','value',money(row.realizable_usd)));
     const verdictEl=el('span','verdict '+safe(row.verdict,''),safe(VERDICT[row.verdict]||row.verdict,'unclear'));
-    if(row.route_limited)verdictEl.append(el('span','badge','route stops at '+row.best_size_pct+'%'));
+    if(row.route_limited)verdictEl.append(el('span','badge','route stops at '+(Number(row.best_size_pct)<1?Number(row.best_size_pct).toFixed(2):Number(row.best_size_pct).toFixed(Number(row.best_size_pct)%1?1:0))+'%'));
     if(row.price_suspect)verdictEl.append(el('span','badge blue','screen price suspect'));
     summary.append(coin,nominal,real,verdictEl);card.append(summary);
     const pct=Math.max(0,Math.min(100,Number(row.haircut_pct)||0)),barrow=el('div','bar-row'),track=el('div','bar'),blabel=el('span','bar-label',row.haircut_pct==null?'':'\u2212'+Number(row.haircut_pct).toFixed(1)+'%'),fill=el('span');fill.style.width=pct+'%';track.setAttribute('aria-label','Estimated value reduction '+pct+'%');track.append(fill);barrow.append(track,blabel);barrow.classList.add('wide');summary.append(barrow);

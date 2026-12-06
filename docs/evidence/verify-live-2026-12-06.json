@@ -1,11 +1,11 @@
 {
   "base": "https://sol.amerb.com",
-  "checked_at": "2026-12-06T01:44:40Z",
+  "checked_at": "2026-12-06T01:57:50Z",
   "service": {
     "ok": true,
     "service": "realexit",
-    "version": "0.5.3",
-    "build": "0.5.3-2026-12-06-calibration",
+    "version": "0.5.4",
+    "build": "0.5.4-2026-12-06-calibration",
     "coingecko_key": true,
     "cache": {
       "hits": 0,
@@ -15,19 +15,19 @@
   "wallets": [
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
-      "ms": 1497,
+      "ms": 1510,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 2420.76,
+        "sellable_usd": 2413.69,
         "unsold_nominal_usd": 0.0,
-        "nominal_usd": 2519.06,
-        "realizable_usd": 2420.76,
-        "haircut_usd": 98.3,
-        "haircut_pct": 3.9,
-        "sentence": "Your wallet shows $2,519 across the holdings we could estimate. Today, buyers' best quotes would pay about $2,421 for it. The other $98 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 9 position(s) worth $91 could not be estimated.",
+        "nominal_usd": 2508.96,
+        "realizable_usd": 2413.69,
+        "haircut_usd": 95.27,
+        "haircut_pct": 3.8,
+        "sentence": "Your wallet shows $2,509 across the holdings we could estimate. Today, buyers' best quotes would pay about $2,414 for it. The other $95 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 9 position(s) worth $91 could not be estimated.",
         "biggest_offender": {
           "symbol": "STANK",
-          "haircut_usd": 38.21
+          "haircut_usd": 30.04
         },
         "method": "mixed",
         "coverage": {
@@ -55,38 +55,38 @@
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
-      "ms": 3172,
+      "ms": 2840,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 468.9,
+        "sellable_usd": 483.12,
         "unsold_nominal_usd": 0.0,
-        "nominal_usd": 477.68,
-        "realizable_usd": 468.9,
-        "haircut_usd": 8.78,
-        "haircut_pct": 1.8,
-        "sentence": "Your wallet shows $478 across the holdings we could estimate. Today, buyers' best quotes would pay about $469 for it. The other $9 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 81 position(s) worth $261 could not be estimated.",
+        "nominal_usd": 489.41,
+        "realizable_usd": 483.12,
+        "haircut_usd": 6.29,
+        "haircut_pct": 1.3,
+        "sentence": "Your wallet shows $489 across the holdings we could estimate. Today, buyers' best quotes would pay about $483 for it. The other $6 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 80 position(s) worth $249 could not be estimated.",
         "biggest_offender": {
           "symbol": "OILINU",
           "haircut_usd": 1.98
         },
         "method": "mixed",
         "coverage": {
-          "estimated": 29,
+          "estimated": 30,
           "deep": 12,
           "pools_checked": 36,
-          "excluded_count": 81,
-          "excluded_nominal_usd": 261.28,
+          "excluded_count": 80,
+          "excluded_nominal_usd": 249.1,
           "unpriced_count": 65,
           "skipped": 0
         }
       },
       "token_count": 175,
       "coverage": {
-        "estimated": 29,
+        "estimated": 30,
         "deep": 12,
         "pools_checked": 36,
-        "excluded_count": 81,
-        "excluded_nominal_usd": 261.28,
+        "excluded_count": 80,
+        "excluded_nominal_usd": 249.1,
         "unpriced_count": 65,
         "skipped": 0
       },
@@ -95,19 +95,19 @@
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-      "ms": 3479,
+      "ms": 4915,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 86671206.85,
-        "unsold_nominal_usd": 242346619.36,
-        "nominal_usd": 378612364.68,
-        "realizable_usd": 86671206.85,
-        "haircut_usd": 291941157.83,
-        "haircut_pct": 77.1,
-        "sentence": "Your wallet shows $378,612,365 across the holdings we could estimate. Today, buyers' best quotes would pay about $86,671,207 for it. The other $291,941,158 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 67 position(s) worth $45,904,847 could not be estimated.",
+        "sellable_usd": 94873877.49,
+        "unsold_nominal_usd": 229864201.64,
+        "nominal_usd": 378640092.44,
+        "realizable_usd": 94873877.49,
+        "haircut_usd": 283766214.95,
+        "haircut_pct": 74.9,
+        "sentence": "Your wallet shows $378,640,092 across the holdings we could estimate. Today, buyers' best quotes would pay about $94,873,877 for it. The other $283,766,215 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 67 position(s) worth $46,003,203 could not be estimated.",
         "biggest_offender": {
           "symbol": "dSOL",
-          "haircut_usd": 110980469.68
+          "haircut_usd": 106891528.58
         },
         "method": "mixed",
         "coverage": {
@@ -115,7 +115,7 @@
           "deep": 12,
           "pools_checked": 36,
           "excluded_count": 67,
-          "excluded_nominal_usd": 45904847.48,
+          "excluded_nominal_usd": 46003202.73,
           "unpriced_count": 243,
           "skipped": 0
         }
@@ -126,7 +126,7 @@
         "deep": 12,
         "pools_checked": 36,
         "excluded_count": 67,
-        "excluded_nominal_usd": 45904847.48,
+        "excluded_nominal_usd": 46003202.73,
         "unpriced_count": 243,
         "skipped": 0
       },

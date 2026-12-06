@@ -139,7 +139,7 @@ def check_report(report: dict, wallet: str) -> list[str]:
         # must be a smaller sale than the whole position.
         if row.get("route_limited"):
             best_pct = row.get("best_size_pct")
-            if best_pct not in (5, 10, 25, 50):
+            if best_pct is None or not 0 < best_pct < 100:
                 problems.append(f"{symbol}: route_limited with best_size_pct {best_pct!r}")
             if row.get("method") != "router":
                 problems.append(f"{symbol}: route_limited without a live route behind it")
@@ -148,6 +148,8 @@ def check_report(report: dict, wallet: str) -> list[str]:
             if ladder[-1].get("floored_by_pct") != best_pct:
                 problems.append(f"{symbol}: 100% rung floored by {ladder[-1].get('floored_by_pct')!r}, "
                                 f"not the declared best size {best_pct!r}")
+            if row.get("sellable_size_usd") and row["sellable_size_usd"] > (nominal or 0):
+                problems.append(f"{symbol}: best sale size {row['sellable_size_usd']} exceeds the position")
 
         if row.get("price_suspect"):
             probe = row.get("probe") or {}
