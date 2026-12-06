@@ -113,26 +113,23 @@ def max_sellable(items, price, amount, floor_pct=PRICE_FLOOR_PCT):
     return low
 
 
-def _settle(state, usd_amount, fee, floor_pct=PRICE_FLOOR_PCT):
+def _settle(state, usd_amount, fee):
     """Push a SOL-denominated payout through the shared SOL/USDC pool.
 
-    The same price floor applies here as to the token sale: if clearing more
-    SOL would pay under half of SOL's own screen price, the rest is not
-    converted in this pass. The seller still holds that SOL, so it is reported
-    as inventory rather than as a loss.
+    Every sale paid in SOL has to clear this market, so the hop is charged in
+    full — to the sequence and to the standalone benchmark alike. That is what
+    makes the difference between them the cost of sharing rather than the cost
+    of settling, which both pay.
     """
     usd_amount = max(0.0, float(usd_amount or 0))
-    if not state or usd_amount <= 0:
-        return usd_amount, 0.0, 0.0
-    price = float(state.get("price") or 0)
-    tokens = usd_amount / price if price > 0 else 0.0
-    sellable = max_sellable([state], price, tokens, floor_pct) if price > 0 else tokens
-    paid = fee * sellable
-    out = state["usd"] * paid / (state["tokens"] + paid) if paid > 0 else 0.0
+    price = float(state.get("price") or 0) if state else 0.0
+    if not state or usd_amount <= 0 or price <= 0:
+        return usd_amount, 0.0
+    paid = fee * (usd_amount / price)          # SOL units sold into the pool
+    out = state["usd"] * paid / (state["tokens"] + paid)
     state["tokens"] += paid
     state["usd"] -= out
-    left_usd = max(0.0, usd_amount - sellable * price)
-    return out, max(0.0, sellable * price - out), left_usd
+    return out, max(0.0, usd_amount - out)
 
 
 def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps=FEE_BPS,
@@ -145,6 +142,7 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
     """
     fee = 1 - fee_bps / 10_000
     settlement_state = None
+    settlement_pristine = None
     settlement_note = None
     pool_state = {}
     pristine = {}
@@ -157,6 +155,7 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
             if states:
                 settlement_state = next(iter(states.values()))
                 settlement_state["name"] = deepest.get("name") or "SOL/USDC"
+                settlement_pristine = dict(settlement_state)
                 pool_state[settlement_state["key"]] = settlement_state
                 settlement_note = {"name": settlement_state["name"],
                                    "reserve_usd": settlement_state["usd"] * 2,
@@ -174,7 +173,7 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
     totals = {"published_quotes_usd": 0.0, "independent_usd": 0.0, "proceeds_usd": 0.0,
               "sold_nominal_usd": 0.0, "residual_nominal_usd": 0.0,
               "settled_usd": 0.0, "settlement_received_usd": 0.0,
-              "settlement_cost_usd": 0.0, "unconverted_usd": 0.0}
+              "settlement_cost_usd": 0.0}
     for index, row in enumerate(ordered, start=1):
         price = float(row.get("price_usd") or 0)
         nominal = float(row.get("nominal_usd") or 0)
@@ -201,14 +200,20 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
             standalone = float(quote_value)
         elif own:
             snapshot = [dict(pristine[key]) for key in own]
-            standalone = _proceeds(snapshot, max_sellable(snapshot, price, amount, floor_pct), fee)
+            sold = max_sellable(snapshot, price, amount, floor_pct)
+            standalone = _proceeds(snapshot, sold, fee)
+            # The same sale alone still has to clear the settlement market, so
+            # the benchmark pays that hop too. Otherwise the sequence would be
+            # charged for a cost a standalone sale would have paid anyway.
+            if settlement_pristine and _dominant_quote(list(own.values())) == "sol":
+                standalone = _settle(dict(settlement_pristine), standalone, fee)[0]
         else:
             standalone = 0.0
         step = {"order": index, "symbol": row.get("symbol") or "?", "mint": row.get("mint"),
                 "nominal_usd": nominal, "amount": amount, "price_usd": price,
                 "sold_tokens": 0.0, "sold_nominal_usd": 0.0, "proceeds_usd": 0.0,
                 "residual_nominal_usd": max(0.0, nominal), "payout": None,
-                "basis": None, "stopped": None, "unconverted_usd": 0.0,
+                "basis": None, "stopped": None,
                 "shared_pool": False, "settlement_cost_usd": 0.0}
 
         if price <= 0 or amount <= 0:
@@ -249,14 +254,12 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
         # A SOL payout is not cash yet: every such sale clears the same market.
         if step["proceeds_usd"] > 0 and step.get("payout") == "sol":
             if settlement_state is not None:
-                received, cost, unconverted = _settle(settlement_state, step["proceeds_usd"], fee, floor_pct)
+                received, cost = _settle(settlement_state, step["proceeds_usd"], fee)
                 step["settlement_cost_usd"] = cost
-                step["unconverted_usd"] = unconverted
                 step["proceeds_usd"] = received
                 totals["settled_usd"] += received + cost
                 totals["settlement_received_usd"] += received
                 totals["settlement_cost_usd"] += cost
-                totals["unconverted_usd"] += unconverted
             else:
                 step["settlement_cost_usd"] = None  # disclosed, not invented
 
@@ -292,7 +295,6 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
         settlement["sold_usd"] = totals["settled_usd"]
         settlement["received_usd"] = totals["settlement_received_usd"]
         settlement["cost_usd"] = totals["settlement_cost_usd"]
-        settlement["unconverted_usd"] = totals["unconverted_usd"]
         settlement["depth_after_usd"] = settlement_state["usd"] * 2
     return {
         "kind": "realexit-exit-simulation",
@@ -303,24 +305,23 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
         "published_quotes_usd": round(totals["published_quotes_usd"], 2),
         "independent_usd": round(totals["independent_usd"], 2),
         "proceeds_usd": round(totals["proceeds_usd"], 2),
-        "sequencing_cost_usd": round(totals["independent_usd"] - totals["proceeds_usd"]
-                                      - totals["unconverted_usd"], 2),
+        "sequencing_cost_usd": round(totals["independent_usd"] - totals["proceeds_usd"], 2),
         "sold_nominal_usd": round(totals["sold_nominal_usd"], 2),
         "residual_nominal_usd": round(totals["residual_nominal_usd"], 2),
-        "impact_usd": round(max(0.0, totals["sold_nominal_usd"] - totals["proceeds_usd"] - totals["unconverted_usd"]), 2),
+        "impact_usd": round(max(0.0, totals["sold_nominal_usd"] - totals["proceeds_usd"]), 2),
         "settlement_cost_usd": round(totals["settlement_cost_usd"], 2),
-        "unconverted_usd": round(totals["unconverted_usd"], 2),
-        "residual_total_usd": round(totals["residual_nominal_usd"] + totals["unconverted_usd"], 2),
-        "pool_sharing_cost_usd": round(max(0.0, totals["independent_usd"] - totals["proceeds_usd"]
-                                           - totals["unconverted_usd"] - totals["settlement_cost_usd"]), 2),
+        "residual_total_usd": round(totals["residual_nominal_usd"], 2),
         "settlement": settlement,
         "steps": steps,
         "method": ("Positions are sold in one pass, largest screen value first, at the published live "
                    "quote where one exists and on the pool curve otherwise. Pools are shared: a sale "
-                   "leaves less depth for the next one. A position stops selling when the sale pays "
-                   f"less than {floor_pct:.0f}% of its screen price, and what is left is reported as "
-                   "residual inventory. Proceeds paid in SOL are pushed through one shared SOL/USDC "
-                   "pool, because that is the market they all have to clear."),
+                   "leaves less depth for the next one. A pool-priced position stops selling when the "
+                   f"average price of the sale it would take falls below {floor_pct:.0f}% of the screen "
+                   "price; a quoted position sells the size its quote absorbed and the rest is "
+                   "inventory. Proceeds paid in SOL are pushed through one shared SOL/USDC pool, because "
+                   "that is the market they all have to clear — and the same hop is charged to the "
+                   "standalone benchmark, so the sequencing cost is what sharing adds, not the hop "
+                   "itself."),
         "caveat": ("What this establishes: the model's own shared state is honoured, so two positions "
                    "that name the same pool cannot both sell into it, and every SOL payout is charged "
                    "against one settlement market. What it does not establish: a live quote is a market "

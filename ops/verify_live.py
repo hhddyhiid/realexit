@@ -103,7 +103,7 @@ def check_simulation(report: dict) -> list[str]:
         if not close(total, sim.get(key), 0.005):
             problems.append(f"simulation {key} {sim.get(key)} != the sum of its steps {total:.2f}")
     if sim.get("independent_usd") is not None and sim.get("proceeds_usd") is not None:
-        expected = sim["independent_usd"] - sim["proceeds_usd"] - (sim.get("unconverted_usd") or 0)
+        expected = sim["independent_usd"] - sim["proceeds_usd"]
         if sim.get("sequencing_cost_usd") is not None and abs(sim["sequencing_cost_usd"] - expected) > 0.01 * max(1.0, abs(expected)):
             problems.append("simulation sequencing cost is not independent minus sequential")
     covered_nominal = sum(step.get("nominal_usd") or 0 for step in steps)

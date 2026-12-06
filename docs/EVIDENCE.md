@@ -5,21 +5,21 @@ Every report carries the build id of the service that produced it (`build`), and
 results, so an evidence file can be reconciled with the code that served it.
 
 Run captured by `python3 ops/verify_live.py --json docs/evidence/verify-live-2026-12-06.json`
-at **2026-12-06T03:25:22Z** (= 11:25 HKT).
+at **2026-12-06T03:42:00Z** (= 11:42 HKT).
 
 **Service:** `realexit` version `0.7.0`, build `0.7.0-2026-12-06-sequence`,
 CoinGecko key configured: `True`.
 
 | Wallet | Token accounts | Screen value | Exit today (quotes) | Sold in one pass | Estimated rows | Disclosed, not estimated | No price | Response |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `C8kCGN…TyzZ` | 32 | $2,674 | $2,462 | $2,461 | 23 | 9 | 0 | 2,554 ms (0.9 s warm) |
-| `8X8ZVr…xYW6` | 175 | $484 | $474 | $473 | 30 | 80 | 65 | 4,856 ms (0.9 s warm) |
-| `9DrvZv…Wpmo` | 346 | $402,262,405 | $97,633,471 | **$91,328,794** | 37 | 65 | 244 | 5,054 ms cold (1.3 s warm) |
+| `C8kCGN…TyzZ` | 32 | $2,695 | $2,442 | $2,442 | 24 | 8 | 0 | 2,674 ms (0.9 s warm) |
+| `8X8ZVr…xYW6` | 175 | $487 | $477 | $476 | 30 | 80 | 65 | 4,569 ms (0.9 s warm) |
+| `9DrvZv…Wpmo` | 346 | $402,097,805 | $99,224,280 | **$93,273,526** | 37 | 65 | 244 | 6,410 ms cold (1.3 s warm) |
 
-For the fund wallet the accounting is exact and checkable: $160,391,488 of screen value is in
-the sale, $62,758,017 of it is price impact, $97,633,471 is the cash, and $241,870,917 is screen
+For the fund wallet the accounting is exact and checkable: $162,001,094 of screen value is in
+the sale, $62,776,815 of it is price impact, $99,224,280 is the cash, and $240,096,711 is screen
 value that no quote we could get would pay for at any size tried (it stays in the wallet). Under
-the one-pass simulation the same book returns $91,328,794.
+the one-pass simulation the same book returns $93,273,526.
 
 The verifier also re-runs the arithmetic and asserts that
 
@@ -45,9 +45,9 @@ The verifier also re-runs the arithmetic and asserts that
 - the five largest positions of each wallet are **re-quoted against Jupiter
   outside the app**, for the exact sale the report priced, and the deltas are
   recorded in the evidence file (`requote`). In this run dSOL −0.0 %,
-  dfdvSOL +0.0 %, JupSOL +0.0 %, JitoSOL +0.0 %, and USDG −50.1 % (a sale the
-  router quotes higher now than the min-of-two value the report published, i.e.
-  conservative). A seven-figure row with no fresh quote at all is a failure.
+  dfdvSOL +0.0 %, JupSOL +0.0 %, JitoSOL +0.0 %, and USDG −50.2 % (the fresh quote
+  is 2.0x the published value — the report's min-of-two landed on the conservative
+  side). A seven-figure row with no fresh quote at all is a failure.
 
 It exits non-zero on any inconsistency, so the same command can be run against any
 deployment (`--base`) as an acceptance check.
@@ -55,27 +55,26 @@ deployment (`--base`) as an acceptance check.
 ## The portfolio exit simulation
 
 `docs/evidence/exit-simulation-latest.json`, captured from the same live service at
-**2026-12-06T03:25:35Z**, from the same fetch as the headline above, sells the fund
+**2026-12-06T03:42:14Z**, from the same fetch as the headline above, sells the fund
 wallet's 37 estimated positions once, largest first, against shared pool state:
 
 | | Amount |
 |---|---:|
-| Quoted one position at a time | $97,633,471 |
-| Each position sold alone on the same model | $93,042,853 |
-| **Sold in one pass, in order** | **$91,328,794** |
-| Sequencing cost (settlement + pool sharing) | $925,604 (all of it the SOL/USDC hop) |
-| Proceeds paid in SOL, cleared through one pool | $3,017,217 → $2,091,613 |
-| SOL left unconverted rather than sold under the floor | $788,455 |
-| Screen value left in the wallet (tokens + SOL) | $286,400,685 |
+| Quoted one position at a time | $99,224,280 |
+| Each position sold alone, same floor and same settlement hop | $94,364,701 |
+| **Sold in one pass, in order** | **$93,273,526** |
+| Sequencing cost (what sharing adds) | $1,091,175 |
+| The sequence's own SOL/USDC hop (a standalone sale pays one too) | $1,373,471 |
+| Screen value left in the wallet | $283,801,003 |
 
 Rules, all printed in the file: largest screen value first; a 50 % price floor per
 position; one pool object shared by every position that lists it; SOL payouts pushed
-through the deepest SOL/USDC pool CoinGecko lists ($13,729,535 deep that minute); a
+through the deepest SOL/USDC pool CoinGecko lists ($13,784,480 deep that minute); a
 live quote is sold as published, not re-modelled, but still draws down its pool.
 
 The published block carries, for every step, the sale and the pool snapshot it used.
 `python3 ops/simulate_exit.py --verify docs/evidence/exit-simulation-latest.json`
-reproduces it to the cent with no key, no network and no app. The published file also
+reproduces it to within five cents of the published totals (rounding) and to a cent per step, with no key, no network and no app. The published file also
 carries the `caveat`: router liquidity outside CoinGecko's pool list is not visible, so
 a quoted sale is not proven to coexist with the next one.
 

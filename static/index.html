@@ -125,7 +125,7 @@
                 fig('Positions simulated',String(sim.covered_rows||(sim.steps||[]).length)+' sold in one order'));
     sec.append(figs);
     if(sim.settlement&&sim.settlement.name){
-      sec.append(el('p','pf-note','Proceeds paid in SOL were cleared through '+sim.settlement.name+' ('+money(sim.settlement.depth_usd)+' deep): '+money(sim.settlement.sold_usd)+' cleared for '+money(sim.settlement.received_usd)+(sim.settlement.unconverted_usd?'. '+money(sim.settlement.unconverted_usd)+' was left in SOL rather than sold under the floor.':'.')));
+      sec.append(el('p','pf-note','Proceeds paid in SOL were cleared through '+sim.settlement.name+' ('+money(sim.settlement.depth_usd)+' deep): '+money(sim.settlement.sold_usd)+' cleared for '+money(sim.settlement.received_usd)+'.'));
     }
     const wrap=el('div','pf-table-wrap'),table=el('table','pf-table'),thead=el('thead'),tr=el('tr');
     for(const label of ['#','Token','Wallet shows','Sold in the pass','Leaves the wallet','How it was priced']){const th=el('th',label==='Wallet shows'||label==='Sold in the pass'||label==='Leaves the wallet'?'num':'',label);tr.append(th);}thead.append(tr);

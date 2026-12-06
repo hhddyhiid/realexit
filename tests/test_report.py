@@ -330,8 +330,7 @@ class SimulationBreakdownTests(unittest.TestCase):
                   "MintB": {"symbol": "B", "name": "B", "price_usd": 2, "reserve_usd": 800_000}}
         report = build_report(WALLET, make_deps(balances, market, sol_amount=0))
         headline, sim = report["headline"], report["simulation"]
-        parts = (headline["method_gap_usd"] + headline["sequencing_cost_usd"]
-                 + (sim.get("unconverted_usd") or 0))
+        parts = headline["method_gap_usd"] + headline["sequencing_cost_usd"]
         self.assertAlmostEqual(parts, headline["portfolio_gap_usd"], delta=1.0)
         self.assertTrue(sim.get("caveat"))
         self.assertIn("does not establish", sim["caveat"])

@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from realexit.simulate import replay  # noqa: E402
 
 TOTALS = ("published_quotes_usd", "independent_usd", "proceeds_usd", "sequencing_cost_usd",
-          "sold_nominal_usd", "residual_nominal_usd", "settlement_cost_usd", "unconverted_usd")
+          "sold_nominal_usd", "residual_nominal_usd", "settlement_cost_usd")
 
 
 def compare(published: dict, again: dict) -> list[str]:
@@ -97,8 +97,8 @@ def main() -> int:
     print(f"each sold alone   ${published.get('independent_usd'):>16,.0f}")
     print(f"sold in one pass  ${published.get('proceeds_usd'):>16,.0f}")
     print(f"sequencing cost   ${published.get('sequencing_cost_usd'):>16,.0f} "
-          f"(settlement ${published.get('settlement_cost_usd') or 0:,.0f}, "
-          f"unconverted ${published.get('unconverted_usd') or 0:,.0f})")
+          f"(what sharing adds; the sequence's own settlement hop is "
+          f"${published.get('settlement_cost_usd') or 0:,.0f}, and a standalone sale pays one too)")
     print(f"left in wallet    ${published.get('residual_total_usd') or published.get('residual_nominal_usd'):>16,.0f}")
     if settlement.get("name"):
         print(f"settlement        {settlement['name']}: ${settlement.get('sold_usd') or 0:,.0f} cleared, "
@@ -110,7 +110,8 @@ def main() -> int:
         for problem in problems:
             print(f"FAIL  {problem}")
         return 1
-    print("PASS  the published simulation replays to the cent from its own inputs")
+    print("PASS  the published simulation replays within five cents of its totals "
+          "and a cent per step, from its own inputs")
     return 0
 
 

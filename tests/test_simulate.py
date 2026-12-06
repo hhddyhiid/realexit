@@ -120,13 +120,15 @@ if __name__ == "__main__":
 
 
 class ComponentTests(unittest.TestCase):
-    def test_independent_value_is_proceeds_plus_unconverted_plus_cost(self):
+    def test_independent_value_is_proceeds_plus_cost(self):
         sol_pool = pool("sol-usdc", 2_000_000, 100.0, USDC, name="SOL / USDC")
         rows = [row("LSTA", "a", 5_000, 100.0, [pool("lsta-sol", 4_000_000, 100.0, SOL)]),
                 row("LSTB", "b", 5_000, 100.0, [pool("lstb-sol", 4_000_000, 100.0, SOL)])]
         sim = build_simulation(rows, sol_pools=[sol_pool])
-        self.assertAlmostEqual(sim["proceeds_usd"] + sim["unconverted_usd"] + sim["sequencing_cost_usd"],
+        self.assertAlmostEqual(sim["proceeds_usd"] + sim["sequencing_cost_usd"],
                                sim["independent_usd"], places=1)
-        self.assertAlmostEqual(sim["settlement_cost_usd"] + sim["pool_sharing_cost_usd"],
-                               sim["sequencing_cost_usd"], places=1)
-        self.assertGreater(sim["unconverted_usd"], 0)
+        self.assertLess(sim["sequencing_cost_usd"], sim["settlement_cost_usd"])
+        # Both the sequence and the standalone benchmark pay the settlement hop,
+        # so what is left as sequencing cost is sharing, not settling.
+        self.assertGreater(sim["settlement_cost_usd"], 0)
+        self.assertGreater(sim["sequencing_cost_usd"], 0)

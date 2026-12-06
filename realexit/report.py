@@ -549,9 +549,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                     f"tokens stay in the wallet. Sold all at once instead of one position at a time, the same book "
                     f"returns ${portfolio_total:,.0f}, ${portfolio_gap:,.0f} less: ${method_gap:,.0f} because a position "
                     f"priced on the pool curve is valued below its own quote, ${sequencing_cost:,.0f} because the "
-                    f"sales share one SOL/USDC settlement market and each leaves less depth behind, and "
-                    f"${float(simulation.get('unconverted_usd') or 0):,.0f} of SOL left unconverted rather than sold "
-                    f"under the floor.")
+                    f"sales share one SOL/USDC settlement market and each leaves less depth behind.")
         if excluded_count:
             sentence += (f" Another {excluded_count} position(s) worth ${excluded_nominal:,.0f} could not be estimated."
                          if excluded_nominal > 0 else f" Another {excluded_count} position(s) could not be priced.")
