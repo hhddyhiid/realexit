@@ -128,7 +128,7 @@ fetch('/api/validation').then(r=>r.json()).then(data=>{
   intro.innerHTML=`<h2>What this page is</h2>
     <ul class="notes">
       <li><b>The claim:</b> every haircut has a reason, and the exit number is the best executable evidence we could get — a live Jupiter quote when one exists.</li>
-      <li><b>The check:</b> ${(ev.rows||[]).length} sells of a real wallet's positions, from $1,000 up to the whole position, each measured twice at the same moment: the pool model and the live quote.</li>
+      <li><b>The check:</b> ${(ev.rows||[]).length} sells of a real wallet's positions, from $100 up to the whole position, each measured twice at the same moment: the pool model and the live quote.</li>
       <li><b>The result, without rounding it up:</b> on tokens with a market price, a sale under $10,000 is priced within <b>5 %</b> of the live route (median 0.6 %), so the model is a fair explanation of depth. Between $10 k and $1 M it is usually conservative — the router also reaches staking and perp liquidity that CoinGecko does not list as a pool. Where the model cannot see a live pool it declines instead of inventing a number, and at whale sizes the quote itself collapses and stops being monotonic. That collapse is the real story behind a 70–99 % haircut.</li>
       <li><b>The method that keeps it checkable:</b> each row stores the pool snapshot, the raw amount, the quote slot and timestamp. <code>python3 ops/calibrate_big.py --verify …</code> recomputes every model value and every bound offline, with no key and no network.</li>
     </ul>
