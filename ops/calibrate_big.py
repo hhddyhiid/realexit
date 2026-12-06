@@ -83,7 +83,7 @@ TOKENS = [
 FRACTIONS = (1, 5, 10, 25, 50, 100)
 ANCHORS = (1_000, 10_000, 100_000, 1_000_000, 10_000_000)
 EXECUTABLE_IMPACT_PCT = 5.0     # a quote inside this band is a usable fill
-BANDS = (("≤ $10k", 0, 10_000), ("$10k–$1M", 10_000, 1_000_000), ("> $1M", 1_000_000, float("inf")))
+BANDS = (("< $10k", 0, 10_000), ("$10k–$1M", 10_000, 1_000_000), ("> $1M", 1_000_000, float("inf")))
 
 
 def now_iso() -> str:

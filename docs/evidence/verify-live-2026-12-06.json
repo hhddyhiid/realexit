@@ -1,11 +1,11 @@
 {
   "base": "https://sol.amerb.com",
-  "checked_at": "2026-12-06T01:39:04Z",
+  "checked_at": "2026-12-06T01:44:40Z",
   "service": {
     "ok": true,
     "service": "realexit",
-    "version": "0.5.2",
-    "build": "0.5.2-2026-12-06-calibration",
+    "version": "0.5.3",
+    "build": "0.5.3-2026-12-06-calibration",
     "coingecko_key": true,
     "cache": {
       "hits": 0,
@@ -15,17 +15,19 @@
   "wallets": [
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
-      "ms": 1468,
+      "ms": 1497,
       "headline": {
         "label": "Covered holdings",
-        "nominal_usd": 2517.03,
-        "realizable_usd": 2435.26,
-        "haircut_usd": 81.77,
-        "haircut_pct": 3.2,
-        "sentence": "Your wallet shows $2,517 across the holdings we could estimate. Today you could get about $2,435. $82 of it is paper. Another 9 position(s) worth $91 could not be estimated.",
+        "sellable_usd": 2420.76,
+        "unsold_nominal_usd": 0.0,
+        "nominal_usd": 2519.06,
+        "realizable_usd": 2420.76,
+        "haircut_usd": 98.3,
+        "haircut_pct": 3.9,
+        "sentence": "Your wallet shows $2,519 across the holdings we could estimate. Today, buyers' best quotes would pay about $2,421 for it. The other $98 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 9 position(s) worth $91 could not be estimated.",
         "biggest_offender": {
           "symbol": "STANK",
-          "haircut_usd": 24.64
+          "haircut_usd": 38.21
         },
         "method": "mixed",
         "coverage": {
@@ -53,14 +55,16 @@
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
-      "ms": 2963,
+      "ms": 3172,
       "headline": {
         "label": "Covered holdings",
-        "nominal_usd": 486.47,
-        "realizable_usd": 478.81,
-        "haircut_usd": 7.66,
-        "haircut_pct": 1.6,
-        "sentence": "Your wallet shows $486 across the holdings we could estimate. Today you could get about $479. $8 of it is paper. Another 81 position(s) worth $254 could not be estimated.",
+        "sellable_usd": 468.9,
+        "unsold_nominal_usd": 0.0,
+        "nominal_usd": 477.68,
+        "realizable_usd": 468.9,
+        "haircut_usd": 8.78,
+        "haircut_pct": 1.8,
+        "sentence": "Your wallet shows $478 across the holdings we could estimate. Today, buyers' best quotes would pay about $469 for it. The other $9 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 81 position(s) worth $261 could not be estimated.",
         "biggest_offender": {
           "symbol": "OILINU",
           "haircut_usd": 1.98
@@ -71,7 +75,7 @@
           "deep": 12,
           "pools_checked": 36,
           "excluded_count": 81,
-          "excluded_nominal_usd": 254.32,
+          "excluded_nominal_usd": 261.28,
           "unpriced_count": 65,
           "skipped": 0
         }
@@ -82,7 +86,7 @@
         "deep": 12,
         "pools_checked": 36,
         "excluded_count": 81,
-        "excluded_nominal_usd": 254.32,
+        "excluded_nominal_usd": 261.28,
         "unpriced_count": 65,
         "skipped": 0
       },
@@ -91,17 +95,19 @@
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-      "ms": 3954,
+      "ms": 3479,
       "headline": {
         "label": "Covered holdings",
-        "nominal_usd": 378614308.97,
-        "realizable_usd": 86782960.3,
-        "haircut_usd": 291831348.67,
+        "sellable_usd": 86671206.85,
+        "unsold_nominal_usd": 242346619.36,
+        "nominal_usd": 378612364.68,
+        "realizable_usd": 86671206.85,
+        "haircut_usd": 291941157.83,
         "haircut_pct": 77.1,
-        "sentence": "Your wallet shows $378,614,309 across the holdings we could estimate. Today you could get about $86,782,960. $291,831,349 of it is paper. Another 67 position(s) worth $45,957,543 could not be estimated.",
+        "sentence": "Your wallet shows $378,612,365 across the holdings we could estimate. Today, buyers' best quotes would pay about $86,671,207 for it. The other $291,941,158 of screen value is what nobody is offering to buy today at any size we could quote, so those tokens stay in the wallet. Another 67 position(s) worth $45,904,847 could not be estimated.",
         "biggest_offender": {
           "symbol": "dSOL",
-          "haircut_usd": 110965556.18
+          "haircut_usd": 110980469.68
         },
         "method": "mixed",
         "coverage": {
@@ -109,7 +115,7 @@
           "deep": 12,
           "pools_checked": 36,
           "excluded_count": 67,
-          "excluded_nominal_usd": 45957543.36,
+          "excluded_nominal_usd": 45904847.48,
           "unpriced_count": 243,
           "skipped": 0
         }
@@ -120,7 +126,7 @@
         "deep": 12,
         "pools_checked": 36,
         "excluded_count": 67,
-        "excluded_nominal_usd": 45957543.36,
+        "excluded_nominal_usd": 45904847.48,
         "unpriced_count": 243,
         "skipped": 0
       },

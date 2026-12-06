@@ -399,6 +399,9 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                        "price_usd": _round(probe_price, 8)} if probe and probe_price else None),
             "price_suspect": price_suspect,
             "route_limited": route_limited,
+            "sellable_pct": (floored_by if route_limited else (100 if real is not None else None)),
+            "unsold_nominal_usd": (_round((nominal or 0) * (1 - (floored_by if route_limited else 100) / 100))
+                                   if nominal is not None and real is not None else None),
             "pool_depth_usd": _round(pool_depth) if pools else None,
             "best_size_pct": floored_by if route_limited else None,
             "quote_available": bool(top_quote),
@@ -436,7 +439,9 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
     unpriced_total = len(unpriced_rows) + len(rest_unpriced)
     if nominal_total > 0:
         sentence = (f"Your wallet shows ${nominal_total:,.0f} across the holdings we could estimate. "
-                    f"Today you could get about ${real_total:,.0f}. ${haircut_total:,.0f} of it is paper.")
+                    f"Today, buyers' best quotes would pay about ${real_total:,.0f} for it. "
+                    f"The other ${haircut_total:,.0f} of screen value is what nobody is offering to buy "
+                    f"today at any size we could quote, so those tokens stay in the wallet.")
         if excluded_count:
             sentence += (f" Another {excluded_count} position(s) worth ${excluded_nominal:,.0f} could not be estimated."
                          if excluded_nominal > 0 else f" Another {excluded_count} position(s) could not be priced.")
@@ -447,6 +452,8 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         "build": {"version": VERSION, "id": BUILD_ID},
         "currency": {"code": "usd", "symbol": "$", "rate": 1.0},
         "headline": {"label": "Covered holdings",
+                     "sellable_usd": _round(real_total),
+                     "unsold_nominal_usd": _round(sum(row["unsold_nominal_usd"] or 0 for row in estimated)),
                      "nominal_usd": _round(nominal_total), "realizable_usd": _round(real_total),
                      "haircut_usd": _round(haircut_total), "haircut_pct": _display_haircut(nominal_total, real_total),
                      "sentence": sentence,

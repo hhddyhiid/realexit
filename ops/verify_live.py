@@ -163,6 +163,62 @@ def check_report(report: dict, wallet: str) -> list[str]:
     return problems
 
 
+JUPITER = "https://lite-api.jup.ag/swap/v1/quote"
+
+
+def requote(row: dict, timeout: float = 20):
+    """Ask Jupiter again, now, for the same sale the row reports.
+
+    This is the one check that does not go through the app: the report says a
+    sale of this size returned this much, and here is a fresh quote for the same
+    raw amount. Route changes make an exact match impossible, so it is used to
+    catch a row that *overstates* what the market offers.
+    """
+    pct = row.get("sellable_pct") or 100
+    decimals = row.get("decimals")
+    amount = row.get("amount")
+    if decimals is None or not amount or row.get("mint") == USDC_MINT:
+        return None
+    raw = int(round(amount * pct / 100 * (10 ** decimals)))
+    if raw <= 0:
+        return None
+    url = (f"{JUPITER}?inputMint={row['mint']}&outputMint={USDC_MINT}"
+           f"&amount={raw}&slippageBps=300")
+    request = urllib.request.Request(url, headers={"accept": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        return int(data["outAmount"]) / 1_000_000, raw
+    except (urllib.error.URLError, urllib.error.HTTPError, KeyError, ValueError, OSError):
+        return None
+
+
+def check_quotes(base: str, wallets: list[str]) -> list[str]:
+    """Re-quote the largest positions of every wallet and compare."""
+    problems: list[str] = []
+    for wallet in wallets:
+        try:
+            _, report = get(f"{base}/api/report?wallet={wallet}")
+        except Exception as exc:
+            problems.append(f"{wallet}: could not be re-fetched for the quote check: {exc}")
+            continue
+        rows = [row for row in report.get("rows") or []
+                if row.get("realizable_usd") and row.get("mint") != USDC_MINT]
+        rows.sort(key=lambda row: row["realizable_usd"], reverse=True)
+        for row in rows[:5]:
+            fresh = requote(row)
+            if fresh is None:
+                print(f"requote  {row.get('symbol')}: no fresh quote (route may have closed)")
+                continue
+            out, raw = fresh
+            delta = (row["realizable_usd"] / out - 1) * 100 if out else 0
+            print(f"requote  {row.get('symbol'):<9} row ${row['realizable_usd']:>14,.0f} vs fresh "
+                  f"${out:>14,.0f}  ({delta:+.1f} %)  selling {row.get('sellable_pct') or 100}%")
+            if delta > 35:
+                problems.append(f"{row.get('symbol')}: the report values this sale {delta:.0f} % above a fresh quote")
+    return problems
+
+
 def check_calibration(evidence: dict) -> list[str]:
     """Check the published calibration run without trusting its summary."""
     problems: list[str] = []
@@ -264,6 +320,9 @@ def main() -> int:
                                     "coverage": headline.get("coverage"),
                                     "incomplete": report.get("incomplete"),
                                     "problems": problems})
+
+    requote_problems = check_quotes(base, wallets)
+    failures.extend(requote_problems)
 
     print()
     if failures:

@@ -25,7 +25,7 @@ def load_dotenv(path: Path | None = None) -> None:
 
 
 load_dotenv()
-VERSION = "0.5.2"
+VERSION = "0.5.3"
 def _build_id():
     """Identify the exact build that produced a report, so an evidence file can
     be reconciled with the code and configuration that served it."""
