@@ -111,7 +111,7 @@
     if(!sim||!sim.steps||!sim.steps.length)return null;
     const sec=el('section','portfolio');
     sec.append(el('h2','pf-title','What if you sold all of it at once?'));
-    sec.append(el('p','pf-lead','The quotes above price each position on its own. This sells the whole covered book in one pass, largest first, into the same pools — so every sale leaves less depth for the next — and every sale that pays out in SOL has to clear one shared SOL/USDC market. A position stops selling when the next slice would pay under '+Number(sim.price_floor_pct||50)+'% of its screen price; what is left is reported as inventory, never as money.'));
+    sec.append(el('p','pf-lead','The quotes above price each position on its own. This sells the whole covered book in one pass, largest first, into the same pools — so every sale leaves less depth for the next — and every sale that pays out in SOL has to clear one shared SOL/USDC market. A pool-priced position stops selling when the average price of its sale would fall under '+Number(sim.price_floor_pct||50)+'% of the screen price, and a quoted row sells only the size its quote absorbed; what is left is reported as inventory, never as money.'));
     const top=Math.max(Number(sim.published_quotes_usd)||0,Number(sim.proceeds_usd)||0)||1;
     const bars=el('div','pf-bars');
     const bar=(label,value,alt)=>{const row=el('div','pf-row');const track=el('div','pf-bar');const fill=el('i');fill.className=alt?'alt':'';fill.style.width=Math.max(1,Math.min(100,value/top*100))+'%';track.append(fill);row.append(el('span','',label),track,el('b','',money(value)));return row;};

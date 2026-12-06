@@ -164,7 +164,7 @@ fetch('/api/validation').then(r=>r.json()).then(data=>{
     const steps=sim.steps.slice(0,12).map(s=>`<tr><td>${s.order}</td><td>${esc(s.symbol)}</td><td class="num">${usd(s.nominal_usd)}</td><td class="num">${usd(s.proceeds_usd)}</td><td class="num">${usd(s.residual_nominal_usd)}</td><td>${esc(s.basis)}${s.stopped?' · '+esc(s.stopped):''}</td></tr>`).join('');
     const st=sim.settlement||{};
     card.innerHTML=`<h2>Sold all at once, not one at a time</h2>
-      <p class="sub">The row values price each position on its own. This sells the covered book once, largest first, into the same pools: every sale leaves less depth for the next, and every sale paid in SOL clears one shared SOL/USDC market. A position stops when the next slice would pay under ${Number(sim.price_floor_pct||50)} % of its screen price — what is left is inventory, not money.</p>
+      <p class="sub">The row values price each position on its own. This sells the covered book once, largest first, into the same pools: every sale leaves less depth for the next, and every sale paid in SOL clears one shared SOL/USDC market. A pool-priced position stops when the average price of its sale would fall under ${Number(sim.price_floor_pct||50)} % of the screen price (a quoted row sells only the size its quote absorbed) — what is left is inventory, not money.</p>
       <div class="strip">
         <div class="stat"><b>${usd(sim.published_quotes_usd)}</b><span>quoted one position at a time</span></div>
         <div class="stat"><b>${usd(sim.independent_usd)}</b><span>each sold alone on the same model</span></div>
