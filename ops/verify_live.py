@@ -118,7 +118,7 @@ def check_simulation(report: dict) -> list[str]:
             problems.append(f"simulation {key} {sim.get(key)} != the sum of its steps {total:.2f}")
     if sim.get("independent_usd") is not None and sim.get("proceeds_usd") is not None:
         expected = sim["independent_usd"] - sim["proceeds_usd"]
-        if sim.get("sequencing_cost_usd") is not None and abs(sim["sequencing_cost_usd"] - expected) > 0.01 * max(1.0, abs(expected)):
+        if sim.get("sequencing_cost_usd") is not None and abs(sim["sequencing_cost_usd"] - expected) > max(0.05, abs(expected) * 1e-6):
             problems.append("simulation sequencing cost is not independent minus sequential")
     covered_nominal = sum(step.get("nominal_usd") or 0 for step in steps)
     if not close(covered_nominal, (sim.get("sold_nominal_usd") or 0) + (sim.get("residual_nominal_usd") or 0), 0.005):
@@ -214,9 +214,12 @@ def check_report(report: dict, wallet: str) -> list[str]:
                 problems.append(f"{symbol}: haircut {row['haircut_pct']} != {expected:.1f}")
         if real is not None and nominal and real > nominal * 1.005:
             problems.append(f"{symbol}: exit {real} exceeds the screen value {nominal}")
-        if row.get("mint") == USDC_MINT and real is not None and nominal:
-            if not close(real, nominal, 0.001):
-                problems.append(f"{symbol}: USDC exit {real} should be 1:1 with {nominal}")
+        if row.get("mint") == USDC_MINT and real is not None and row.get("amount"):
+            # USDC pays 1:1 with the balance. The screen value can sit a few
+            # basis points away from it when the market feed prices USDC at
+            # 0.9988, so the balance is the right thing to compare against.
+            if abs(real - row["amount"]) > max(0.01, row["amount"] * 0.001):
+                problems.append(f"{symbol}: USDC exit {real} should be 1:1 with its balance {row['amount']}")
         if row.get("method") == "router" and real is not None and real <= 0:
             problems.append(f"{symbol}: router-priced exit is not positive")
         if real is None and row.get("method") is not None:
