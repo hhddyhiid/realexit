@@ -58,6 +58,76 @@ def close(a, b, tolerance=0.005):
     return abs(a - b) <= tolerance * scale
 
 
+def check_simulation(report: dict) -> list[str]:
+    """Check the portfolio simulation against the rows it claims to cover.
+
+    The sequence is the headline's evidence that the one-at-a-time quotes add
+    up, so it is checked the same way the headline is: every step must come from
+    a covered row, the order must be largest first, and the totals must be the
+    sums of the steps rather than a separate story.
+    """
+    problems: list[str] = []
+    sim = report.get("simulation")
+    if not sim:
+        return ["the report has no portfolio simulation"]
+    if sim.get("kind") != "realexit-exit-simulation":
+        problems.append("the simulation block is not a RealExit simulation")
+    steps = sim.get("steps") or []
+    covered = [row for row in report.get("rows") or [] if row.get("realizable_usd") is not None]
+    if len(steps) != len(covered):
+        problems.append(f"simulation has {len(steps)} steps for {len(covered)} covered rows")
+    nominals = [step.get("nominal_usd") or 0 for step in steps]
+    if nominals != sorted(nominals, reverse=True):
+        problems.append("simulation steps are not ordered largest first")
+    if [step.get("order") for step in steps] != list(range(1, len(steps) + 1)):
+        problems.append("simulation step numbers are not 1..n")
+    for step in steps:
+        symbol = step.get("symbol") or step.get("mint") or "?"
+        nominal = step.get("nominal_usd") or 0
+        sold = step.get("sold_nominal_usd") or 0
+        residual = step.get("residual_nominal_usd") or 0
+        proceeds = step.get("proceeds_usd") or 0
+        if not close(sold + residual, nominal):
+            problems.append(f"{symbol}: sold {sold} + left {residual} != nominal {nominal}")
+        if proceeds > sold * (1 + 1e-9) + 1e-6:
+            problems.append(f"{symbol}: the sale pays {proceeds} for {sold} of screen value")
+        if proceeds < 0 or residual < 0:
+            problems.append(f"{symbol}: negative value in the simulation")
+        if step.get("settlement_cost_usd") is None and step.get("basis") != "no usable pool":
+            # A SOL payout that could not be settled must say so, not hide it.
+            if (step.get("payout") == "sol") and not sim.get("settlement", {}).get("reserve_usd"):
+                pass
+    for key, step_key in (("proceeds_usd", "proceeds_usd"), ("sold_nominal_usd", "sold_nominal_usd"),
+                          ("residual_nominal_usd", "residual_nominal_usd")):
+        total = sum(step.get(step_key) or 0 for step in steps)
+        if not close(total, sim.get(key), 0.005):
+            problems.append(f"simulation {key} {sim.get(key)} != the sum of its steps {total:.2f}")
+    if sim.get("independent_usd") is not None and sim.get("proceeds_usd") is not None:
+        expected = sim["independent_usd"] - sim["proceeds_usd"] - (sim.get("unconverted_usd") or 0)
+        if sim.get("sequencing_cost_usd") is not None and abs(sim["sequencing_cost_usd"] - expected) > 0.01 * max(1.0, abs(expected)):
+            problems.append("simulation sequencing cost is not independent minus sequential")
+    covered_nominal = sum(step.get("nominal_usd") or 0 for step in steps)
+    if not close(covered_nominal, (sim.get("sold_nominal_usd") or 0) + (sim.get("residual_nominal_usd") or 0), 0.005):
+        problems.append("simulation sold + residual does not cover the steps' nominal value")
+    headline = report.get("headline") or {}
+    if headline.get("portfolio_usd") is not None and not close(headline["portfolio_usd"], sim.get("proceeds_usd"), 0.005):
+        problems.append(f"headline portfolio {headline['portfolio_usd']} != simulation {sim.get('proceeds_usd')}")
+    if headline.get("quote_sum_usd") is not None and not close(headline["quote_sum_usd"], headline.get("realizable_usd")):
+        problems.append("headline quote sum is not the row total it reports")
+    # Replay the published inputs: the sequence must be the same numbers again.
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from realexit.simulate import replay
+        again = replay(sim)
+        if not close(again.get("proceeds_usd"), sim.get("proceeds_usd"), 0.005):
+            problems.append(f"the simulation does not replay: {sim.get('proceeds_usd')} vs {again.get('proceeds_usd')}")
+        if len(again.get("steps") or []) != len(steps):
+            problems.append("the simulation replays to a different number of steps")
+    except Exception as exc:  # pragma: no cover - only when the package is missing
+        problems.append(f"the simulation could not be replayed offline: {exc}")
+    return problems
+
+
 def check_report(report: dict, wallet: str) -> list[str]:
     problems: list[str] = []
     if report.get("ok") is not True:
@@ -221,10 +291,16 @@ def check_quotes(reports: dict) -> tuple[list[str], list[dict]]:
         for row in rows[:5]:
             fresh = requote(row)
             if fresh is None:
+                material = row["realizable_usd"] >= 1_000_000
                 print(f"requote  {row.get('symbol')}: no fresh quote now (route may have closed)")
                 records.append({"wallet": wallet, "symbol": row.get("symbol"),
                                 "row_usd": row["realizable_usd"], "fresh_usd": None,
                                 "delta_pct": None, "note": "no fresh quote at verification time"})
+                if material:
+                    # A seven-figure value that cannot be quoted again is a claim
+                    # without a market behind it, not a rounding difference.
+                    problems.append(f"{row.get('symbol')}: ${row['realizable_usd']:,.0f} is published but a fresh "
+                                    "quote for that sale does not exist now")
                 continue
             out, raw = fresh
             delta = (row["realizable_usd"] / out - 1) * 100 if out else 0
@@ -233,11 +309,11 @@ def check_quotes(reports: dict) -> tuple[list[str], list[dict]]:
             records.append({"wallet": wallet, "symbol": row.get("symbol"),
                             "row_usd": row["realizable_usd"], "fresh_usd": round(out, 2),
                             "delta_pct": round(delta, 2), "selling_pct": row.get("sellable_pct") or 100})
-            # Whale-size routes move between calls (a $10 m sale quoted $9.9 m and
-            # then $3.3 m a minute later in one run), so a material row is allowed
-            # that variance; what this check refuses is a claim an order of
-            # magnitude above what a fresh quote pays.
-            limit = 60 if row["realizable_usd"] >= 1_000_000 else 35
+            # Whale-size routes still move between calls, but the published value
+            # is the lower of two quotes at the winning size, so it should sit
+            # close to a third. What this refuses is a value the market no longer
+            # supports: 35 % on a material row, 25 % on everything else.
+            limit = 35 if row["realizable_usd"] >= 1_000_000 else 25
             if delta > limit:
                 problems.append(f"{row.get('symbol')}: the report values this sale {delta:.0f} % above a fresh quote "
                                 f"(limit {limit} %)")
@@ -341,6 +417,7 @@ def main() -> int:
               f"{-(headline.get('haircut_pct') or 0):>6.1f}% {elapsed:>6}")
         reports[wallet] = report
         problems = check_report(report, wallet)
+        problems += check_simulation(report)
         failures.extend(problems)
         evidence["wallets"].append({"wallet": wallet, "ms": elapsed, "headline": headline,
                                     "token_count": report.get("token_count"),

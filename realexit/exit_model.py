@@ -146,6 +146,15 @@ def _split_amount(state, amount, fee):
     return sizes(math.exp((a + b) / 2))
 
 
+def split_across(state, amount, fee):
+    """Public entry point to the exact equal-marginal-price split.
+
+    The portfolio simulation in `simulate.py` keeps its own pool state between
+    sales and needs the same allocation the single-sale estimate uses.
+    """
+    return _split_amount(state, amount, fee)
+
+
 def realise(amount: float, pools: list[dict], max_pools: int = MAX_POOLS) -> dict:
     """Sell `amount` of tokens through the deepest pools.
 

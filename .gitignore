@@ -21,3 +21,6 @@ venv/
 .idea/
 .vscode/
 .server.log
+
+# packaging artifacts
+deploy.tar.gz

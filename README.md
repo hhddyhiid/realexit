@@ -6,7 +6,7 @@ RealExit reads a public Solana wallet and estimates what its holdings would actu
 
 - Live demo → **https://sol.amerb.com**
 - How accurate is it? → **https://sol.amerb.com/validation** (the model measured against live quotes, size by size)
-- 3 minute demo video → **https://check.amerb.com/realexit/demo.mp4?v=2** (re-recorded for this build: the three wallets, a dSOL position whose route stops at 5 %, and the validation page it is measured on)
+- 3.5 minute demo video → **https://check.amerb.com/realexit/demo.mp4?v=4** (recorded against this build: the three wallets, the one-pass exit simulation and its per-sale order, a dSOL position whose route stops at 5 %, and the validation page it is measured on)
 
 [![Landing page](docs/screenshots/laptop-empty.png)](https://sol.amerb.com)
 
@@ -20,21 +20,22 @@ A portfolio screen multiplies your balance by the last traded price. That price 
 
 RealExit answers one question in a few seconds: **if this wallet tried to exit today, how much money would actually come out, and why is the rest stuck on the screen?**
 
-Three real wallets, measured live on 2026-12-06 02:12 UTC (10:12 HKT) against build `0.6.0-2026-12-06-calibration`, saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (reproduce with `ops/verify_live.py`):
+Three real wallets, measured live on 2026-12-06 02:58 UTC (10:58 HKT) against build `0.7.0-2026-12-06-sequence`, saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (reproduce with `ops/verify_live.py`):
 
-| Demo wallet | Holdings | Screen value | Sellable today at quoted prices | Gap | Response |
-|---|---|---|---|---|---|
-| A memecoin bag `C8kCG…TyzZ` | 32 tokens | $2,510 | $2,420 | **−3.6 %** | 2.7 s (1.1 s warm) |
-| The dust drawer `8X8ZV…xYW6` | 175 tokens | $500 | $493 | −1.4 % (65 tokens have no price, 80 positions disclosed as not estimated) | 4.8 s (0.9 s warm) |
-| A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$378,907,201** | **$89,838,034** | **−76.3 %** | 6.4 s cold (1.3 s warm) |
+| Demo wallet | Holdings | Screen value | Sellable today at quoted prices | Sold in one pass | Gap | Response |
+|---|---|---|---|---|---|---|
+| A memecoin bag `C8kCG…TyzZ` | 32 tokens | $2,673 | $2,443 | $2,443 | **−8.6 %** | 1.8 s (0.9 s warm) |
+| The dust drawer `8X8ZV…xYW6` | 175 tokens | $484 | $473 | $472 | −2.3 % (65 tokens have no price, 80 positions disclosed as not estimated) | 3.0 s (0.9 s warm) |
+| A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$401,303,271** | **$89,456,899** | **$83,198,103** | **−77.7 %** | 6.8 s cold (1.3 s warm) |
 
-The third row is the product in one line: the wallet screen shows $379 M, and today's best quotes would pay $90 M — the other $239 M is what no quote we could get would buy at any size we tried, so those tokens stay in the wallet. The dSOL position alone ($116.7 M on screen) is worth about **$3–10 M**, and the size that wins moves with the routes: the calibration run below had a $10 M sale at $9.81 M, later live checks had a 5 % sale at $5.8 M and a $10 M sale at $3.3 M. Every published value is the **lower of two quotes at the winning size**, so it survives being checked again — and it is never the collapsed quote for selling all of it ($85 k).
+The third row is the product in one line: the wallet screen shows $401 M, and today's best quotes would pay $89 M — the other $250 M is screen value that no quote we could get would pay for at any size we tried, so those tokens stay in the wallet. The dSOL position alone ($116.7 M on screen) is worth about **$5.8 M** at the size the market absorbs (5 % of it), and the size that wins moves with the routes: the calibration run below had a $10 M sale at $9.81 M, later live checks had a 5 % sale at $5.8 M and a $10 M sale at $3.3 M. Every published value is the **lower of two quotes at the winning size**, so it survives being checked again — and it is never the collapsed quote for selling all of it ($85 k).
 
 **The number moves with live routing, and we say so.** Checks minutes apart on the same wallet returned $87 M, $90 M, $92 M and $95 M, because Jupiter's routes and prices change between them. Every report stamps its check time, every position names the size it was valued at, and `/validation` keeps the quote timestamps. A single number is a snapshot, not a promise.
 
 ## What a report contains
 
-- **Two headline numbers, matched, with the cash and the inventory separated** — the same positions on both sides, and the arithmetic adds up to the penny: *“Your wallet shows $378,907,201 across the holdings we could estimate. Today, buyers' best quotes would pay about $89,838,034 for $139,921,283 of it — $50,083,249 of that screen value goes to price impact — and the other $238,985,918 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 67 position(s) worth $46,456,191 could not be estimated.”* (139.9 M + 239.0 M = 378.9 M; 139.9 M − 50.1 M = 89.8 M.)
+- **Two headline numbers, matched, with the cash and the inventory separated** — the same positions on both sides, and the arithmetic adds up to the penny: *“Your wallet shows $401,308,329 across the holdings we could estimate. Today, buyers' best quotes would pay about $93,290,902 for $151,571,431 of it — $58,280,529 of that screen value goes to price impact — and the other $249,736,898 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $87,030,023, $6,260,878 less…”* (151.6 M + 249.7 M = 401.3 M; 151.6 M − 58.3 M = 93.3 M.)
+- **A one-pass exit simulation under the quotes** — the covered book is sold once, largest position first, against shared pool state: every sale leaves less depth for the next, and every sale paid in SOL has to clear one shared SOL/USDC market. A position stops when the next slice would pay under half its screen price; what is left is reported as inventory, never as money. The panel shows the quoted total, the one-pass total and the difference, plus the step-by-step order (see below).
 - **A coverage sentence, always** — how many positions could not be estimated and how much they are worth, in the headline itself.
 - **A row per holding** — haircut bar, verdict (`liquid` / `thin` / `trapped` / `no market` / `unknown`), a badge when the router stops filling at a certain size, a badge when the screen price itself looks stale, one-line reasons in plain language, and the method actually used (`router` = live Jupiter quote, `pool-model` = depth model).
 - **Expandable detail per token** — deepest pool name, TVL, 24 h volume, pool age, mint and freeze authority, top-10 holder share, which price the value used, what a small live sale implies per token, and the sell ladder with the modelled output for 25 %, 50 % and 100 % of the position.
@@ -50,6 +51,43 @@ The third row is the product in one line: the wallet screen shows $379 M, and to
 | Fund-sized wallet | Its dSOL position |
 |---|---|
 | ![Fund wallet](docs/screenshots/fund-report.png) | ![Fund token](docs/screenshots/fund-expanded.png) |
+
+## Sold all at once, not one position at a time
+
+Every row above answers “what would **this** position get today”. Summing those rows quietly assumes each one gets a pool to itself. A wallet is not sold that way, so the same report also sells the whole covered book once and publishes what the *sequence* pays.
+
+How it works, with every rule in the output so a reader can disagree with it:
+
+1. **Order.** Positions are sold largest screen value first, so the sale that moves the market most runs into full pools, not leftovers.
+2. **Shared pools.** A pool is one object: if two positions list it, the second sale prices off the reserves the first one left. In this wallet no two rows share a pool, and the simulation says so rather than inventing an interaction.
+3. **Shared settlement.** Proceeds paid out in SOL are not dollars. They are pushed through one shared SOL/USDC pool — the deepest one CoinGecko lists, $13.85 M deep in this run — so every SOL-paid sale after the first is worth less. That hop cost **$0.93 M**.
+4. **A price floor.** A position stops selling when the next slice would pay under **50 %** of its screen price. What is left is *residual inventory*, reported as inventory: **$293.8 M**, including $0.79 M of SOL that was not converted rather than dumped under the floor.
+5. **Evidence first.** A position with a live quote is sold at its published quote, not re-modelled — but it still draws down its own pools, and if an earlier step already touched them the row is capped at what the remaining depth pays.
+
+The fund wallet in one table (the live report renders the same numbers):
+
+| | Amount |
+|---|---:|
+| Quoted one position at a time | $93,290,902 |
+| Each position sold alone on the same model | $88,750,485 |
+| **Sold in one pass, in order** | **$87,030,023** |
+| Sequencing cost | $932,053 (all of it the shared SOL/USDC settlement hop) |
+| Screen value left in the wallet | $293,793,981 |
+
+That is the answer to the question this simulation exists to ask: for this wallet the independently quoted exits **do not** eat each other's liquidity — they exit through different pools — so the one-at-a-time total survives being sold in sequence, less a $0.93 M settlement cost and $0.79 M of SOL left in the wallet. The larger part of the $6.26 M difference between the quote total and the one-pass total ($4.54 M) is method, not sequencing: a position priced on the pool curve is valued below its own live quote, which is the conservative direction.
+
+Everything the simulation used is published, step by step, in [`docs/evidence/exit-simulation-latest.json`](docs/evidence/exit-simulation-latest.json): the sale, the pool snapshot, the basis and what stopped it. It replays offline, without the app or a network:
+
+```bash
+python3 ops/simulate_exit.py --verify docs/evidence/exit-simulation-latest.json
+python3 ops/simulate_exit.py --report docs/evidence/fund-report-2026-12-06.json   # print the same numbers
+```
+
+The verifier also replays it from the served report on every run, so the page cannot show a sequence the model does not reproduce.
+
+| One pass vs one at a time | The same run, on /validation |
+|---|---|
+| ![Portfolio simulation](docs/screenshots/portfolio-simulation.png) | ![Validation simulation](docs/screenshots/validation-simulation.png) |
 
 ## How accurate is the estimate? (the measurement the review asked for)
 
@@ -199,7 +237,7 @@ Without a key the app still runs: prices and pools fall back to GeckoTerminal's 
 python3 -m unittest discover -s tests -v
 ```
 
-55 tests, no network, no API key, no wallet: the exit math (small/large/thin/multi-pool, the exact split, the pool ceiling), pair and price hygiene including the 25 % band, ladder monotonicity, the forward floor that survives a collapsed whale quote, per-rung methods, verdict and reason thresholds, every CoinGecko parser including 404 degradation, pair relationships and the keyless fallback, report assembly (matched coverage, exclusion buckets, price disagreement, mixed methods, SOL row, tier caps, a single failing upstream, zero-token wallet, headline arithmetic), the route-limited and price-suspect flags, RPC failure mapping, and the Flask routes including `/validation` and `/api/validation`.
+68 tests, no network, no API key, no wallet: the exit math (small/large/thin/multi-pool, the exact split, the pool ceiling), pair and price hygiene including the 25 % band, ladder monotonicity, the forward floor that survives a collapsed whale quote, per-rung methods, verdict and reason thresholds, the portfolio simulation (two positions sharing one pool cannot both claim it, largest-first order, the 50 % price floor and the inventory it leaves, the shared SOL settlement market and its components adding up, a live quote sold as published), every CoinGecko parser including 404 degradation, pair relationships and the keyless fallback, report assembly (matched coverage, exclusion buckets, price disagreement, mixed methods, SOL row, tier caps, a single failing upstream, zero-token wallet, headline arithmetic), the route-limited and price-suspect flags, RPC failure mapping, and the Flask routes including `/validation`, `/api/validation` and `/api/simulation`.
 
 ### Verify the live deployment without a key
 
@@ -210,7 +248,9 @@ python3 ops/verify_live.py --base http://localhost:8080 --json evidence.json
 
 It calls the public endpoints and re-runs the arithmetic the page shows: headline = estimated rows, exit = the 100 % rung, haircuts, ladder monotonicity, USDC 1:1, router rows positive, coverage buckets consistent, route-limited rows equal to the rung they name, price-suspect rows backed by a probe, the published calibration matching its own rows, and the build id of the service.
 
-It then **re-quotes the five largest positions of every wallet against Jupiter directly** — outside the app — for exactly the sale the report says it priced, and records every delta in the evidence file (`requote`). In the saved run USDG, dfdvSOL, JitoSOL and dSOL matched within 0.1 %, PYUSD came back **34.7 % higher** (the report had no route for it and fell back to its pool model — conservative, and not hidden), and one row had no fresh route at all when it was re-checked. That is the closest thing to an independent execution check available without signing a transaction. Exit code is non-zero when a material row claims more than 60 % above a fresh quote (35 % for small rows).
+It also **sells the whole covered book again from the served report** and compares: the simulation must cover exactly the estimated rows, largest first, with sold + left = nominal per step, its totals equal the sums of its steps, the headline's one-pass figure equal the simulation, and the block must replay to the same numbers from its own published inputs.
+
+It then **re-quotes the five largest positions of every wallet against Jupiter directly** — outside the app — for exactly the sale the report says it priced, and records every delta in the evidence file (`requote`). In the saved run JitoSOL, dfdvSOL, JupSOL and dSOL matched within 0.5 %, the memecoin rows within 0.3 %, USDG came back **50.2 % higher** (the report's min-of-two quote landed on the conservative side). That is the closest thing to an independent execution check available without signing a transaction. Exit code is non-zero when a material row claims more than **35 %** above a fresh quote (25 % for small rows), and when a seven-figure row cannot be quoted again at all.
 
 ### Reproduce the calibration
 
@@ -229,10 +269,19 @@ python3 ops/calibrate_big.py --verify out.json     # offline, no key, no network
 | `GET /api/demo` | the three demo wallet addresses and their stories |
 | `GET /api/report?wallet=<base58>` | the full report JSON |
 | `GET /api/validation` | the published calibration run (the same file `--verify` checks) |
+| `GET /api/simulation` | the published portfolio exit simulation (replayed by `ops/simulate_exit.py --verify`) |
 
 Errors are a stable contract: `400 bad_wallet`, `404 wallet_not_found`, `429 rate_limited`, `503 upstream_busy`, `500 internal`, each as `{"ok": false, "error": {"code", "message"}}`.
 
-## What changed in this version (0.5.2)
+## What changed in this version (0.7.0)
+
+- **A one-pass exit simulation.** The covered book is sold once, largest first, against shared pool state, with a 50 % price floor and a shared SOL/USDC settlement market. The report publishes the quoted total, the one-pass total and the difference, the per-step order and the residual inventory; `/validation` publishes the whole run, and `ops/simulate_exit.py` replays it offline from its own inputs.
+- **The headline quotes the sequence, not just the sum.** The sentence now names what the difference is made of: the pool-model rows that are valued below their own quotes, and the settlement cost of selling in sequence.
+- **No unconfirmed value passes for confirmed.** If the second, confirming quote for the winning size does not come back, the row keeps the quote but is labelled a single sample (`confirmed: false`, reason `single_sample`).
+- **A stricter verifier.** A material row may no longer sit 60 % above a fresh quote — the limit is 35 % (25 % for small rows), a seven-figure row with no fresh route is a failure, and the simulation is replayed on every run.
+- **A new panel in the report and on the validation page** comparing “quoted one position at a time” with “sold in a single pass”, with the cost of the sharing broken out.
+
+## What changed before that (0.5.2 – 0.6.0)
 
 - **A reproducible calibration benchmark** for the large positions: `ops/calibrate_big.py` + `docs/CALIBRATION-BIG.md` + `/validation`, 67 sizes, quote slot and timestamp on every row, route failures recorded, error bounds by size band, and an offline verifier.
 - **Route-limited valuation.** A collapsed 100 % quote no longer drags the whole ladder down to its value; the best quote seen is carried forward and disclosed.
@@ -244,7 +293,8 @@ Errors are a stable contract: `400 bad_wallet`, `404 wallet_not_found`, `429 rat
 ## Limitations we would fix next
 
 - Token-2022 transfer-fee extensions are not decoded yet, so a transfer-fee token reads slightly better than reality.
-- A position larger than its pools is reported as “the pools run out” (or at the best quote observed), not as a multi-day exit schedule.
+- The simulation is **one pass with a stated order**, not a schedule: it does not model selling over days, splitting across venues outside CoinGecko's pool list, OTC, or a price that moves *while* you sell. Its assumptions (largest first, 50 % floor, one SOL/USDC settlement pool, 30 bps fee) are printed in the output, and the 50 % floor is a policy choice, not a fact about the market.
+- Positions exit through different pools in this wallet, so the sequence and the one-at-a-time sum differ only by the settlement cost; when two positions do share a pool, the simulation models that interaction (there is a test for it) but the live wallets did not contain such a pair on the day.
 - The pool model is deliberately conservative at size; when a router quote exists for a size, it wins. The calibration quantifies exactly where that matters.
 - Only the largest 48 positions are checked at pool level per request; the rest are disclosed, not guessed. A background job that warms the whole wallet is the natural next step.
 - Native SOL is priced from CoinGecko but not routed through Jupiter (it is already the quote asset).

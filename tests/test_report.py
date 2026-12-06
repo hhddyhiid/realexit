@@ -280,3 +280,44 @@ class QuoteBudgetTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PortfolioSimulationTests(unittest.TestCase):
+    def test_every_covered_row_has_a_simulation_step_and_the_totals_balance(self):
+        balances = [token("MintA", 1_000), token("MintB", 2_000)]
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1},
+                  "MintB": {"symbol": "B", "name": "B", "price_usd": 2, "reserve_usd": 800_000}}
+        report = build_report(WALLET, make_deps(balances, market, sol_amount=0))
+        sim = report["simulation"]
+        self.assertEqual(sim["kind"], "realexit-exit-simulation")
+        covered = [row for row in report["rows"] if row["realizable_usd"] is not None]
+        self.assertEqual(len(sim["steps"]), len(covered))
+        self.assertEqual(sim["covered_rows"], len(covered))
+        self.assertTrue(all(row.get("simulation") for row in covered))
+        nominal = sum(step["nominal_usd"] for step in sim["steps"])
+        self.assertAlmostEqual(sim["sold_nominal_usd"] + sim["residual_nominal_usd"], nominal, places=2)
+        self.assertAlmostEqual(report["headline"]["portfolio_usd"], sim["proceeds_usd"], places=2)
+        self.assertLessEqual(sim["proceeds_usd"], sim["sold_nominal_usd"] + 1e-6)
+        self.assertEqual([step["order"] for step in sim["steps"]],
+                         list(range(1, len(sim["steps"]) + 1)))
+
+    def test_the_sequence_never_pays_more_than_selling_each_position_alone(self):
+        # Both rows name the same pool: selling them one after another must not
+        # hand each of them the full pool.
+        shared = {"name": "SHARED / USDC", "address": "shared", "reserve_usd": 200_000,
+                  "price_usd": 1, "volume_h24_usd": 10_000, "created_at": None, "quote_mint": USDC_MINT}
+        class SharedGecko(FakeGecko):
+            def pools(self, mint):
+                if mint == SOL_MINT:
+                    return []
+                return [dict(shared, price_usd=self.market.get(mint, {}).get("price_usd"))]
+        balances = [token("MintA", 50_000), token("MintB", 50_000)]
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1, "reserve_usd": 200_000},
+                  "MintB": {"symbol": "B", "name": "B", "price_usd": 1, "reserve_usd": 200_000}}
+        deps = Dependencies(FakeRpc(balances, {"mint": SOL_MINT, "amount": 0, "decimals": 9, "program": "native"}),
+                            SharedGecko(market), FakeHttp(quote_for=()), TtlCache(":memory:"),
+                            jupiter_base="https://jup.test", analyze_max=12, jupiter_max=0)
+        report = build_report(WALLET, deps)
+        sim = report["simulation"]
+        self.assertLess(sim["proceeds_usd"], sim["independent_usd"])
+        self.assertTrue(any(step["shared_pool"] for step in sim["steps"]))

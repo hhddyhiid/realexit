@@ -65,6 +65,7 @@ def health():
 
 
 CALIBRATION_PATH = Path(os.getenv("CALIBRATION_PATH", str(ROOT / "docs" / "evidence" / "calibration-latest.json")))
+SIMULATION_PATH = Path(os.getenv("SIMULATION_PATH", str(ROOT / "docs" / "evidence" / "exit-simulation-latest.json")))
 
 
 @app.get("/validation")
@@ -86,6 +87,26 @@ def api_validation():
         return jsonify({"ok": False, "error": {"code": "bad_calibration",
                                                "message": "The calibration evidence could not be read."}}), 500
     return jsonify({"ok": True, "evidence": evidence})
+
+
+@app.get("/api/simulation")
+def api_simulation():
+    """The saved portfolio simulation, exactly as it was produced.
+
+    `ops/simulate_exit.py --verify` replays this file without the app or a
+    network, so the page and the README cannot quote a number the model does
+    not reproduce.
+    """
+    try:
+        evidence = json.loads(SIMULATION_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return jsonify({"ok": False, "error": {"code": "no_simulation",
+                                                "message": "No exit simulation is published in this build."}}), 404
+    except (OSError, ValueError):
+        app.logger.exception("simulation file unreadable")
+        return jsonify({"ok": False, "error": {"code": "bad_simulation",
+                                                "message": "The simulation evidence could not be read."}}), 500
+    return jsonify({"ok": True, "simulation": evidence})
 
 
 @app.get("/api/demo")

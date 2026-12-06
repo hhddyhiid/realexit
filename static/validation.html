@@ -158,6 +158,25 @@ fetch('/api/validation').then(r=>r.json()).then(data=>{
     <p class="sub">Offline verification of the published run — recomputes the model from the recorded pool snapshot and the bounds from the recorded quotes:</p>
     <p><code>python3 ops/calibrate_big.py --verify docs/evidence/calibration-latest.json</code></p>`;
   content.append(how);
+  fetch('/api/simulation').then(r=>r.json()).then(data=>{
+    const sim=data&&data.simulation; if(!sim||!sim.steps) return;
+    const card=el('div','card');
+    const steps=sim.steps.slice(0,12).map(s=>`<tr><td>${s.order}</td><td>${esc(s.symbol)}</td><td class="num">${usd(s.nominal_usd)}</td><td class="num">${usd(s.proceeds_usd)}</td><td class="num">${usd(s.residual_nominal_usd)}</td><td>${esc(s.basis)}${s.stopped?' · '+esc(s.stopped):''}</td></tr>`).join('');
+    const st=sim.settlement||{};
+    card.innerHTML=`<h2>Sold all at once, not one at a time</h2>
+      <p class="sub">The row values price each position on its own. This sells the covered book once, largest first, into the same pools: every sale leaves less depth for the next, and every sale paid in SOL clears one shared SOL/USDC market. A position stops when the next slice would pay under ${Number(sim.price_floor_pct||50)} % of its screen price — what is left is inventory, not money.</p>
+      <div class="strip">
+        <div class="stat"><b>${usd(sim.published_quotes_usd)}</b><span>quoted one position at a time</span></div>
+        <div class="stat"><b>${usd(sim.independent_usd)}</b><span>each sold alone on the same model</span></div>
+        <div class="stat"><b>${usd(sim.proceeds_usd)}</b><span>sold in one pass, in order</span></div>
+        <div class="stat"><b>${usd(sim.residual_total_usd!=null?sim.residual_total_usd:sim.residual_nominal_usd)}</b><span>screen value left in the wallet</span></div>
+      </div>
+      <div class="scroll"><table><thead><tr><th>#</th><th>Token</th><th class="num">Wallet shows</th><th class="num">Sold in the pass</th><th class="num">Left</th><th>How it was priced</th></tr></thead><tbody>${steps}</tbody></table></div>
+      <p class="sub" style="margin-top:10px">Sequencing cost ${usd(sim.sequencing_cost_usd)} — ${usd(sim.settlement_cost_usd||0)} of it is the shared SOL/USDC settlement hop${st.name?' ('+esc(st.name)+', '+usd(st.depth_usd)+' deep)':''}${(sim.pool_sharing_cost_usd||0)>1?' and '+usd(sim.pool_sharing_cost_usd)+' is pool depth an earlier position had already consumed':''}. The same sale alone is priced on an untouched pool, so this is the liquidity the one-at-a-time numbers would otherwise claim twice.${sim.unconverted_usd?' '+usd(sim.unconverted_usd)+' of SOL was left unconverted rather than sold under the floor, and is counted as inventory.':''}</p>
+      <p class="sub">Every step carries the sale and the pool snapshot it used. Replayed offline, with nothing but this repository:</p>
+      <p><code>python3 ops/simulate_exit.py --verify docs/evidence/exit-simulation-latest.json</code></p>`;
+    content.insertBefore(card,how);
+  }).catch(()=>{});
 }).catch(()=>{status.textContent='Could not load the calibration run. Try again shortly.';});
 })();
 </script>

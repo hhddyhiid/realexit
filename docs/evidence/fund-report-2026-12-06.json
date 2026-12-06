@@ -1,0 +1,7108 @@
+{
+ "ok": true,
+ "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
+ "as_of": "2026-12-06T02:58:47Z",
+ "build": {
+  "version": "0.7.0",
+  "id": "0.7.0-2026-12-06-sequence"
+ },
+ "currency": {
+  "code": "usd",
+  "symbol": "$",
+  "rate": 1.0
+ },
+ "headline": {
+  "label": "Covered holdings",
+  "sellable_usd": 93290901.55,
+  "portfolio_usd": 87030023.49,
+  "portfolio_gap_usd": 6260878.06,
+  "portfolio_gap_pct": 6.7,
+  "method_gap_usd": 4540416.67,
+  "sequencing_cost_usd": 932053.13,
+  "quote_sum_usd": 93290901.55,
+  "sold_nominal_usd": 151571430.82,
+  "unsold_nominal_usd": 249736897.92,
+  "impact_usd": 58280529.26,
+  "nominal_usd": 401308328.73,
+  "realizable_usd": 93290901.55,
+  "haircut_usd": 308017427.18,
+  "haircut_pct": 76.8,
+  "sentence": "Your wallet shows $401,308,329 across the holdings we could estimate. Today, buyers' best quotes would pay about $93,290,902 for $151,571,431 of it \u2014 $58,280,529 of that screen value goes to price impact \u2014 and the other $249,736,898 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $87,030,023, $6,260,878 less: $4,540,417 because a position priced on the pool curve is valued below its own quote, and $932,053 because the sales share one SOL/USDC settlement market and each leaves less depth behind. Another 65 position(s) worth $26,115,340 could not be estimated.",
+  "biggest_offender": {
+   "symbol": "dSOL",
+   "haircut_usd": 110907763.7
+  },
+  "method": "mixed",
+  "coverage": {
+   "estimated": 37,
+   "deep": 12,
+   "pools_checked": 36,
+   "excluded_count": 65,
+   "excluded_nominal_usd": 26115340.02,
+   "unpriced_count": 244,
+   "skipped": 0
+  }
+ },
+ "token_count": 346,
+ "analyzed_count": 12,
+ "pools_checked_count": 36,
+ "truncated": false,
+ "not_estimated": {
+  "count": 65,
+  "nominal_usd": 26115340.02,
+  "unpriced_count": 244,
+  "skipped": 0
+ },
+ "incomplete": true,
+ "rows": [
+  {
+   "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+   "symbol": "dSOL",
+   "name": "Drift Staked Sol",
+   "amount": 1715690.361779227,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 68.0455034416,
+   "nominal_usd": 116745014.42,
+   "realizable_usd": 5837250.72,
+   "haircut_pct": 95.0,
+   "method": "router",
+   "detail": "full",
+   "price_source": "market",
+   "probe": {
+    "usd": 1000,
+    "out_usd": 1065.16,
+    "price_usd": 72.47950271
+   },
+   "price_suspect": false,
+   "route_limited": true,
+   "sellable_pct": 5.0,
+   "sellable_size_usd": 5837250.72,
+   "unsold_nominal_usd": 110907763.7,
+   "impact_usd": 0.0,
+   "pool_depth_usd": 100.89,
+   "best_size_pct": 5.0,
+   "quote_available": true,
+   "confirmed": true,
+   "router": {
+    "out_usd": 87047.74,
+    "impact_pct": 99.926,
+    "route": "Sanctum Infinity \u2192 Saber \u2192 BisonFi"
+   },
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "dSOL / SOL",
+    "reserve_usd": 157.11,
+    "volume_h24_usd": 0.0,
+    "age_days": 968.9
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "thin_pool",
+     "text": "The only pool it can use is $157 deep; the deeper ones have no live price."
+    },
+    {
+     "code": "mint_authority",
+     "text": "The token creator can still issue more tokens."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 99.8% of supply."
+    },
+    {
+     "code": "stale_pools",
+     "text": "The deepest pool is $613,894 deep but quotes $169.48 per token against a market price of $68.05; it is stale, so the estimate uses the $157 pool that does quote a live price."
+    },
+    {
+     "code": "route_limited",
+     "text": "The router quotes $5,837,251 for a 5.0% sale but only $87,048 for the whole position: past that size there is no executable route, so the position is valued at the best quote seen."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $101 against a $116,745,014 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": true,
+    "freeze_authority": false,
+    "top10_pct": 99.8224,
+    "holders": 4204,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 428922.59044481,
+     "nominal_usd": 29186253.6,
+     "out_usd": 4092393.5,
+     "haircut_pct": 86.0,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 857845.18088961,
+     "nominal_usd": 58372507.21,
+     "out_usd": 4092393.5,
+     "haircut_pct": 93.0,
+     "method": "router",
+     "floored_by_pct": 25
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 1715690.36177923,
+     "nominal_usd": 116745014.42,
+     "out_usd": 5837250.72,
+     "haircut_pct": 95.0,
+     "method": "router",
+     "floored_by_pct": 5.0,
+     "floored_by_usd": 5837250.72
+    }
+   ],
+   "simulation": {
+    "order": 1,
+    "proceeds_usd": 5837250.72,
+    "sold_nominal_usd": 5837250.72,
+    "residual_nominal_usd": 110907763.7,
+    "basis": "live quote",
+    "stopped": "route stops at 5.00% of the position",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+   "symbol": "dfdvSOL",
+   "name": "DeFi Development Corp Staked SOL",
+   "amount": 629714.298189888,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 116.55,
+   "nominal_usd": 73393201.45,
+   "realizable_usd": 9617314.45,
+   "haircut_pct": 86.9,
+   "method": "router",
+   "detail": "full",
+   "price_source": "market",
+   "probe": {
+    "usd": 1000,
+    "out_usd": 562.37,
+    "price_usd": 65.54464145
+   },
+   "price_suspect": true,
+   "route_limited": true,
+   "sellable_pct": 25.0,
+   "sellable_size_usd": 18348300.36,
+   "unsold_nominal_usd": 55044901.09,
+   "impact_usd": 8730985.91,
+   "pool_depth_usd": 6430.06,
+   "best_size_pct": 25.0,
+   "quote_available": true,
+   "confirmed": true,
+   "router": {
+    "out_usd": 87047.74,
+    "impact_pct": 99.789,
+    "route": "Sanctum Infinity \u2192 Saber \u2192 BisonFi"
+   },
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "dfdvSOL / SOL",
+    "reserve_usd": 12860.11,
+    "volume_h24_usd": 0.0,
+    "age_days": 538.0
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 100.0% of supply."
+    },
+    {
+     "code": "price_suspect",
+     "text": "A live $1,000 sale works out to $65.54 per token against a screen price of $116.55 \u2014 the screen value looks overstated."
+    },
+    {
+     "code": "route_limited",
+     "text": "The router quotes $9,617,314 for a 25.0% sale but only $87,048 for the whole position: past that size there is no executable route, so the position is valued at the best quote seen."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $6,430 against a $73,393,201 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": 99.9973,
+    "holders": 335,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 157428.57454747,
+     "nominal_usd": 18348300.36,
+     "out_usd": 9617314.45,
+     "haircut_pct": 47.6,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 314857.14909494,
+     "nominal_usd": 36696600.73,
+     "out_usd": 9617314.45,
+     "haircut_pct": 73.8,
+     "method": "router",
+     "floored_by_pct": 25
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 629714.29818989,
+     "nominal_usd": 73393201.45,
+     "out_usd": 9617314.45,
+     "haircut_pct": 86.9,
+     "method": "router",
+     "floored_by_pct": 25.0,
+     "floored_by_usd": 18348300.36
+    }
+   ],
+   "simulation": {
+    "order": 2,
+    "proceeds_usd": 9617314.45,
+    "sold_nominal_usd": 18348300.36,
+    "residual_nominal_usd": 55044901.09,
+    "basis": "live quote",
+    "stopped": "route stops at 25.00% of the position",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+   "symbol": "JitoSOL",
+   "name": "Jito Staked SOL",
+   "amount": 751035.255062001,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 77.8752893342,
+   "nominal_usd": 58487087.79,
+   "realizable_usd": 9311569.04,
+   "haircut_pct": 84.1,
+   "method": "router",
+   "detail": "full",
+   "price_source": "market",
+   "probe": {
+    "usd": 1000,
+    "out_usd": 997.87,
+    "price_usd": 77.70968854
+   },
+   "price_suspect": false,
+   "route_limited": true,
+   "sellable_pct": 17.1,
+   "sellable_size_usd": 10000000.0,
+   "unsold_nominal_usd": 48485795.78,
+   "impact_usd": 689722.97,
+   "pool_depth_usd": 2701861.55,
+   "best_size_pct": 17.1,
+   "quote_available": true,
+   "confirmed": true,
+   "router": {
+    "out_usd": 515498.01,
+    "impact_pct": 99.117,
+    "route": "Meteora \u2192 BisonFi"
+   },
+   "pool_model": {
+    "out_usd": 2582811.15,
+    "impact_pct": 95.607,
+    "routes": [
+     {
+      "pool": "JitoSOL / SOL",
+      "tokens": 407059.8125574088,
+      "usd": 1399931.303021124
+     },
+     {
+      "pool": "JitoSOL / SOL",
+      "tokens": 208874.836662817,
+      "usd": 718078.8219499618
+     },
+     {
+      "pool": "JitoSOL / SOL 0.01%",
+      "tokens": 135100.60584177513,
+      "usd": 464801.0207871263
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "JitoSOL / SOL",
+    "reserve_usd": 2928912.62,
+    "volume_h24_usd": 3660153.05,
+    "age_days": 1249.5
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "14 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "mint_authority",
+     "text": "The token creator can still issue more tokens."
+    },
+    {
+     "code": "route_limited",
+     "text": "The router quotes $9,311,569 for a 17.1% sale but only $515,498 for the whole position: past that size there is no executable route, so the position is valued at the best quote seen."
+    }
+   ],
+   "risk": {
+    "mint_authority": true,
+    "freeze_authority": false,
+    "top10_pct": 36.1013,
+    "holders": 181449,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 187758.8137655,
+     "nominal_usd": 14621771.95,
+     "out_usd": 3558640.21,
+     "haircut_pct": 75.7,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 375517.627531,
+     "nominal_usd": 29243543.89,
+     "out_usd": 4056569.17,
+     "haircut_pct": 86.1,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 751035.255062,
+     "nominal_usd": 58487087.79,
+     "out_usd": 9311569.04,
+     "haircut_pct": 84.1,
+     "method": "router",
+     "floored_by_pct": 17.1,
+     "floored_by_usd": 10000000.0
+    }
+   ],
+   "simulation": {
+    "order": 3,
+    "proceeds_usd": 9311569.04,
+    "sold_nominal_usd": 10001292.01,
+    "residual_nominal_usd": 48485795.78,
+    "basis": "live quote",
+    "stopped": "route stops at 17.10% of the position",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "symbol": "USDC",
+   "name": "USD Coin",
+   "amount": 39382899.423804,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 0.9997624668,
+   "nominal_usd": 39373544.68,
+   "realizable_usd": 39373544.68,
+   "haircut_pct": 0.0,
+   "method": "router",
+   "detail": "full",
+   "price_source": "market",
+   "probe": {
+    "usd": 1000,
+    "out_usd": 1000.24,
+    "price_usd": 1.0
+   },
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 39373544.68,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 0.0,
+   "pool_depth_usd": 815563887.56,
+   "best_size_pct": null,
+   "quote_available": true,
+   "confirmed": true,
+   "router": {
+    "out_usd": 39382899.42,
+    "impact_pct": 0.0,
+    "route": "stablecoin, 1:1"
+   },
+   "pool_model": {
+    "out_usd": 37514751.71,
+    "impact_pct": 4.889,
+    "routes": [
+     {
+      "pool": "O / USDC",
+      "tokens": 21090725.53061835,
+      "usd": 20110367.441634018
+     },
+     {
+      "pool": "MONERO / USDC",
+      "tokens": 17951520.95587365,
+      "usd": 17079591.986825116
+     },
+     {
+      "pool": "SOL / USDC",
+      "tokens": 340652.9373120089,
+      "usd": 324792.277765507
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "O / USDC",
+    "reserve_usd": 856210999.47,
+    "volume_h24_usd": 900974.88,
+    "age_days": 6.9
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "young_pool",
+     "text": "The deepest pool is less than a month old."
+    },
+    {
+     "code": "mint_authority",
+     "text": "The token creator can still issue more tokens."
+    },
+    {
+     "code": "freeze_authority",
+     "text": "An authority can still freeze token accounts."
+    }
+   ],
+   "risk": {
+    "mint_authority": true,
+    "freeze_authority": true,
+    "top10_pct": 38.2412,
+    "holders": 9695111,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 9845724.855951,
+     "nominal_usd": 9843386.17,
+     "out_usd": 9845724.86,
+     "haircut_pct": 0.0,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 19691449.711902,
+     "nominal_usd": 19686772.34,
+     "out_usd": 19691449.71,
+     "haircut_pct": 0.0,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 39382899.423804,
+     "nominal_usd": 39373544.68,
+     "out_usd": 39373544.68,
+     "haircut_pct": 0.0,
+     "method": "router",
+     "floored_by_pct": 100.0,
+     "floored_by_usd": 39373544.68,
+     "clipped": true
+    }
+   ],
+   "simulation": {
+    "order": 4,
+    "proceeds_usd": 39373544.68,
+    "sold_nominal_usd": 39373544.68,
+    "residual_nominal_usd": 0.0,
+    "basis": "live quote",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+   "symbol": "cbBTC",
+   "name": "Coinbase Wrapped BTC",
+   "amount": 631.85572063,
+   "decimals": 8,
+   "program": "spl-token",
+   "price_usd": 43887.1954707401,
+   "nominal_usd": 27730375.52,
+   "realizable_usd": 2715839.63,
+   "haircut_pct": 90.2,
+   "method": "router",
+   "detail": "full",
+   "price_source": "market",
+   "probe": {
+    "usd": 1000,
+    "out_usd": 995.61,
+    "price_usd": 43694.42855712
+   },
+   "price_suspect": false,
+   "route_limited": true,
+   "sellable_pct": 10.0,
+   "sellable_size_usd": 2773037.55,
+   "unsold_nominal_usd": 24957337.97,
+   "impact_usd": 57197.92,
+   "pool_depth_usd": 3936064.44,
+   "best_size_pct": 10.0,
+   "quote_available": true,
+   "confirmed": true,
+   "router": {
+    "out_usd": 2307101.37,
+    "impact_pct": 91.644,
+    "route": "Manifest \u2192 Whirlpool \u2192 Perps \u2192 BisonFi"
+   },
+   "pool_model": {
+    "out_usd": 3445583.32,
+    "impact_pct": 87.576,
+    "routes": [
+     {
+      "pool": "cbBTC / SOL",
+      "tokens": 301.5783123414769,
+      "usd": 1644554.7516543656
+     },
+     {
+      "pool": "cbBTC / USDC",
+      "tokens": 216.76341311514952,
+      "usd": 1181992.8216195295
+     },
+     {
+      "pool": "cbBTC / USDC",
+      "tokens": 113.51399517337373,
+      "usd": 619035.7490484827
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "cbBTC / SOL",
+    "reserve_usd": 3757312.28,
+    "volume_h24_usd": 9272382.02,
+    "age_days": 219.1
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "10 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 55.2% of supply."
+    },
+    {
+     "code": "route_limited",
+     "text": "The router quotes $2,715,840 for a 10.0% sale but only $2,307,101 for the whole position: past that size there is no executable route, so the position is valued at the best quote seen."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": 55.2354,
+    "holders": 81936,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 157.96393016,
+     "nominal_usd": 6932593.88,
+     "out_usd": 2656022.06,
+     "haircut_pct": 61.7,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 315.92786031,
+     "nominal_usd": 13865187.76,
+     "out_usd": 2656022.06,
+     "haircut_pct": 80.8,
+     "method": "router",
+     "floored_by_pct": 25
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 631.85572063,
+     "nominal_usd": 27730375.52,
+     "out_usd": 2715839.63,
+     "haircut_pct": 90.2,
+     "method": "router",
+     "floored_by_pct": 10.0,
+     "floored_by_usd": 2773037.55
+    }
+   ],
+   "simulation": {
+    "order": 5,
+    "proceeds_usd": 2715839.63,
+    "sold_nominal_usd": 2773037.55,
+    "residual_nominal_usd": 24957337.97,
+    "basis": "live quote",
+    "stopped": "route stops at 10.00% of the position",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+   "symbol": "JupSOL",
+   "name": "Jupiter Staked SOL",
+   "amount": 284171.35531473,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 72.7807302514,
+   "nominal_usd": 20682198.76,
+   "realizable_usd": 9558759.0,
+   "haircut_pct": 53.8,
+   "method": "router",
+   "detail": "full",
+   "price_source": "market",
+   "probe": {
+    "usd": 1000,
+    "out_usd": 991.18,
+    "price_usd": 72.13893602
+   },
+   "price_suspect": false,
+   "route_limited": true,
+   "sellable_pct": 50.0,
+   "sellable_size_usd": 10341099.38,
+   "unsold_nominal_usd": 10341099.38,
+   "impact_usd": 782340.38,
+   "pool_depth_usd": 61094.83,
+   "best_size_pct": 50.0,
+   "quote_available": true,
+   "confirmed": true,
+   "router": {
+    "out_usd": 3830975.19,
+    "impact_pct": 81.404,
+    "route": "Sanctum \u2192 Raydium"
+   },
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "JupSOL / SOL",
+    "reserve_usd": 95414.27,
+    "volume_h24_usd": 1006575.96,
+    "age_days": 959.3
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "16 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "mint_authority",
+     "text": "The token creator can still issue more tokens."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 64.8% of supply."
+    },
+    {
+     "code": "route_limited",
+     "text": "The router quotes $9,558,759 for a 50.0% sale but only $3,830,975 for the whole position: past that size there is no executable route, so the position is valued at the best quote seen."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $61,095 against a $20,682,199 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": true,
+    "freeze_authority": false,
+    "top10_pct": 64.82,
+    "holders": 31191,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 71042.83882868,
+     "nominal_usd": 5170549.69,
+     "out_usd": 4831465.79,
+     "haircut_pct": 6.6,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 142085.67765737,
+     "nominal_usd": 10341099.38,
+     "out_usd": 9558759.0,
+     "haircut_pct": 7.6,
+     "method": "router",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 284171.35531473,
+     "nominal_usd": 20682198.76,
+     "out_usd": 9558759.0,
+     "haircut_pct": 53.8,
+     "method": "router",
+     "floored_by_pct": 50.0,
+     "floored_by_usd": 10341099.38
+    }
+   ],
+   "simulation": {
+    "order": 6,
+    "proceeds_usd": 9558759.0,
+    "sold_nominal_usd": 10341099.38,
+    "residual_nominal_usd": 10341099.38,
+    "basis": "live quote",
+    "stopped": "route stops at 50.00% of the position",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+   "symbol": "USDG",
+   "name": "Global Dollar",
+   "amount": 20501039.223878,
+   "decimals": 6,
+   "program": "token-2022",
+   "price_usd": 1.0003229574,
+   "nominal_usd": 20507660.19,
+   "realizable_usd": 7126967.35,
+   "haircut_pct": 65.2,
+   "method": "pool-model",
+   "detail": "full",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 20507660.19,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 13380692.84,
+   "pool_depth_usd": 10939918.15,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 7126967.35,
+    "impact_pct": 65.251,
+    "routes": [
+     {
+      "pool": "USDG / USDC",
+      "tokens": 17415908.105755102,
+      "usd": 6053323.844918708
+     },
+     {
+      "pool": "USDG / SOL",
+      "tokens": 2915641.7286314303,
+      "usd": 1014722.6643084917
+     },
+     {
+      "pool": "USDG / USDC",
+      "tokens": 169489.3894914702,
+      "usd": 58920.84279156042
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "USDG / USDC",
+    "reserve_usd": 18585599.82,
+    "volume_h24_usd": 899690.86,
+    "age_days": 641.2
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "11 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 70.6% of supply."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": 70.5871,
+    "holders": 30859,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 5125259.8059695,
+     "nominal_usd": 5126915.05,
+     "out_usd": 3484036.66,
+     "haircut_pct": 32.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 10250519.611939,
+     "nominal_usd": 10253830.09,
+     "out_usd": 5284968.25,
+     "haircut_pct": 48.5,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 20501039.223878,
+     "nominal_usd": 20507660.19,
+     "out_usd": 7126967.35,
+     "haircut_pct": 65.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 7,
+    "proceeds_usd": 5454086.11,
+    "sold_nominal_usd": 10908172.22,
+    "residual_nominal_usd": 9599487.97,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+   "symbol": "mSOL",
+   "name": "Marinade staked SOL (mSOL)",
+   "amount": 157240.515489446,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 84.0889726724,
+   "nominal_usd": 13222193.41,
+   "realizable_usd": 786096.09,
+   "haircut_pct": 94.1,
+   "method": "pool-model",
+   "detail": "full",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 13222193.41,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 12436097.32,
+   "pool_depth_usd": 835699.83,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 786096.09,
+    "impact_pct": 94.082,
+    "routes": [
+     {
+      "pool": "mSOL / SOL",
+      "tokens": 93367.28326644428,
+      "usd": 466848.6357319094
+     },
+     {
+      "pool": "mSOL / SOL 0.01%",
+      "tokens": 43594.68514304772,
+      "usd": 218123.66429619797
+     },
+     {
+      "pool": "mSOL / SOL",
+      "tokens": 20278.547079954024,
+      "usd": 101123.7924450024
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "mSOL / SOL",
+    "reserve_usd": 992604.72,
+    "volume_h24_usd": 231597.57,
+    "age_days": 219.1
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "10 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "mint_authority",
+     "text": "The token creator can still issue more tokens."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": true,
+    "freeze_authority": false,
+    "top10_pct": 37.713,
+    "holders": 132184,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 39310.12887236,
+     "nominal_usd": 3305548.35,
+     "out_usd": 667275.8,
+     "haircut_pct": 79.8,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 78620.25774472,
+     "nominal_usd": 6611096.7,
+     "out_usd": 742050.97,
+     "haircut_pct": 88.8,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 157240.51548945,
+     "nominal_usd": 13222193.41,
+     "out_usd": 786096.09,
+     "haircut_pct": 94.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 8,
+    "proceeds_usd": 393562.17,
+    "sold_nominal_usd": 837061.96,
+    "residual_nominal_usd": 12385131.45,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 24968.8
+   }
+  },
+  {
+   "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+   "symbol": "hSOL",
+   "name": "Helius Staked SOL",
+   "amount": 141400.103677053,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 69.4994771109,
+   "nominal_usd": 9827233.27,
+   "realizable_usd": 455660.87,
+   "haircut_pct": 95.4,
+   "method": "pool-model",
+   "detail": "full",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 9827233.27,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 9371572.4,
+   "pool_depth_usd": 477676.14,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 455660.87,
+    "impact_pct": 95.405,
+    "routes": [
+     {
+      "pool": "hSOL / SOL",
+      "tokens": 135582.22481472167,
+      "usd": 436738.27556561894
+     },
+     {
+      "pool": "hSOL / SOL",
+      "tokens": 5817.87886233134,
+      "usd": 18922.592901361037
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "hSOL / SOL",
+    "reserve_usd": 915696.27,
+    "volume_h24_usd": 119021.05,
+    "age_days": 25.5
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "young_pool",
+     "text": "The deepest pool is less than a month old."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "18 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "mint_authority",
+     "text": "The token creator can still issue more tokens."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 58.9% of supply."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": true,
+    "freeze_authority": false,
+    "top10_pct": 58.8809,
+    "holders": 24661,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 35350.02591926,
+     "nominal_usd": 2456808.32,
+     "out_usd": 400311.86,
+     "haircut_pct": 83.7,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 70700.05183853,
+     "nominal_usd": 4913616.63,
+     "out_usd": 435585.49,
+     "haircut_pct": 91.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 141400.10367705,
+     "nominal_usd": 9827233.27,
+     "out_usd": 455660.87,
+     "haircut_pct": 95.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 9,
+    "proceeds_usd": 206368.33,
+    "sold_nominal_usd": 480550.82,
+    "residual_nominal_usd": 9346682.45,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 33907.08
+   }
+  },
+  {
+   "mint": "vSoLxydx6akxyMD9XEcPvGYNGq6Nn66oqVb3UkGkei7",
+   "symbol": "vSOL",
+   "name": "The Vault",
+   "amount": 110573.421540471,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 70.6879113718,
+   "nominal_usd": 7816204.22,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "full",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 16612.42,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "vSOL / SOL",
+    "reserve_usd": 30987.79,
+    "volume_h24_usd": 31945.76,
+    "age_days": 941.0
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "14 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "mint_authority",
+     "text": "The token creator can still issue more tokens."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 98.6% of supply."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "stale_pools",
+     "text": "The deepest pool is $848,653 deep but quotes $136.92 per token against a market price of $70.69; it is stale, so the estimate uses the $30,988 pool that does quote a live price."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $16,612 against a $7,816,204 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": true,
+    "freeze_authority": false,
+    "top10_pct": 98.577,
+    "holders": 5553,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 27643.35538512,
+     "nominal_usd": 1954051.06,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 55286.71077024,
+     "nominal_usd": 3908102.11,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 110573.42154047,
+     "nominal_usd": 7816204.22,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "3orqhCKM5admbcHkHQhRAEKbXhUT5VPgsQqz7fBa6QdF",
+   "symbol": "FBTC",
+   "name": "Fire Bitcoin",
+   "amount": 142.49641476000002,
+   "decimals": 8,
+   "program": "spl-token",
+   "price_usd": 42993.3405763055,
+   "nominal_usd": 6126396.89,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "full",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 873882.93,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 0.0,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "FBTC / cbBTC",
+    "reserve_usd": 1747765.86,
+    "volume_h24_usd": 4106.73,
+    "age_days": 370.0
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "3 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 100.0% of supply."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": 100.0,
+    "holders": 53,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 35.62410369,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 71.24820738,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 142.49641476,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "CtzPWv73Sn1dMGVU3ZtLv9yWSyUAanBni19YWDaznnkn",
+   "symbol": "xBTC",
+   "name": "OKX Wrapped BTC",
+   "amount": 116.35199577,
+   "decimals": 8,
+   "program": "spl-token",
+   "price_usd": 43899.7555572583,
+   "nominal_usd": 5107824.17,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "full",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 1570.53,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "xBTC / SOL",
+    "reserve_usd": 3141.05,
+    "volume_h24_usd": 978.0,
+    "age_days": 543.7
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "thin_pool",
+     "text": "The only pool it can use is $3,141 deep; the deeper ones have no live price."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "18 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "top10_concentration",
+     "text": "The top 10 holders own 89.7% of supply."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "stale_pools",
+     "text": "The deepest pool is $37,225,026 deep but quotes $87,482.74 per token against a market price of $43,899.76; it is stale, so the estimate uses the $3,141 pool that does quote a live price."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $1,571 against a $5,107,824 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": 89.7012,
+    "holders": 4306,
+    "honeypot": "unknown"
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 29.08799894,
+     "nominal_usd": 1276956.04,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 58.17599788,
+     "nominal_usd": 2553912.09,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 116.35199577,
+     "nominal_usd": 5107824.17,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+   "symbol": "PYUSD",
+   "name": "PayPal USD",
+   "amount": 4323285.990008,
+   "decimals": 6,
+   "program": "token-2022",
+   "price_usd": 1.0038858228,
+   "nominal_usd": 4340085.51,
+   "realizable_usd": 2827230.32,
+   "haircut_pct": 34.9,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 4340085.51,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 1512855.19,
+   "pool_depth_usd": 8170206.67,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 2827230.32,
+    "impact_pct": 34.8,
+    "routes": [
+     {
+      "pool": "PYUSD / USDC",
+      "tokens": 4308137.054090221,
+      "usd": 2817335.227727374
+     },
+     {
+      "pool": "PYUSD / USDT",
+      "tokens": 7591.298845505775,
+      "usd": 4953.96991245058
+     },
+     {
+      "pool": "PYUSD / SOL",
+      "tokens": 7557.637072272557,
+      "usd": 4941.117438379029
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "PYUSD / USDC",
+    "reserve_usd": 16283095.78,
+    "volume_h24_usd": 5856617.49,
+    "age_days": 921.0
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "12 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 1080821.497502,
+     "nominal_usd": 1085021.38,
+     "out_usd": 954540.57,
+     "haircut_pct": 12.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 2161642.995004,
+     "nominal_usd": 2170042.76,
+     "out_usd": 1709371.97,
+     "haircut_pct": 21.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 4323285.990008,
+     "nominal_usd": 4340085.51,
+     "out_usd": 2827230.32,
+     "haircut_pct": 34.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 10,
+    "proceeds_usd": 2827230.32,
+    "sold_nominal_usd": 4340085.51,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+   "symbol": "bSOL",
+   "name": "BlazeStake Staked SOL (bSOL)",
+   "amount": 52154.158400255,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 78.352354046,
+   "nominal_usd": 4086401.08,
+   "realizable_usd": 280430.18,
+   "haircut_pct": 93.1,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 4086401.08,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 3805970.9,
+   "pool_depth_usd": 300945.4,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 280430.18,
+    "impact_pct": 93.204,
+    "routes": [
+     {
+      "pool": "bSOL / SOL",
+      "tokens": 29566.65981385247,
+      "usd": 158826.73301519905
+     },
+     {
+      "pool": "bSOL / SOL",
+      "tokens": 21543.79420364487,
+      "usd": 115999.99758282976
+     },
+     {
+      "pool": "bSOL / USDC 0.25%",
+      "tokens": 1043.704382757659,
+      "usd": 5603.452571560874
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "bSOL / SOL",
+    "reserve_usd": 340915.6,
+    "volume_h24_usd": 329358.27,
+    "age_days": 219.1
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "16 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 13038.53960006,
+     "nominal_usd": 1021600.27,
+     "out_usd": 232817.29,
+     "haircut_pct": 77.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 26077.07920013,
+     "nominal_usd": 2043200.54,
+     "out_usd": 262533.48,
+     "haircut_pct": 87.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 52154.15840026,
+     "nominal_usd": 4086401.08,
+     "out_usd": 280430.18,
+     "haircut_pct": 93.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 11,
+    "proceeds_usd": 123526.65,
+    "sold_nominal_usd": 302945.5,
+    "residual_nominal_usd": 3783455.58,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 27946.1
+   }
+  },
+  {
+   "mint": "BonK1YhkXEGLZzwtcvRTip3gAL9nCeQD7ppZBLXhtTs",
+   "symbol": "bonkSOL",
+   "name": "bonkSOL",
+   "amount": 47220.844698601,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 71.4548887429,
+   "nominal_usd": 3374160.2,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 10.63,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "bonkSOL / USDC",
+    "reserve_usd": 21.25,
+    "volume_h24_usd": 1.95,
+    "age_days": 964.2
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "thin_pool",
+     "text": "The only pool it can use is $21 deep; the deeper ones have no live price."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $2 in 24 hours."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "13 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "stale_pools",
+     "text": "The deepest pool is $31,988 deep but quotes $147.43 per token against a market price of $71.45; it is stale, so the estimate uses the $21 pool that does quote a live price."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $11 against a $3,374,160 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 11805.21117465,
+     "nominal_usd": 843540.05,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 23610.4223493,
+     "nominal_usd": 1687080.1,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 47220.8446986,
+     "nominal_usd": 3374160.2,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+   "symbol": "PSOL",
+   "name": "Phantom Staked SOL",
+   "amount": 44990.635945066,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 65.5733289913,
+   "nominal_usd": 2950185.77,
+   "realizable_usd": 385706.06,
+   "haircut_pct": 86.9,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 2950185.77,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 2564479.71,
+   "pool_depth_usd": 443548.8,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 385706.06,
+    "impact_pct": 86.998,
+    "routes": [
+     {
+      "pool": "PSOL / SOL",
+      "tokens": 44781.48636220685,
+      "usd": 383947.9977601934
+     },
+     {
+      "pool": "PSOL / SOL",
+      "tokens": 207.8090181561795,
+      "usd": 1746.5818251472615
+     },
+     {
+      "pool": "PSOL / USDC",
+      "tokens": 1.3405647029802024,
+      "usd": 11.479592593892196
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "PSOL / SOL",
+    "reserve_usd": 883042.07,
+    "volume_h24_usd": 86643.59,
+    "age_days": 578.2
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "14 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 11247.65898627,
+     "nominal_usd": 737546.44,
+     "out_usd": 277241.75,
+     "haircut_pct": 62.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 22495.31797253,
+     "nominal_usd": 1475092.89,
+     "out_usd": 341209.33,
+     "haircut_pct": 76.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 44990.63594507,
+     "nominal_usd": 2950185.77,
+     "out_usd": 385706.06,
+     "haircut_pct": 86.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 12,
+    "proceeds_usd": 172820.97,
+    "sold_nominal_usd": 444671.14,
+    "residual_nominal_usd": 2505514.63,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 49514.6
+   }
+  },
+  {
+   "mint": "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn",
+   "symbol": "JSOL",
+   "name": "JPool Staked SOL",
+   "amount": 31134.084381675,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 82.0416470822,
+   "nominal_usd": 2554291.56,
+   "realizable_usd": 30835.62,
+   "haircut_pct": 98.8,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 2554291.56,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 2523455.94,
+   "pool_depth_usd": 31209.88,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 30835.62,
+    "impact_pct": 98.804,
+    "routes": [
+     {
+      "pool": "JSOL / SOL",
+      "tokens": 29604.317697038357,
+      "usd": 29324.726102872573
+     },
+     {
+      "pool": "JSOL / USDC",
+      "tokens": 1464.9053157030928,
+      "usd": 1446.8435763816385
+     },
+     {
+      "pool": "JSOL / USDC",
+      "tokens": 64.86136893355129,
+      "usd": 64.04952326162538
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "JSOL / SOL",
+    "reserve_usd": 59361.2,
+    "volume_h24_usd": 714.57,
+    "age_days": 358.3
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "7 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 7783.52109542,
+     "nominal_usd": 638572.89,
+     "out_usd": 29764.82,
+     "haircut_pct": 95.3,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 15567.04219084,
+     "nominal_usd": 1277145.78,
+     "out_usd": 30470.23,
+     "haircut_pct": 97.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 31134.08438167,
+     "nominal_usd": 2554291.56,
+     "out_usd": 30835.62,
+     "haircut_pct": 98.8,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 13,
+    "proceeds_usd": 15708.71,
+    "sold_nominal_usd": 31417.43,
+    "residual_nominal_usd": 2522874.13,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+   "symbol": "USDT",
+   "name": "USDT",
+   "amount": 1863413.802316,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 0.9988286448,
+   "nominal_usd": 1861231.08,
+   "realizable_usd": 1818721.47,
+   "haircut_pct": 2.3,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 1861231.08,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 42509.61,
+   "pool_depth_usd": 85430072.09,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 1818721.47,
+    "impact_pct": 2.426,
+    "routes": [
+     {
+      "pool": "D\u039fGE / USDT",
+      "tokens": 793889.6374653506,
+      "usd": 775579.5332677918
+     },
+     {
+      "pool": "\ua4d3\u039fGE / USDT",
+      "tokens": 581117.4942332328,
+      "usd": 566770.9388351745
+     },
+     {
+      "pool": "DOGE / USDT",
+      "tokens": 488406.6706174161,
+      "usd": 476370.99857142597
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "D\u039fGE / USDT",
+    "reserve_usd": 69745380.36,
+    "volume_h24_usd": 4125.43,
+    "age_days": 24.2
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "young_pool",
+     "text": "The deepest pool is less than a month old."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 465853.450579,
+     "nominal_usd": 465307.77,
+     "out_usd": 462099.26,
+     "haircut_pct": 0.7,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 931706.901158,
+     "nominal_usd": 930615.54,
+     "out_usd": 919171.83,
+     "haircut_pct": 1.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 1863413.802316,
+     "nominal_usd": 1861231.08,
+     "out_usd": 1818721.47,
+     "haircut_pct": 2.3,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 14,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 0.0,
+    "residual_nominal_usd": 1861231.08,
+    "basis": "no usable pool",
+    "stopped": "no pool paying dollars",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "strng7mqqc1MBJJV6vMzYbEqnwVGvKKGKedeCvtktWA",
+   "symbol": "strongSOL",
+   "name": "Stronghold LST",
+   "amount": 19798.652153887,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 72.2460307268,
+   "nominal_usd": 1430374.03,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 888.02,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "strongSOL / SOL",
+    "reserve_usd": 1776.03,
+    "volume_h24_usd": 5.24,
+    "age_days": 776.4
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "thin_pool",
+     "text": "The only pool it can use is $1,776 deep; the deeper ones have no live price."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $5 in 24 hours."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "5 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "stale_pools",
+     "text": "The deepest pool is $51,088 deep but quotes $175.52 per token against a market price of $72.25; it is stale, so the estimate uses the $1,776 pool that does quote a live price."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $888 against a $1,430,374 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 4949.66303847,
+     "nominal_usd": 357593.51,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 9899.32607694,
+     "nominal_usd": 715187.02,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 19798.65215389,
+     "nominal_usd": 1430374.03,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "symbol": "WETH",
+   "name": "Wrapped Ether (Wormhole)",
+   "amount": 1013.5006084199999,
+   "decimals": 8,
+   "program": "spl-token",
+   "price_usd": 1375.369221465,
+   "nominal_usd": 1393937.54,
+   "realizable_usd": 767519.88,
+   "haircut_pct": 44.9,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 1393937.54,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 626417.66,
+   "pool_depth_usd": 1715227.76,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 767519.88,
+    "impact_pct": 44.913,
+    "routes": [
+     {
+      "pool": "WETH / SOL",
+      "tokens": 926.1377835612325,
+      "usd": 701381.8441634291
+     },
+     {
+      "pool": "WETH / SOL",
+      "tokens": 50.12031466289342,
+      "usd": 37947.600794079844
+     },
+     {
+      "pool": "WETH / USDC",
+      "tokens": 37.24251019587273,
+      "usd": 28190.43498840367
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "WETH / SOL",
+    "reserve_usd": 3134730.81,
+    "volume_h24_usd": 31625673.06,
+    "age_days": 219.1
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "8 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 253.3751521,
+     "nominal_usd": 348484.39,
+     "out_usd": 288804.29,
+     "haircut_pct": 17.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 506.75030421,
+     "nominal_usd": 696968.77,
+     "out_usd": 494368.47,
+     "haircut_pct": 29.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 1013.50060842,
+     "nominal_usd": 1393937.54,
+     "out_usd": 767519.88,
+     "haircut_pct": 44.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 15,
+    "proceeds_usd": 529073.48,
+    "sold_nominal_usd": 1393937.54,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 238446.4
+   }
+  },
+  {
+   "mint": "LnTRntk2kTfWEY6cVB8K9649pgJbt6dJLS1Ns1GZCWg",
+   "symbol": "lanternSOL",
+   "name": "Lantern Staked SOL",
+   "amount": 17801.142562475,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 74.414972338,
+   "nominal_usd": 1324671.53,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 1049.01,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "lanternSOL / SOL",
+    "reserve_usd": 2098.02,
+    "volume_h24_usd": 3.24,
+    "age_days": 652.7
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "thin_pool",
+     "text": "The deepest pool is only $2,098 deep."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $3 in 24 hours."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "9 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $1,049 against a $1,324,672 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 4450.28564062,
+     "nominal_usd": 331167.88,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 8900.57128124,
+     "nominal_usd": 662335.77,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 17801.14256248,
+     "nominal_usd": 1324671.53,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+   "symbol": "JLP",
+   "name": "Jupiter Perps LP",
+   "amount": 400342.458691,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 3.2333232918,
+   "nominal_usd": 1294436.6,
+   "realizable_usd": 416066.2,
+   "haircut_pct": 67.9,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 1294436.6,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 878370.4,
+   "pool_depth_usd": 613376.02,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 416066.2,
+    "impact_pct": 67.929,
+    "routes": [
+     {
+      "pool": "JLP / SOL",
+      "tokens": 169934.593860608,
+      "usd": 176666.79320684914
+     },
+     {
+      "pool": "JLP / USDC",
+      "tokens": 133899.4368367024,
+      "usd": 139153.92860833812
+     },
+     {
+      "pool": "JLP / SOL",
+      "tokens": 96508.42799368962,
+      "usd": 100245.4824246051
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "JLP / SOL",
+    "reserve_usd": 520812.96,
+    "volume_h24_usd": 1262175.41,
+    "age_days": 219.1
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "5 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 100085.61467275,
+     "nominal_usd": 323609.15,
+     "out_usd": 211734.75,
+     "haircut_pct": 34.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 200171.2293455,
+     "nominal_usd": 647218.3,
+     "out_usd": 314801.4,
+     "haircut_pct": 51.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 400342.458691,
+     "nominal_usd": 1294436.6,
+     "out_usd": 416066.2,
+     "haircut_pct": 67.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 16,
+    "proceeds_usd": 186182.7,
+    "sold_nominal_usd": 612895.33,
+    "residual_nominal_usd": 681541.27,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 120264.96
+   }
+  },
+  {
+   "mint": "7DAXKXCnQ5TbkGB39hAtDs6arMANmjEJKL8f51kGkhm4",
+   "symbol": "HYPER",
+   "name": "Bitcoin Hyper\u00b2",
+   "amount": 4050000000.0,
+   "decimals": 4,
+   "program": "spl-token",
+   "price_usd": 0.0002384345146,
+   "nominal_usd": 965659.78,
+   "realizable_usd": 933953.22,
+   "haircut_pct": 3.3,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 965659.78,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 31706.56,
+   "pool_depth_usd": 31210983.55,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 933953.22,
+    "impact_pct": 3.283,
+    "routes": [
+     {
+      "pool": "HYPER / SOL",
+      "tokens": 4050000000.0001073,
+      "usd": 933953.2217117697
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "HYPER / SOL",
+    "reserve_usd": 62421967.11,
+    "volume_h24_usd": 1.16,
+    "age_days": 448.5
+   },
+   "verdict": "thin",
+   "reasons": [
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $1 in 24 hours."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 1012500000.0,
+     "nominal_usd": 241414.95,
+     "out_usd": 238848.76,
+     "haircut_pct": 1.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 2025000000.0,
+     "nominal_usd": 482829.89,
+     "out_usd": 474069.61,
+     "haircut_pct": 1.8,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 4050000000.0,
+     "nominal_usd": 965659.78,
+     "out_usd": 933953.22,
+     "haircut_pct": 3.3,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 17,
+    "proceeds_usd": 496948.06,
+    "sold_nominal_usd": 965659.78,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 437005.16
+   }
+  },
+  {
+   "mint": "BNso1VUJnh4zcfpZa6986Ea66P6TCp59hvtNJ8b1X85",
+   "symbol": "BNSOL",
+   "name": "Binance Staked SOL",
+   "amount": 9830.474974752,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 68.0169998505,
+   "nominal_usd": 668639.41,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 199.06,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "BNSOL / SOL",
+    "reserve_usd": 375.62,
+    "volume_h24_usd": 116.74,
+    "age_days": 817.0
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "thin_pool",
+     "text": "The only pool it can use is $376 deep; the deeper ones have no live price."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $117 in 24 hours."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "8 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "stale_pools",
+     "text": "The deepest pool is $621,123 deep but quotes $171.50 per token against a market price of $68.02; it is stale, so the estimate uses the $376 pool that does quote a live price."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $199 against a $668,639 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 2457.61874369,
+     "nominal_usd": 167159.85,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 4915.23748738,
+     "nominal_usd": 334319.71,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 9830.47497475,
+     "nominal_usd": 668639.41,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+   "symbol": "USDS",
+   "name": "USDS",
+   "amount": 606134.824437,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 0.9976340345,
+   "nominal_usd": 604700.73,
+   "realizable_usd": 227436.13,
+   "haircut_pct": 62.4,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 604700.73,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 377264.6,
+   "pool_depth_usd": 365195.72,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 227436.13,
+    "impact_pct": 62.391,
+    "routes": [
+     {
+      "pool": "USDS / USDC",
+      "tokens": 569580.291215647,
+      "usd": 213713.1942451613
+     },
+     {
+      "pool": "USDS / USDC",
+      "tokens": 22424.00389563846,
+      "usd": 8409.82740347249
+     },
+     {
+      "pool": "USDS / USDC",
+      "tokens": 14130.529325714468,
+      "usd": 5313.105371714533
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "USDS / USDC",
+    "reserve_usd": 686334.63,
+    "volume_h24_usd": 198247.26,
+    "age_days": 743.0
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "9 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "stale_pools",
+     "text": "The deepest pool is $30,740,590 deep but quotes $1.00 per token against a market price of $1.00; it is stale, so the estimate uses the $686,335 pool that does quote a live price."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 151533.70610925,
+     "nominal_usd": 151175.18,
+     "out_usd": 106694.2,
+     "haircut_pct": 29.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 303067.4122185,
+     "nominal_usd": 302350.37,
+     "out_usd": 165141.32,
+     "haircut_pct": 45.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 606134.824437,
+     "nominal_usd": 604700.73,
+     "out_usd": 227436.13,
+     "haircut_pct": 62.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 18,
+    "proceeds_usd": 182060.08,
+    "sold_nominal_usd": 364120.16,
+    "residual_nominal_usd": 240580.57,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "44VNSchCkj54iAFPsNMNoGdkD621L6v81N8qvGokvTNY",
+   "symbol": "IPO",
+   "name": "IPO Genie",
+   "amount": 4290000000.0,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 0.0001064043491,
+   "nominal_usd": 456474.66,
+   "realizable_usd": 377469.99,
+   "haircut_pct": 17.3,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 456474.66,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 79004.67,
+   "pool_depth_usd": 2212765.21,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 377469.99,
+    "impact_pct": 17.308,
+    "routes": [
+     {
+      "pool": "IPO / SOL",
+      "tokens": 4290000000.0,
+      "usd": 377469.9892390667
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "IPO / SOL",
+    "reserve_usd": 4425530.41,
+    "volume_h24_usd": 0.0,
+    "age_days": 230.6
+   },
+   "verdict": "thin",
+   "reasons": [
+    {
+     "code": "dead_market",
+     "text": "No trades at all in the last 24 hours in the pools we can see."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $0 in 24 hours."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 1072500000.0,
+     "nominal_usd": 114118.66,
+     "out_usd": 108212.23,
+     "haircut_pct": 5.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 2145000000.0,
+     "nominal_usd": 228237.33,
+     "out_usd": 206333.99,
+     "haircut_pct": 9.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 4290000000.0,
+     "nominal_usd": 456474.66,
+     "out_usd": 377469.99,
+     "haircut_pct": 17.3,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 19,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 456474.66,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "stke7uu3fXHsGqKVVjKnkmj65LRPVrqr4bLG2SJg7rh",
+   "symbol": "STKESOL",
+   "name": "STKE SOL",
+   "amount": 5474.083055762,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 61.4137271307,
+   "nominal_usd": 336183.84,
+   "realizable_usd": 3632.39,
+   "haircut_pct": 98.9,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 336183.84,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 332551.45,
+   "pool_depth_usd": 3672.19,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 3632.39,
+    "impact_pct": 98.92,
+    "routes": [
+     {
+      "pool": "STKESOL / SOL",
+      "tokens": 5474.083055762002,
+      "usd": 3632.391291295652
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "STKESOL / SOL",
+    "reserve_usd": 7344.38,
+    "volume_h24_usd": 76.04,
+    "age_days": 327.2
+   },
+   "verdict": "thin",
+   "reasons": [
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $76 in 24 hours."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 1368.52076394,
+     "nominal_usd": 84045.96,
+     "out_usd": 3518.01,
+     "haircut_pct": 95.8,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 2737.04152788,
+     "nominal_usd": 168091.92,
+     "out_usd": 3593.45,
+     "haircut_pct": 97.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 5474.08305576,
+     "nominal_usd": 336183.84,
+     "out_usd": 3632.39,
+     "haircut_pct": 98.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 20,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 3661.14,
+    "residual_nominal_usd": 332522.7,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "3kT5t2SMd54c13XMU33m4VuEM72Cfd9wFWN8qJNnXNdU",
+   "symbol": "MAXI",
+   "name": "MAXI DOGE",
+   "amount": 5000000000.0,
+   "decimals": 5,
+   "program": "spl-token",
+   "price_usd": 4.228659463e-05,
+   "nominal_usd": 211432.97,
+   "realizable_usd": 209418.74,
+   "haircut_pct": 1.0,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 211432.97,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 2014.23,
+   "pool_depth_usd": 31990751.44,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 209418.74,
+    "impact_pct": 0.953,
+    "routes": [
+     {
+      "pool": "MAXI / SOL",
+      "tokens": 4999999999.99951,
+      "usd": 209418.73814357634
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "MAXI / SOL",
+    "reserve_usd": 63981502.88,
+    "volume_h24_usd": 1.23,
+    "age_days": 478.1
+   },
+   "verdict": "thin",
+   "reasons": [
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $1 in 24 hours."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 1250000000.0,
+     "nominal_usd": 52858.24,
+     "out_usd": 52613.0,
+     "haircut_pct": 0.5,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 2500000000.0,
+     "nominal_usd": 105716.49,
+     "out_usd": 105053.22,
+     "haircut_pct": 0.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 5000000000.0,
+     "nominal_usd": 211432.97,
+     "out_usd": 209418.74,
+     "haircut_pct": 1.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 21,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 211432.97,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "4twkNQ8rHsEtzwzRHvsNXeqTuKv7ejxB7wnXLFuhwXkW",
+   "symbol": "PEPETO",
+   "name": "PEPETO",
+   "amount": 2200000000000.0,
+   "decimals": 4,
+   "program": "spl-token",
+   "price_usd": 9.54316571e-08,
+   "nominal_usd": 209949.65,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 6154154.9,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 0.0,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "PEPETO / SOL",
+    "reserve_usd": 12308309.81,
+    "volume_h24_usd": 0.0,
+    "age_days": 98.1
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "dead_market",
+     "text": "No trades at all in the last 24 hours in the pools we can see."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $0 in 24 hours."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "price_stale",
+     "text": "The available token price may be out of date."
+    },
+    {
+     "code": "price_disagreement",
+     "text": "The two CoinGecko price sources for this token disagree by more than half, so no exit estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 550000000000.0,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 1100000000000.0,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 2200000000000.0,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+   "symbol": "EURC",
+   "name": "EURC",
+   "amount": 83964.187252,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 1.0789395287,
+   "nominal_usd": 90592.28,
+   "realizable_usd": 64689.25,
+   "haircut_pct": 28.6,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 90592.28,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 25903.03,
+   "pool_depth_usd": 227179.89,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 64689.25,
+    "impact_pct": 28.69,
+    "routes": [
+     {
+      "pool": "EURC / USDC",
+      "tokens": 76046.78663583202,
+      "usd": 58595.65129130785
+     },
+     {
+      "pool": "EURC / SOL",
+      "tokens": 6046.354934209553,
+      "usd": 4651.168397981608
+     },
+     {
+      "pool": "EURC / SOL",
+      "tokens": 1871.04568195844,
+      "usd": 1442.434970468404
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "EURC / USDC",
+    "reserve_usd": 411448.91,
+    "volume_h24_usd": 6372829.09,
+    "age_days": 637.6
+   },
+   "verdict": "trapped",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "11 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 20991.046813,
+     "nominal_usd": 22648.07,
+     "out_usd": 20564.02,
+     "haircut_pct": 9.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 41982.093626,
+     "nominal_usd": 45296.14,
+     "out_usd": 37714.18,
+     "haircut_pct": 16.7,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 83964.187252,
+     "nominal_usd": 90592.28,
+     "out_usd": 64689.25,
+     "haircut_pct": 28.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 22,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 90592.28,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "amount": 280576.864304,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 0.1935708513,
+   "nominal_usd": 54311.5,
+   "realizable_usd": 51299.38,
+   "haircut_pct": 5.5,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 54311.5,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 3012.12,
+   "pool_depth_usd": 964100.19,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 51299.38,
+    "impact_pct": 5.605,
+    "routes": [
+     {
+      "pool": "JUP / SOL",
+      "tokens": 195690.18605027307,
+      "usd": 35767.83375102831
+     },
+     {
+      "pool": "JUP / SOL",
+      "tokens": 58728.2308243407,
+      "usd": 10742.847853694364
+     },
+     {
+      "pool": "JUP / USDC",
+      "tokens": 26158.447429385804,
+      "usd": 4788.696934057203
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "JUP / SOL",
+    "reserve_usd": 1351870.72,
+    "volume_h24_usd": 1971570.21,
+    "age_days": 992.0
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "9 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 70144.216076,
+     "nominal_usd": 13577.88,
+     "out_usd": 13358.11,
+     "haircut_pct": 1.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 140288.432152,
+     "nominal_usd": 27155.75,
+     "out_usd": 26350.87,
+     "haircut_pct": 3.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 280576.864304,
+     "nominal_usd": 54311.5,
+     "out_usd": 51299.38,
+     "haircut_pct": 5.5,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 23,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 54311.5,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "CgnTSoL3DgY9SFHxcLj6CgCgKKoTBr6tp4CPAEWy25DE",
+   "symbol": "cgntSOL",
+   "name": "Cogent SOL",
+   "amount": 722.8590254889999,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 72.6071195837,
+   "nominal_usd": 52484.71,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 597.14,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "mSOL / cgntSOL",
+    "reserve_usd": 1194.28,
+    "volume_h24_usd": 0.03,
+    "age_days": 1249.5
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "thin_pool",
+     "text": "The deepest pool is only $1,194 deep."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $0 in 24 hours."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "2 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $597 against a $52,485 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 180.71475637,
+     "nominal_usd": 13121.18,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 361.42951274,
+     "nominal_usd": 26242.36,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 722.85902549,
+     "nominal_usd": 52484.71,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+   "symbol": "WBTC",
+   "name": "Wrapped BTC (Wormhole)",
+   "amount": 1.13901986,
+   "decimals": 8,
+   "program": "spl-token",
+   "price_usd": 43828.4774478705,
+   "nominal_usd": 49921.51,
+   "realizable_usd": 46359.23,
+   "haircut_pct": 7.1,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 49921.51,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 3562.28,
+   "pool_depth_usd": 675017.56,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 46359.23,
+    "impact_pct": 7.147,
+    "routes": [
+     {
+      "pool": "WBTC / SOL",
+      "tokens": 0.9945630089677003,
+      "usd": 40479.745952298406
+     },
+     {
+      "pool": "WBTC / USDC",
+      "tokens": 0.0763182375781594,
+      "usd": 3106.28002295953
+     },
+     {
+      "pool": "WBTC / SOL",
+      "tokens": 0.06813861345413402,
+      "usd": 2773.2055481245993
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "WBTC / SOL",
+    "reserve_usd": 1178797.56,
+    "volume_h24_usd": 13692347.87,
+    "age_days": 219.1
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "14 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 0.28475497,
+     "nominal_usd": 12480.38,
+     "out_usd": 12219.21,
+     "haircut_pct": 2.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 0.56950993,
+     "nominal_usd": 24960.75,
+     "out_usd": 24003.89,
+     "haircut_pct": 3.8,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 1.13901986,
+     "nominal_usd": 49921.51,
+     "out_usd": 46359.23,
+     "haircut_pct": 7.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 24,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 49921.51,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+   "symbol": "CASH",
+   "name": "CASH",
+   "amount": 23556.502055999998,
+   "decimals": 6,
+   "program": "token-2022",
+   "price_usd": 1.0032748467,
+   "nominal_usd": 23633.65,
+   "realizable_usd": 23105.43,
+   "haircut_pct": 2.2,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 23633.65,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 528.22,
+   "pool_depth_usd": 1341813.63,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 23105.43,
+    "impact_pct": 2.017,
+    "routes": [
+     {
+      "pool": "CASH / USDC",
+      "tokens": 23353.361923445376,
+      "usd": 22906.066360096702
+     },
+     {
+      "pool": "CASH / SOL",
+      "tokens": 197.21157459496638,
+      "usd": 193.54307784580175
+     },
+     {
+      "pool": "CASH / SOL",
+      "tokens": 5.928557959709219,
+      "usd": 5.815766212525902
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "CASH / USDC",
+    "reserve_usd": 2661170.22,
+    "volume_h24_usd": 1192242.67,
+    "age_days": 219.1
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "13 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 5889.125514,
+     "nominal_usd": 5908.41,
+     "out_usd": 5851.93,
+     "haircut_pct": 1.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 11778.251028,
+     "nominal_usd": 11816.82,
+     "out_usd": 11653.04,
+     "haircut_pct": 1.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 23556.502056,
+     "nominal_usd": 23633.65,
+     "out_usd": 23105.43,
+     "haircut_pct": 2.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 25,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 23633.65,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "9zNQRsGLjNKwCUU5Gq5LR8beUCPzQMVMqKAi3SSZh54u",
+   "symbol": "FDUSD",
+   "name": "First Digital USD",
+   "amount": 17946.912796,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 0.997230061,
+   "nominal_usd": 17897.2,
+   "realizable_usd": 5855.74,
+   "haircut_pct": 67.3,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 17897.2,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 12041.46,
+   "pool_depth_usd": 8706.5,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 5855.74,
+    "impact_pct": 67.355,
+    "routes": [
+     {
+      "pool": "FDUSD / USDC",
+      "tokens": 14559.683091044433,
+      "usd": 4752.667643981731
+     },
+     {
+      "pool": "FDUSD / USDT",
+      "tokens": 2839.3885454217316,
+      "usd": 925.3887726987322
+     },
+     {
+      "pool": "FDUSD / USDC",
+      "tokens": 547.8411595338332,
+      "usd": 177.6883108864571
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "FDUSD / USDC",
+    "reserve_usd": 14129.76,
+    "volume_h24_usd": 85.05,
+    "age_days": 690.6
+   },
+   "verdict": "thin",
+   "reasons": [
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $85 in 24 hours."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 4486.728199,
+     "nominal_usd": 4474.3,
+     "out_usd": 2954.04,
+     "haircut_pct": 34.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 8973.456398,
+     "nominal_usd": 8948.6,
+     "out_usd": 4411.35,
+     "haircut_pct": 50.7,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 17946.912796,
+     "nominal_usd": 17897.2,
+     "out_usd": 5855.74,
+     "haircut_pct": 67.3,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 26,
+    "proceeds_usd": 4350.05,
+    "sold_nominal_usd": 8700.1,
+    "residual_nominal_usd": 9197.1,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "7kbnvuGBxxj8AG9qp8Scn56muWGaRaFqxg1FsRp3PaFT",
+   "symbol": "UXD",
+   "name": "UXD Stablecoin",
+   "amount": 15385.985838,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 1.0024324081,
+   "nominal_usd": 15423.41,
+   "realizable_usd": 8922.86,
+   "haircut_pct": 42.1,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 15423.41,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 6500.55,
+   "pool_depth_usd": 21254.76,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 8922.86,
+    "impact_pct": 42.155,
+    "routes": [
+     {
+      "pool": "UXD / USDC",
+      "tokens": 15314.881170440141,
+      "usd": 8881.68375402511
+     },
+     {
+      "pool": "UXD / USDC",
+      "tokens": 63.96562334060212,
+      "usd": 37.04295371395607
+     },
+     {
+      "pool": "UXD / USDT",
+      "tokens": 7.139044219259279,
+      "usd": 4.137315821725518
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "UXD / USDC",
+    "reserve_usd": 42312.97,
+    "volume_h24_usd": 80.49,
+    "age_days": 991.0
+   },
+   "verdict": "thin",
+   "reasons": [
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $80 in 24 hours."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "15 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 3846.4964595,
+     "nominal_usd": 3855.85,
+     "out_usd": 3255.83,
+     "haircut_pct": 15.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 7692.992919,
+     "nominal_usd": 7711.71,
+     "out_usd": 5646.69,
+     "haircut_pct": 26.8,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 15385.985838,
+     "nominal_usd": 15423.41,
+     "out_usd": 8922.86,
+     "haircut_pct": 42.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 27,
+    "proceeds_usd": 8922.86,
+    "sold_nominal_usd": 15423.41,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+   "symbol": "USD1",
+   "name": "World Liberty Financial USD",
+   "amount": 12043.665265,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 1.0036216416,
+   "nominal_usd": 12087.28,
+   "realizable_usd": 11946.81,
+   "haircut_pct": 1.2,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 12087.28,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 140.47,
+   "pool_depth_usd": 6754584.9,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 11946.81,
+    "impact_pct": 0.504,
+    "routes": [
+     {
+      "pool": "USD1 / USDC",
+      "tokens": 10527.856693654476,
+      "usd": 10443.879214375065
+     },
+     {
+      "pool": "USD1 / SOL",
+      "tokens": 1096.7841748934736,
+      "usd": 1086.4267014960226
+     },
+     {
+      "pool": "USD1 / USDC",
+      "tokens": 419.0243964522444,
+      "usd": 416.50663712727
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "USD1 / USDC",
+    "reserve_usd": 9885414.32,
+    "volume_h24_usd": 5371356.15,
+    "age_days": 219.1
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "15 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 3010.91631625,
+     "nominal_usd": 3021.82,
+     "out_usd": 2992.08,
+     "haircut_pct": 1.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 6021.8326325,
+     "nominal_usd": 6043.64,
+     "out_usd": 5980.22,
+     "haircut_pct": 1.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 12043.665265,
+     "nominal_usd": 12087.28,
+     "out_usd": 11946.81,
+     "haircut_pct": 1.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 28,
+    "proceeds_usd": 11946.81,
+    "sold_nominal_usd": 12087.28,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "symbol": "JTO",
+   "name": "JITO",
+   "amount": 73903.108107045,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 0.1564867374,
+   "nominal_usd": 11564.86,
+   "realizable_usd": 9889.26,
+   "haircut_pct": 14.5,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 11564.86,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 1675.6,
+   "pool_depth_usd": 67060.94,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 9889.26,
+    "impact_pct": 15.003,
+    "routes": [
+     {
+      "pool": "JTO / SOL",
+      "tokens": 59800.62346286916,
+      "usd": 8005.804697648423
+     },
+     {
+      "pool": "JTO / USDC",
+      "tokens": 7674.612517824678,
+      "usd": 1026.6183032371637
+     },
+     {
+      "pool": "JTO / SOL 1%",
+      "tokens": 6427.872126351101,
+      "usd": 856.8398859148178
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "JTO / SOL",
+    "reserve_usd": 108286.88,
+    "volume_h24_usd": 17615.73,
+    "age_days": 219.1
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "11 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 18475.77702676,
+     "nominal_usd": 2891.21,
+     "out_usd": 2779.83,
+     "haircut_pct": 3.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 36951.55405352,
+     "nominal_usd": 5782.43,
+     "out_usd": 5338.28,
+     "haircut_pct": 7.7,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 73903.10810705,
+     "nominal_usd": 11564.86,
+     "out_usd": 9889.26,
+     "haircut_pct": 14.5,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 29,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 11564.86,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "CDCSoLckzozyktpAp9FWT3w92KFJVEUxAU7cNu2Jn3aX",
+   "symbol": "CDCSOL",
+   "name": "Crypto.com Staked SOL",
+   "amount": 71.712105911,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 62.6,
+   "nominal_usd": 4489.18,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 219.63,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "CDCSOL / SOL",
+    "reserve_usd": 439.26,
+    "volume_h24_usd": 0.0,
+    "age_days": 557.8
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "dead_market",
+     "text": "No trades at all in the last 24 hours in the pools we can see."
+    },
+    {
+     "code": "thin_pool",
+     "text": "The deepest pool is only $439 deep."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $0 in 24 hours."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "price_stale",
+     "text": "The available token price may be out of date."
+    },
+    {
+     "code": "price_disagreement",
+     "text": "The two CoinGecko price sources for this token disagree by more than half, so no exit estimate is published."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $220 against a $4,489 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 17.92802648,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 35.85605296,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 71.71210591,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+   "symbol": "bbSOL",
+   "name": "BybitSOL",
+   "amount": 60.797125512,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 70.0487986369,
+   "nominal_usd": 4258.77,
+   "realizable_usd": 4222.73,
+   "haircut_pct": 0.8,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 4258.77,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 36.04,
+   "pool_depth_usd": 770936.96,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 4222.73,
+    "impact_pct": 0.846,
+    "routes": [
+     {
+      "pool": "bbSOL / SOL",
+      "tokens": 60.79712551199864,
+      "usd": 4222.7323120088995
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "bbSOL / SOL",
+    "reserve_usd": 1541873.93,
+    "volume_h24_usd": 858844.88,
+    "age_days": 528.0
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "7 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 15.19928138,
+     "nominal_usd": 1064.69,
+     "out_usd": 1060.04,
+     "haircut_pct": 0.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 30.39856276,
+     "nominal_usd": 2129.38,
+     "out_usd": 2117.16,
+     "haircut_pct": 0.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 60.79712551,
+     "nominal_usd": 4258.77,
+     "out_usd": 4222.73,
+     "haircut_pct": 0.8,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 30,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 4258.77,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX",
+   "symbol": "USDH",
+   "name": "USDH Hubble Stablecoin",
+   "amount": 3527.509651,
+   "decimals": 6,
+   "program": "spl-token",
+   "price_usd": 0.9949952183,
+   "nominal_usd": 3509.86,
+   "realizable_usd": 1633.44,
+   "haircut_pct": 53.5,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 3509.86,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 1876.42,
+   "pool_depth_usd": 3065.48,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 1633.44,
+    "impact_pct": 53.425,
+    "routes": [
+     {
+      "pool": "USDH / SOL",
+      "tokens": 1442.7326353502303,
+      "usd": 667.4457545601857
+     },
+     {
+      "pool": "USDH / USDC",
+      "tokens": 1204.3184038918303,
+      "usd": 558.4344671708669
+     },
+     {
+      "pool": "USDH / USDT",
+      "tokens": 880.4586117579398,
+      "usd": 407.5632830189101
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "USDH / SOL",
+    "reserve_usd": 2507.24,
+    "volume_h24_usd": 1825.81,
+    "age_days": 1249.5
+   },
+   "verdict": "thin",
+   "reasons": [
+    {
+     "code": "thin_pool",
+     "text": "The deepest pool is only $2,507 deep."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "13 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 881.87741275,
+     "nominal_usd": 877.46,
+     "out_usd": 680.19,
+     "haircut_pct": 22.5,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 1763.7548255,
+     "nominal_usd": 1754.93,
+     "out_usd": 1113.35,
+     "haircut_pct": 36.6,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 3527.509651,
+     "nominal_usd": 3509.86,
+     "out_usd": 1633.44,
+     "haircut_pct": 53.5,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 31,
+    "proceeds_usd": 1526.94,
+    "sold_nominal_usd": 3053.88,
+    "residual_nominal_usd": 455.98,
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "6DNSN2BJsaPFdFFc1zP37kkeNe4Usc1Sqkzr9C9vPWcU",
+   "symbol": "tBTC",
+   "name": "tBTC v2",
+   "amount": 0.0272071,
+   "decimals": 8,
+   "program": "spl-token",
+   "price_usd": 43622.0555235657,
+   "nominal_usd": 1186.83,
+   "realizable_usd": 1164.86,
+   "haircut_pct": 1.9,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 1186.83,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 21.97,
+   "pool_depth_usd": 73975.18,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 1164.86,
+    "impact_pct": 1.871,
+    "routes": [
+     {
+      "pool": "tBTC / USDC",
+      "tokens": 0.02601374615869989,
+      "usd": 1113.654868529994
+     },
+     {
+      "pool": "tBTC / SOL",
+      "tokens": 0.0011933538413005807,
+      "usd": 51.20893407700985
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "tBTC / USDC",
+    "reserve_usd": 142256.07,
+    "volume_h24_usd": 654670.56,
+    "age_days": 997.7
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "15 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 0.00680177,
+     "nominal_usd": 296.71,
+     "out_usd": 294.71,
+     "haircut_pct": 0.7,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 0.01360355,
+     "nominal_usd": 593.41,
+     "out_usd": 587.06,
+     "haircut_pct": 1.1,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 0.0272071,
+     "nominal_usd": 1186.83,
+     "out_usd": 1164.86,
+     "haircut_pct": 1.9,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 32,
+    "proceeds_usd": 1164.86,
+    "sold_nominal_usd": 1186.83,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "BLZEEuZUBVqFhj8adcCFPJvPVCiCyVmh3hkJMrU8KuJA",
+   "symbol": "BLZE",
+   "name": "Blaze",
+   "amount": 3162754.818377003,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 8.640623172e-05,
+   "nominal_usd": 273.28,
+   "realizable_usd": 256.85,
+   "haircut_pct": 6.0,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 273.28,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 16.43,
+   "pool_depth_usd": 4177.46,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 256.85,
+    "impact_pct": 6.432,
+    "routes": [
+     {
+      "pool": "BLZE / USDC",
+      "tokens": 1959231.3088839173,
+      "usd": 159.24988978988588
+     },
+     {
+      "pool": "BLZE / USDC",
+      "tokens": 841318.2879901465,
+      "usd": 68.25120571314599
+     },
+     {
+      "pool": "BLZE / USDC 1%",
+      "tokens": 362205.2215029352,
+      "usd": 29.35220753393196
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "BLZE / USDC",
+    "reserve_usd": 5111.38,
+    "volume_h24_usd": 306.91,
+    "age_days": 219.0
+   },
+   "verdict": "thin",
+   "reasons": [
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $307 in 24 hours."
+    },
+    {
+     "code": "non_usd_pool",
+     "text": "14 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 790688.70459425,
+     "nominal_usd": 68.32,
+     "out_usd": 67.32,
+     "haircut_pct": 1.5,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 1581377.4091885,
+     "nominal_usd": 136.64,
+     "out_usd": 132.5,
+     "haircut_pct": 3.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 3162754.818377,
+     "nominal_usd": 273.28,
+     "out_usd": 256.85,
+     "haircut_pct": 6.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 33,
+    "proceeds_usd": 256.85,
+    "sold_nominal_usd": 273.28,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "cPQPBN7WubB3zyQDpzTK2ormx1BMdAym9xkrYUJsctm",
+   "symbol": "fwdSOL",
+   "name": "Forward Industries Staked SOL",
+   "amount": 2.077598602,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 62.5662554005,
+   "nominal_usd": 129.99,
+   "realizable_usd": null,
+   "haircut_pct": null,
+   "method": null,
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": null,
+   "sellable_size_usd": null,
+   "unsold_nominal_usd": null,
+   "impact_usd": null,
+   "pool_depth_usd": 0.91,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": null,
+    "impact_pct": null,
+    "routes": []
+   },
+   "deepest_pool": {
+    "name": "fwdSOL / SOL",
+    "reserve_usd": 1.81,
+    "volume_h24_usd": 0.0,
+    "age_days": 144.3
+   },
+   "verdict": "unknown",
+   "reasons": [
+    {
+     "code": "dead_market",
+     "text": "No trades at all in the last 24 hours in the pools we can see."
+    },
+    {
+     "code": "thin_pool",
+     "text": "The deepest pool is only $2 deep."
+    },
+    {
+     "code": "single_pool",
+     "text": "There is only one pool to sell into."
+    },
+    {
+     "code": "low_volume",
+     "text": "Recent trading was only $0 in 24 hours."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    },
+    {
+     "code": "price_stale",
+     "text": "The available token price may be out of date."
+    },
+    {
+     "code": "price_disagreement",
+     "text": "The two CoinGecko price sources for this token disagree by more than half, so no exit estimate is published."
+    },
+    {
+     "code": "pools_too_shallow",
+     "text": "The pools it can use hold only $1 against a $130 position, so no pool-depth estimate is published."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 0.51939965,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 1.0387993,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 2.0775986,
+     "nominal_usd": null,
+     "out_usd": null,
+     "haircut_pct": null,
+     "method": null,
+     "floored_by_pct": null
+    }
+   ]
+  },
+  {
+   "mint": "So11111111111111111111111111111111111111112",
+   "symbol": "SOL",
+   "name": "Wrapped SOL",
+   "amount": 1.482568367,
+   "decimals": 9,
+   "program": "native",
+   "price_usd": 59.4732110766,
+   "nominal_usd": 88.17,
+   "realizable_usd": 84.32,
+   "haircut_pct": 4.4,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 88.17,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 3.85,
+   "pool_depth_usd": 461960248.55,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 84.32,
+    "impact_pct": 0.3,
+    "routes": [
+     {
+      "pool": "XRP / SOL",
+      "tokens": 1.4825683664399738,
+      "usd": 84.32227525574632
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "XRP / SOL",
+    "reserve_usd": 656265861.21,
+    "volume_h24_usd": 442299.98,
+    "age_days": 3.3
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "young_pool",
+     "text": "The deepest pool is less than a month old."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 0.37064209,
+     "nominal_usd": 22.04,
+     "out_usd": 21.08,
+     "haircut_pct": 4.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 0.74128418,
+     "nominal_usd": 44.09,
+     "out_usd": 42.16,
+     "haircut_pct": 4.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 1.48256837,
+     "nominal_usd": 88.17,
+     "out_usd": 84.32,
+     "haircut_pct": 4.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 34,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 88.17,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "GRNDYDpqwpCm6jVxpbh4xT5AM4r3p391qYsKTHqgaET2",
+   "symbol": "GRND",
+   "name": "Grindr - Backpack Securities",
+   "amount": 1.645266,
+   "decimals": 6,
+   "program": "token-2022",
+   "price_usd": 15.1011423499,
+   "nominal_usd": 24.85,
+   "realizable_usd": 24.74,
+   "haircut_pct": 0.4,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 24.85,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 0.11,
+   "pool_depth_usd": 12957.17,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 24.74,
+    "impact_pct": 0.505,
+    "routes": [
+     {
+      "pool": "GRND / USDC",
+      "tokens": 1.0520525015828648,
+      "usd": 15.813734039665079
+     },
+     {
+      "pool": "GRND / SOL",
+      "tokens": 0.5184917272447672,
+      "usd": 7.803724453995624
+     },
+     {
+      "pool": "GRND / SOL",
+      "tokens": 0.07472177117239763,
+      "usd": 1.1235218281653407
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "GRND / USDC",
+    "reserve_usd": 19418.0,
+    "volume_h24_usd": 1668.03,
+    "age_days": 86.5
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "15 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 0.4113165,
+     "nominal_usd": 6.21,
+     "out_usd": 6.2,
+     "haircut_pct": 0.2,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 0.822633,
+     "nominal_usd": 12.42,
+     "out_usd": 12.38,
+     "haircut_pct": 0.3,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 1.645266,
+     "nominal_usd": 24.85,
+     "out_usd": 24.74,
+     "haircut_pct": 0.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 35,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 24.85,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "symbol": "Bonk",
+   "name": "Bonk",
+   "amount": 8328147.7738,
+   "decimals": 5,
+   "program": "spl-token",
+   "price_usd": 1.76074003e-06,
+   "nominal_usd": 14.66,
+   "realizable_usd": 14.61,
+   "haircut_pct": 0.3,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 14.66,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 0.05,
+   "pool_depth_usd": 213173.26,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 14.61,
+    "impact_pct": 0.317,
+    "routes": [
+     {
+      "pool": "Bonk / SOL",
+      "tokens": 8328147.77375798,
+      "usd": 14.60746072025045
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "Bonk / SOL",
+    "reserve_usd": 174919.76,
+    "volume_h24_usd": 314591.29,
+    "age_days": 219.1
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "5 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 2082036.94345,
+     "nominal_usd": 3.67,
+     "out_usd": 3.65,
+     "haircut_pct": 0.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 4164073.8869,
+     "nominal_usd": 7.33,
+     "out_usd": 7.3,
+     "haircut_pct": 0.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 8328147.7738,
+     "nominal_usd": 14.66,
+     "out_usd": 14.61,
+     "haircut_pct": 0.4,
+     "method": "pool-model",
+     "floored_by_pct": null
+    }
+   ],
+   "simulation": {
+    "order": 36,
+    "proceeds_usd": 0.0,
+    "sold_nominal_usd": 14.66,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  },
+  {
+   "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+   "symbol": "DOOD",
+   "name": "Doodles",
+   "amount": 9848.0,
+   "decimals": 9,
+   "program": "spl-token",
+   "price_usd": 0.001015996311,
+   "nominal_usd": 10.01,
+   "realizable_usd": 10.01,
+   "haircut_pct": 0.0,
+   "method": "pool-model",
+   "detail": "pools",
+   "price_source": "market",
+   "probe": null,
+   "price_suspect": false,
+   "route_limited": false,
+   "sellable_pct": 100,
+   "sellable_size_usd": 10.01,
+   "unsold_nominal_usd": 0.0,
+   "impact_usd": 0.0,
+   "pool_depth_usd": 269886.95,
+   "best_size_pct": null,
+   "quote_available": false,
+   "confirmed": null,
+   "router": null,
+   "pool_model": {
+    "out_usd": 10.03,
+    "impact_pct": 0.317,
+    "routes": [
+     {
+      "pool": "DOOD / USDC",
+      "tokens": 9847.999999977821,
+      "usd": 10.02674463870746
+     }
+    ]
+   },
+   "deepest_pool": {
+    "name": "DOOD / USDC",
+    "reserve_usd": 422035.72,
+    "volume_h24_usd": 104874.44,
+    "age_days": 575.6
+   },
+   "verdict": "liquid",
+   "reasons": [
+    {
+     "code": "non_usd_pool",
+     "text": "4 pool(s) pay out in another token, so their liquidity is not counted as cash."
+    },
+    {
+     "code": "router_missing",
+     "text": "A live sell quote was unavailable; this uses a pool estimate."
+    }
+   ],
+   "risk": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "top10_pct": null,
+    "holders": null,
+    "honeypot": null
+   },
+   "ladder": [
+    {
+     "sell_pct": 25,
+     "tokens": 2462.0,
+     "nominal_usd": 2.5,
+     "out_usd": 2.51,
+     "haircut_pct": 0.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 50,
+     "tokens": 4924.0,
+     "nominal_usd": 5.0,
+     "out_usd": 5.01,
+     "haircut_pct": 0.0,
+     "method": "pool-model",
+     "floored_by_pct": null
+    },
+    {
+     "sell_pct": 100,
+     "tokens": 9848.0,
+     "nominal_usd": 10.01,
+     "out_usd": 10.01,
+     "haircut_pct": 0.0,
+     "method": "pool-model",
+     "floored_by_pct": null,
+     "clipped": true
+    }
+   ],
+   "simulation": {
+    "order": 37,
+    "proceeds_usd": 10.01,
+    "sold_nominal_usd": 10.01,
+    "residual_nominal_usd": 0.0,
+    "basis": "pool model",
+    "stopped": null,
+    "settlement_cost_usd": 0.0
+   }
+  }
+ ],
+ "sources": [
+  "CoinGecko onchain API",
+  "Solana RPC",
+  "Jupiter"
+ ],
+ "simulation": {
+  "kind": "realexit-exit-simulation",
+  "order": "largest screen value first",
+  "price_floor_pct": 50.0,
+  "fee_bps": 30,
+  "covered_rows": 37,
+  "published_quotes_usd": 93290901.55,
+  "independent_usd": 88750484.88,
+  "proceeds_usd": 87030023.49,
+  "sequencing_cost_usd": 932053.13,
+  "sold_nominal_usd": 108302755.9,
+  "residual_nominal_usd": 293005572.86,
+  "impact_usd": 20484324.16,
+  "settlement_cost_usd": 932053.11,
+  "unconverted_usd": 788408.25,
+  "residual_total_usd": 293793981.11,
+  "pool_sharing_cost_usd": 0.02,
+  "settlement": {
+   "name": "SOL / USDC",
+   "reserve_usd": 13850827.8238,
+   "depth_usd": 13850827.8238,
+   "price_usd": 59.6016094309,
+   "sold_usd": 3040535.475959192,
+   "received_usd": 2108482.364627268,
+   "cost_usd": 932053.1113319234,
+   "unconverted_usd": 788408.2522922617,
+   "depth_after_usd": 9633863.09454546
+  },
+  "steps": [
+   {
+    "order": 1,
+    "symbol": "dSOL",
+    "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+    "nominal_usd": 116745014.42,
+    "amount": 1715690.361779227,
+    "price_usd": 68.0455034416,
+    "sold_tokens": 85784.51808896135,
+    "sold_nominal_usd": 5837250.720858417,
+    "proceeds_usd": 5837250.72,
+    "residual_nominal_usd": 110907763.69914159,
+    "payout": "usdc",
+    "basis": "live quote",
+    "stopped": "route stops at 5.00% of the position",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 5837250.72,
+    "input": {
+     "symbol": "dSOL",
+     "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+     "amount": 1715690.361779227,
+     "price_usd": 68.0455034416,
+     "nominal_usd": 116745014.42,
+     "realizable_usd": 5837250.72,
+     "sellable_pct": 5.0,
+     "method": "router",
+     "pools": []
+    }
+   },
+   {
+    "order": 2,
+    "symbol": "dfdvSOL",
+    "mint": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+    "nominal_usd": 73393201.45,
+    "amount": 629714.298189888,
+    "price_usd": 116.55,
+    "sold_tokens": 157428.574547472,
+    "sold_nominal_usd": 18348300.363507863,
+    "proceeds_usd": 9617314.45,
+    "residual_nominal_usd": 55044901.086492136,
+    "payout": "usdc",
+    "basis": "live quote",
+    "stopped": "route stops at 25.00% of the position",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 9617314.45,
+    "input": {
+     "symbol": "dfdvSOL",
+     "mint": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+     "amount": 629714.298189888,
+     "price_usd": 116.55,
+     "nominal_usd": 73393201.45,
+     "realizable_usd": 9617314.45,
+     "sellable_pct": 25.0,
+     "method": "router",
+     "pools": []
+    }
+   },
+   {
+    "order": 3,
+    "symbol": "JitoSOL",
+    "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+    "nominal_usd": 58487087.79,
+    "amount": 751035.255062001,
+    "price_usd": 77.8752893342,
+    "sold_tokens": 128427.02861560218,
+    "sold_nominal_usd": 10001292.011771603,
+    "proceeds_usd": 9311569.04,
+    "residual_nominal_usd": 48485795.778228395,
+    "payout": "usdc",
+    "basis": "live quote",
+    "stopped": "route stops at 17.10% of the position",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 9311569.04,
+    "input": {
+     "symbol": "JitoSOL",
+     "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+     "amount": 751035.255062001,
+     "price_usd": 77.8752893342,
+     "nominal_usd": 58487087.79,
+     "realizable_usd": 9311569.04,
+     "sellable_pct": 17.1,
+     "method": "router",
+     "pools": [
+      {
+       "address": "Hp53XEtt4S8SvPCXarsLSdGfZBuUr5mMmZmX2DRNXQKp",
+       "name": "JitoSOL / SOL",
+       "reserve_usd": 2928912.6164,
+       "price_usd": 78.2891736537,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "ERgpKaq59Nnfm9YRVAAhnq16cZhHxGcDoDWCzXbhiaNw",
+       "name": "JitoSOL / SOL",
+       "reserve_usd": 1502378.2925,
+       "price_usd": 78.2306081933,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "2uoKbPEidR7KAMYtY4x7xdkHXWqYib5k4CutJauSL3Mc",
+       "name": "JitoSOL / SOL 0.01%",
+       "reserve_usd": 972432.1999,
+       "price_usd": 78.3473424205,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 4,
+    "symbol": "USDC",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "nominal_usd": 39373544.68,
+    "amount": 39382899.423804,
+    "price_usd": 0.9997624668,
+    "sold_tokens": 39382899.423804,
+    "sold_nominal_usd": 39373544.677678585,
+    "proceeds_usd": 39373544.677678585,
+    "residual_nominal_usd": 0.0023214146494865417,
+    "payout": "usdc",
+    "basis": "live quote",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 39373544.68,
+    "input": {
+     "symbol": "USDC",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "amount": 39382899.423804,
+     "price_usd": 0.9997624668,
+     "nominal_usd": 39373544.68,
+     "realizable_usd": 39373544.68,
+     "sellable_pct": 100.0,
+     "method": "router",
+     "pools": [
+      {
+       "address": "2ZE3oh9WBwXzkkm1buWw4xPbguADewaidt3RVTqUMoD2",
+       "name": "O / USDC",
+       "reserve_usd": 856210999.4722,
+       "price_usd": 1.0035272109402902,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "Dq3SzCzJDgh4HgSK2YsEF8ATqvuLJjQ4pPVRbDqpNGqQ",
+       "name": "MONERO / USDC",
+       "reserve_usd": 761065947.8248,
+       "price_usd": 0.9991361298482708,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+       "name": "SOL / USDC",
+       "reserve_usd": 13850827.8238,
+       "price_usd": 1.003365802829638,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 5,
+    "symbol": "cbBTC",
+    "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+    "nominal_usd": 27730375.52,
+    "amount": 631.85572063,
+    "price_usd": 43887.1954707401,
+    "sold_tokens": 63.185572063,
+    "sold_nominal_usd": 2773037.552059416,
+    "proceeds_usd": 2715839.63,
+    "residual_nominal_usd": 24957337.967940584,
+    "payout": "usdc",
+    "basis": "live quote",
+    "stopped": "route stops at 10.00% of the position",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 2715839.63,
+    "input": {
+     "symbol": "cbBTC",
+     "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+     "amount": 631.85572063,
+     "price_usd": 43887.1954707401,
+     "nominal_usd": 27730375.52,
+     "realizable_usd": 2715839.63,
+     "sellable_pct": 10.0,
+     "method": "router",
+     "pools": [
+      {
+       "address": "CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN",
+       "name": "cbBTC / SOL",
+       "reserve_usd": 3757312.2826,
+       "price_usd": 43893.112371846,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+       "name": "cbBTC / USDC",
+       "reserve_usd": 2700514.7395,
+       "price_usd": 43889.1967742332,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r",
+       "name": "cbBTC / USDC",
+       "reserve_usd": 1414301.8526,
+       "price_usd": 43896.7692682551,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "symbol": "JupSOL",
+    "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+    "nominal_usd": 20682198.76,
+    "amount": 284171.35531473,
+    "price_usd": 72.7807302514,
+    "sold_tokens": 142085.677657365,
+    "sold_nominal_usd": 10341099.378168056,
+    "proceeds_usd": 9558759.0,
+    "residual_nominal_usd": 10341099.381831946,
+    "payout": "usdc",
+    "basis": "live quote",
+    "stopped": "route stops at 50.00% of the position",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 9558759.0,
+    "input": {
+     "symbol": "JupSOL",
+     "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+     "amount": 284171.35531473,
+     "price_usd": 72.7807302514,
+     "nominal_usd": 20682198.76,
+     "realizable_usd": 9558759.0,
+     "sellable_pct": 50.0,
+     "method": "router",
+     "pools": []
+    }
+   },
+   {
+    "order": 7,
+    "symbol": "USDG",
+    "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+    "nominal_usd": 20507660.19,
+    "amount": 20501039.223878,
+    "price_usd": 1.0003229574,
+    "sold_tokens": 10904650.482951319,
+    "sold_nominal_usd": 10908172.220519202,
+    "proceeds_usd": 5454086.110259601,
+    "residual_nominal_usd": 9599487.9694808,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 5454086.110259601,
+    "input": {
+     "symbol": "USDG",
+     "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+     "amount": 20501039.223878,
+     "price_usd": 1.0003229574,
+     "nominal_usd": 20507660.19,
+     "realizable_usd": 7126967.35,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "9RqDTfwCx2SgxsvKpspQHc38HUo3B6hRd3oR9JR966Ps",
+       "name": "USDG / USDC",
+       "reserve_usd": 18585599.8191,
+       "price_usd": 1.0000562689,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "5KqohoeGjTjyHAFJJywK4J7fkFuK82PfMyuseGgLKZu2",
+       "name": "USDG / SOL",
+       "reserve_usd": 3113348.5777,
+       "price_usd": 1.0026636603,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "7nMHv438MtcpATUgHeMEDgTxJFyAaDZSopHZBDdsgXq8",
+       "name": "USDG / USDC",
+       "reserve_usd": 180887.9091,
+       "price_usd": 1.0004185548,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 8,
+    "symbol": "mSOL",
+    "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+    "nominal_usd": 13222193.41,
+    "amount": 157240.515489446,
+    "price_usd": 84.0889726724,
+    "sold_tokens": 9954.479547042489,
+    "sold_nominal_usd": 837061.9585992206,
+    "proceeds_usd": 393562.174350339,
+    "residual_nominal_usd": 12385131.45140078,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 24968.804949271318,
+    "standalone_usd": 418530.9792996103,
+    "input": {
+     "symbol": "mSOL",
+     "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+     "amount": 157240.515489446,
+     "price_usd": 84.0889726724,
+     "nominal_usd": 13222193.41,
+     "realizable_usd": 786096.09,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "HcjZvfeSNJbNkfLD4eEcRBr96AD3w1GpmMppaeRZf7ur",
+       "name": "mSOL / SOL",
+       "reserve_usd": 992604.7207,
+       "price_usd": 84.5069314331,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3",
+       "name": "mSOL / SOL 0.01%",
+       "reserve_usd": 463751.0136,
+       "price_usd": 84.619034844,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "9EQMEzJdE2LDAY1hw1RytpufdwAXzatYfQ3M2UuT9b88",
+       "name": "mSOL / SOL",
+       "reserve_usd": 215043.9295,
+       "price_usd": 84.0548185415,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 9,
+    "symbol": "hSOL",
+    "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+    "nominal_usd": 9827233.27,
+    "amount": 141400.103677053,
+    "price_usd": 69.4994771109,
+    "sold_tokens": 6914.452266507732,
+    "sold_nominal_usd": 480550.81703056477,
+    "proceeds_usd": 206368.33096080757,
+    "residual_nominal_usd": 9346682.452969436,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 33907.07755447482,
+    "standalone_usd": 240275.40851528238,
+    "input": {
+     "symbol": "hSOL",
+     "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+     "amount": 141400.103677053,
+     "price_usd": 69.4994771109,
+     "nominal_usd": 9827233.27,
+     "realizable_usd": 455660.87,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "9m6cYJ8dd26Smzh35qDvFjkyqvMWYw1CwG5R5F7xWg9Q",
+       "name": "hSOL / SOL",
+       "reserve_usd": 915696.2708,
+       "price_usd": 70.0744085266,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "51V5bAPGaz3vj4SiJeoLGNzAQNxGr4Vps8gSBKmSZx71",
+       "name": "hSOL / SOL",
+       "reserve_usd": 39656.0063,
+       "price_usd": 71.4421287403,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 10,
+    "symbol": "PYUSD",
+    "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+    "nominal_usd": 4340085.51,
+    "amount": 4323285.990008,
+    "price_usd": 1.0038858228,
+    "sold_tokens": 4323285.990008,
+    "sold_nominal_usd": 4340085.513278894,
+    "proceeds_usd": 2827230.315078204,
+    "residual_nominal_usd": 0.0,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 2827230.315078204,
+    "input": {
+     "symbol": "PYUSD",
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "amount": 4323285.990008,
+     "price_usd": 1.0038858228,
+     "nominal_usd": 4340085.51,
+     "realizable_usd": 2827230.32,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+       "name": "PYUSD / USDC",
+       "reserve_usd": 16283095.7771,
+       "price_usd": 1.0030104188,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "E1m2emUUjz3AQEVKfwzohFqyxyJeXDG2ybimsuhNQnmx",
+       "name": "PYUSD / USDT",
+       "reserve_usd": 28746.1752,
+       "price_usd": 0.998807896,
+       "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      },
+      {
+       "address": "9Vh6fqJjDkqSTZ8bDXseVxGb2yQEMkEhhtte2anQCHSf",
+       "name": "PYUSD / SOL",
+       "reserve_usd": 28571.388,
+       "price_usd": 1.0025030482,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 11,
+    "symbol": "bSOL",
+    "mint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+    "nominal_usd": 4086401.08,
+    "amount": 52154.158400255,
+    "price_usd": 78.352354046,
+    "sold_tokens": 3866.450546987134,
+    "sold_nominal_usd": 302945.5021588863,
+    "proceeds_usd": 123526.64787835264,
+    "residual_nominal_usd": 3783455.577841114,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 27946.103201090504,
+    "standalone_usd": 151472.75107944314,
+    "input": {
+     "symbol": "bSOL",
+     "mint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+     "amount": 52154.158400255,
+     "price_usd": 78.352354046,
+     "nominal_usd": 4086401.08,
+     "realizable_usd": 280430.18,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "8phK65jxmTPEN158xLgSr4oZvssw9SyTErpNZj3g7px4",
+       "name": "bSOL / SOL",
+       "reserve_usd": 340915.6038,
+       "price_usd": 78.9629629221,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "DvWpLaNUPqoCGn4foM6hekAPKqMtADJJbJWhwuMiT6vK",
+       "name": "bSOL / SOL",
+       "reserve_usd": 248947.0937,
+       "price_usd": 79.3327184013,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "7j4Bq7SkbKEDJ9LjoDVFLbjpDaDxQNZKs8x2CvgcZRAY",
+       "name": "bSOL / USDC 0.25%",
+       "reserve_usd": 12028.0933,
+       "price_usd": 78.8745956198,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 12,
+    "symbol": "PSOL",
+    "mint": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+    "nominal_usd": 2950185.77,
+    "amount": 44990.635945066,
+    "price_usd": 65.5733289913,
+    "sold_tokens": 6781.2806151036275,
+    "sold_nominal_usd": 444671.1447565154,
+    "proceeds_usd": 172820.97068879628,
+    "residual_nominal_usd": 2505514.6252434845,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 49514.601689461415,
+    "standalone_usd": 222335.5723782577,
+    "input": {
+     "symbol": "PSOL",
+     "mint": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+     "amount": 44990.635945066,
+     "price_usd": 65.5733289913,
+     "nominal_usd": 2950185.77,
+     "realizable_usd": 385706.06,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "3XLkRVg69AgwKAbnSjJpm3PB4QgVeXFEjiXfw5shWMBT",
+       "name": "PSOL / SOL",
+       "reserve_usd": 883042.0737,
+       "price_usd": 65.9494215114,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "7PQk1UditCxh5VC5fHQGgw67bmeuqknUF49MV2U5t23Z",
+       "name": "PSOL / SOL",
+       "reserve_usd": 4029.117,
+       "price_usd": 63.3741689245,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "9sVQudtbw5vBVYgEhzrwdYnPXZFX6ZiprCi8eYjvwtM6",
+       "name": "PSOL / USDC",
+       "reserve_usd": 26.4068,
+       "price_usd": 65.7870746534,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 13,
+    "symbol": "JSOL",
+    "mint": "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn",
+    "nominal_usd": 2554291.56,
+    "amount": 31134.084381675,
+    "price_usd": 82.0416470822,
+    "sold_tokens": 382.94488913170926,
+    "sold_nominal_usd": 31417.429446075897,
+    "proceeds_usd": 15708.714723037949,
+    "residual_nominal_usd": 2522874.130553924,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 15708.714723037949,
+    "input": {
+     "symbol": "JSOL",
+     "mint": "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn",
+     "amount": 31134.084381675,
+     "price_usd": 82.0416470822,
+     "nominal_usd": 2554291.56,
+     "realizable_usd": 30835.62,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "GSbrZ9yiosQ3AjSL2e2imVi5XwesWrbKHJa4ueYqy1ar",
+       "name": "JSOL / SOL",
+       "reserve_usd": 59361.1981,
+       "price_usd": 82.8631497026,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "7e8GrkwsRm5sS5UaKobLJUNu9esmrzg37dqX6aQyuver",
+       "name": "JSOL / USDC",
+       "reserve_usd": 2928.9076,
+       "price_usd": 82.38111615,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "EXGiDU6yqQVBWesCCvKf4NzzAkE4EaRmuCLeU9zkLy7e",
+       "name": "JSOL / USDC",
+       "reserve_usd": 129.6585,
+       "price_usd": 82.3499240204,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 14,
+    "symbol": "USDT",
+    "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+    "nominal_usd": 1861231.08,
+    "amount": 1863413.802316,
+    "price_usd": 0.9988286448,
+    "sold_tokens": 0.0,
+    "sold_nominal_usd": 0.0,
+    "proceeds_usd": 0.0,
+    "residual_nominal_usd": 1861231.08,
+    "payout": null,
+    "basis": "no usable pool",
+    "stopped": "no pool paying dollars",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 0.0,
+    "input": {
+     "symbol": "USDT",
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "amount": 1863413.802316,
+     "price_usd": 0.9988286448,
+     "nominal_usd": 1861231.08,
+     "realizable_usd": 1818721.47,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "DwqgAMW8pBuqfuP9pTqh9CgQFo4xkDhbsUMmJez2Y92E",
+       "name": "D\u039fGE / USDT",
+       "reserve_usd": 69745380.3643,
+       "price_usd": 1.0021642841386151,
+       "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      },
+      {
+       "address": "4jB6gtBFRH6hXwktStzeoa8WVSUPdZZy2GFoPX6Gn49u",
+       "name": "\ua4d3\u039fGE / USDT",
+       "reserve_usd": 54993859.5934,
+       "price_usd": 0.9988350072661771,
+       "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      },
+      {
+       "address": "TJUB4LVTubCpHhccmWZ44vWvchKYYt134mYrwGDgfoW",
+       "name": "DOGE / USDT",
+       "reserve_usd": 46120904.2181,
+       "price_usd": 0.9989274817189746,
+       "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      }
+     ]
+    }
+   },
+   {
+    "order": 15,
+    "symbol": "WETH",
+    "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+    "nominal_usd": 1393937.54,
+    "amount": 1013.5006084199999,
+    "price_usd": 1375.369221465,
+    "sold_tokens": 1013.5006084199999,
+    "sold_nominal_usd": 1393937.542756919,
+    "proceeds_usd": 529073.4834902685,
+    "residual_nominal_usd": 0.0,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 238446.39645564416,
+    "standalone_usd": 767519.8799459126,
+    "input": {
+     "symbol": "WETH",
+     "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+     "amount": 1013.5006084199999,
+     "price_usd": 1375.369221465,
+     "nominal_usd": 1393937.54,
+     "realizable_usd": 767519.88,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+       "name": "WETH / SOL",
+       "reserve_usd": 3134730.8094,
+       "price_usd": 1374.8153356645,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "4yrHms7ekgTBgJg77zJ33TsWrraqHsCXDtuSZqUsuGHb",
+       "name": "WETH / SOL",
+       "reserve_usd": 169653.925,
+       "price_usd": 1374.1293067185,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "AU971DrPyhhrpRnmEBp5pDTWL2ny7nofb5vYBjDJkR2E",
+       "name": "WETH / USDC",
+       "reserve_usd": 126070.7844,
+       "price_usd": 1373.4479243275,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 16,
+    "symbol": "JLP",
+    "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+    "nominal_usd": 1294436.6,
+    "amount": 400342.458691,
+    "price_usd": 3.2333232918,
+    "sold_tokens": 189555.84417176913,
+    "sold_nominal_usd": 612895.3260573924,
+    "proceeds_usd": 186182.69899501657,
+    "residual_nominal_usd": 681541.2739426077,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 120264.96403367963,
+    "standalone_usd": 306447.6630286962,
+    "input": {
+     "symbol": "JLP",
+     "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+     "amount": 400342.458691,
+     "price_usd": 3.2333232918,
+     "nominal_usd": 1294436.6,
+     "realizable_usd": 416066.2,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "6a3m2EgFFKfsFuQtP4LJJXPcAe3TQYXNyHUjjZpUxYgd",
+       "name": "JLP / SOL",
+       "reserve_usd": 520812.9579,
+       "price_usd": 3.2426377051,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "6NUiVmsNjsi4AfsMsEiaezsaV9N4N1ZrD4jEnuWNRvyb",
+       "name": "JLP / USDC",
+       "reserve_usd": 410295.2442,
+       "price_usd": 3.2403029423,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "8e8EiakqpXzeJoZ1h5ZrTSN6SsXXukP2JN2E9N6cFwKm",
+       "name": "JLP / SOL",
+       "reserve_usd": 295643.8464,
+       "price_usd": 3.237064176,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 17,
+    "symbol": "HYPER",
+    "mint": "7DAXKXCnQ5TbkGB39hAtDs6arMANmjEJKL8f51kGkhm4",
+    "nominal_usd": 965659.78,
+    "amount": 4050000000.0,
+    "price_usd": 0.0002384345146,
+    "sold_tokens": 4050000000.0,
+    "sold_nominal_usd": 965659.78413,
+    "proceeds_usd": 496948.05826358177,
+    "residual_nominal_usd": 0.0,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 437005.16344818793,
+    "standalone_usd": 933953.2217117697,
+    "input": {
+     "symbol": "HYPER",
+     "mint": "7DAXKXCnQ5TbkGB39hAtDs6arMANmjEJKL8f51kGkhm4",
+     "amount": 4050000000.0,
+     "price_usd": 0.0002384345146,
+     "nominal_usd": 965659.78,
+     "realizable_usd": 933953.22,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "85MbfBZmECa5iaUfCUZvowQzXgPbrpEbHoTCHjmdwxhV",
+       "name": "HYPER / SOL",
+       "reserve_usd": 62421967.108,
+       "price_usd": 0.0002384345146,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 18,
+    "symbol": "USDS",
+    "mint": "USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+    "nominal_usd": 604700.73,
+    "amount": 606134.824437,
+    "price_usd": 0.9976340345,
+    "sold_tokens": 364983.6952602628,
+    "sold_nominal_usd": 364120.1564292145,
+    "proceeds_usd": 182060.07821460726,
+    "residual_nominal_usd": 240580.57357078546,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 182060.07821460726,
+    "input": {
+     "symbol": "USDS",
+     "mint": "USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+     "amount": 606134.824437,
+     "price_usd": 0.9976340345,
+     "nominal_usd": 604700.73,
+     "realizable_usd": 227436.13,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "AS5MV3ear4NZPMWXbCsEz3AdbCaXEnq4ChdaWsvLgkcM",
+       "name": "USDS / USDC",
+       "reserve_usd": 686334.6343,
+       "price_usd": 0.9976340345,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "AxqAWNZqozhTn2pkDPgpf5kc5DeBuhLKKNWnt3dLrxdi",
+       "name": "USDS / USDC",
+       "reserve_usd": 27015.5831,
+       "price_usd": 0.9967043129,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "DHXKB9fSff4LjubMFieKxaBrvNY6AzXVwaRLk5N2vs87",
+       "name": "USDS / USDC",
+       "reserve_usd": 17041.214,
+       "price_usd": 1.0018402805,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 19,
+    "symbol": "IPO",
+    "mint": "44VNSchCkj54iAFPsNMNoGdkD621L6v81N8qvGokvTNY",
+    "nominal_usd": 456474.66,
+    "amount": 4290000000.0,
+    "price_usd": 0.0001064043491,
+    "sold_tokens": 4290000000.0,
+    "sold_nominal_usd": 456474.657639,
+    "proceeds_usd": 3.23811480877466e-09,
+    "residual_nominal_usd": 0.0023609999916516244,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 377469.98923906,
+    "shared_pool": false,
+    "settlement_cost_usd": 3.475363734540211e-09,
+    "standalone_usd": 377469.9892390667,
+    "input": {
+     "symbol": "IPO",
+     "mint": "44VNSchCkj54iAFPsNMNoGdkD621L6v81N8qvGokvTNY",
+     "amount": 4290000000.0,
+     "price_usd": 0.0001064043491,
+     "nominal_usd": 456474.66,
+     "realizable_usd": 377469.99,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "F7Q2i9ME83LWgSCwcyq7pw7RsoFBYCX2Vr6sM5V47Chh",
+       "name": "IPO / SOL",
+       "reserve_usd": 4425530.4127,
+       "price_usd": 0.0001064043491,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 20,
+    "symbol": "STKESOL",
+    "mint": "stke7uu3fXHsGqKVVjKnkmj65LRPVrqr4bLG2SJg7rh",
+    "nominal_usd": 336183.84,
+    "amount": 5474.083055762,
+    "price_usd": 61.4137271307,
+    "sold_tokens": 59.61432904927498,
+    "sold_nominal_usd": 3661.138137311936,
+    "proceeds_usd": 2.104774625703573e-08,
+    "residual_nominal_usd": 332522.7018626881,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 1830.5690686123305,
+    "shared_pool": false,
+    "settlement_cost_usd": 2.2589864274512058e-08,
+    "standalone_usd": 1830.569068655968,
+    "input": {
+     "symbol": "STKESOL",
+     "mint": "stke7uu3fXHsGqKVVjKnkmj65LRPVrqr4bLG2SJg7rh",
+     "amount": 5474.083055762,
+     "price_usd": 61.4137271307,
+     "nominal_usd": 336183.84,
+     "realizable_usd": 3632.39,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "9ioPcpgwFCWiqeeY21Nt6VUtP7yr9LvfpiBi5Td6NqAK",
+       "name": "STKESOL / SOL",
+       "reserve_usd": 7344.3757,
+       "price_usd": 61.4137271307,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 21,
+    "symbol": "MAXI",
+    "mint": "3kT5t2SMd54c13XMU33m4VuEM72Cfd9wFWN8qJNnXNdU",
+    "nominal_usd": 211432.97,
+    "amount": 5000000000.0,
+    "price_usd": 4.228659463e-05,
+    "sold_tokens": 5000000000.0,
+    "sold_nominal_usd": 211432.97315,
+    "proceeds_usd": 8.095287021936498e-10,
+    "residual_nominal_usd": 0.0,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 209418.73814357465,
+    "shared_pool": false,
+    "settlement_cost_usd": 8.688409336350526e-10,
+    "standalone_usd": 209418.73814357634,
+    "input": {
+     "symbol": "MAXI",
+     "mint": "3kT5t2SMd54c13XMU33m4VuEM72Cfd9wFWN8qJNnXNdU",
+     "amount": 5000000000.0,
+     "price_usd": 4.228659463e-05,
+     "nominal_usd": 211432.97,
+     "realizable_usd": 209418.74,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "5pHGSanRJ127PHLTg8Evn95RsFatxgjQnFojm3saMAA",
+       "name": "MAXI / SOL",
+       "reserve_usd": 63981502.8784,
+       "price_usd": 4.228659463e-05,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 22,
+    "symbol": "EURC",
+    "mint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+    "nominal_usd": 90592.28,
+    "amount": 83964.187252,
+    "price_usd": 1.0789395287,
+    "sold_tokens": 83964.187252,
+    "sold_nominal_usd": 90592.28062135144,
+    "proceeds_usd": 5.666700915355702e-09,
+    "residual_nominal_usd": 0.0,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 64689.25465974611,
+    "shared_pool": false,
+    "settlement_cost_usd": 6.081886535445547e-09,
+    "standalone_usd": 64689.25465975786,
+    "input": {
+     "symbol": "EURC",
+     "mint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+     "amount": 83964.187252,
+     "price_usd": 1.0789395287,
+     "nominal_usd": 90592.28,
+     "realizable_usd": 64689.25,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "ArisQNcbjXPJD7RgPRvysatX3xcfHPTbcTkfD8kDoZ9i",
+       "name": "EURC / USDC",
+       "reserve_usd": 411448.9081,
+       "price_usd": 1.0806313867,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "FgH1dEvyRQoAqJjbUzzKVoM1HYdxTqPwjEF82kDH1kVe",
+       "name": "EURC / SOL",
+       "reserve_usd": 32795.6212,
+       "price_usd": 1.0770736297,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "AwaVyGAF3N6K4YRUJk55Ui1GquKhKdD6vTCmVvCzXpKf",
+       "name": "EURC / SOL",
+       "reserve_usd": 10115.2467,
+       "price_usd": 1.0817633033,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 23,
+    "symbol": "JUP",
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "nominal_usd": 54311.5,
+    "amount": 280576.864304,
+    "price_usd": 0.1935708513,
+    "sold_tokens": 280576.864304,
+    "sold_nominal_usd": 54311.502478409864,
+    "proceeds_usd": 0.0,
+    "residual_nominal_usd": 0.0,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 51299.37853877988,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 51299.37853877988,
+    "input": {
+     "symbol": "JUP",
+     "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "amount": 280576.864304,
+     "price_usd": 0.1935708513,
+     "nominal_usd": 54311.5,
+     "realizable_usd": 51299.38,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+       "name": "JUP / SOL",
+       "reserve_usd": 1351870.7198,
+       "price_usd": 0.1935708513,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+       "name": "JUP / SOL",
+       "reserve_usd": 400280.1595,
+       "price_usd": 0.1938821334,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+       "name": "JUP / USDC",
+       "reserve_usd": 176049.4953,
+       "price_usd": 0.1941795779,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 24,
+    "symbol": "WBTC",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+    "nominal_usd": 49921.51,
+    "amount": 1.13901986,
+    "price_usd": 43828.4774478705,
+    "sold_tokens": 1.13901986,
+    "sold_nominal_usd": 49921.50624668662,
+    "proceeds_usd": 1.5381045341679636e-08,
+    "residual_nominal_usd": 0.00375331338000251,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 46359.231523350645,
+    "shared_pool": false,
+    "settlement_cost_usd": 1.6507977739066485e-08,
+    "standalone_usd": 46359.231523382536,
+    "input": {
+     "symbol": "WBTC",
+     "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+     "amount": 1.13901986,
+     "price_usd": 43828.4774478705,
+     "nominal_usd": 49921.51,
+     "realizable_usd": 46359.23,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+       "name": "WBTC / SOL",
+       "reserve_usd": 1178797.5551,
+       "price_usd": 43834.0157994749,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "3sehQcVywWcFJZ1ri3NmJ7MRkrXbViJMRNN5b6kz8Mqn",
+       "name": "WBTC / USDC",
+       "reserve_usd": 90437.7851,
+       "price_usd": 43835.387514778,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "4kdxjt8pKEW4qV4ji4HANixwswDJw3Egn8L4x2BEWQqT",
+       "name": "WBTC / SOL",
+       "reserve_usd": 80799.771,
+       "price_usd": 43830.6433233649,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 25,
+    "symbol": "CASH",
+    "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+    "nominal_usd": 23633.65,
+    "amount": 23556.502055999998,
+    "price_usd": 1.0032748467,
+    "sold_tokens": 23556.502055999998,
+    "sold_nominal_usd": 23633.64598902163,
+    "proceeds_usd": 1.295245923509849e-08,
+    "residual_nominal_usd": 0.004010978373116814,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 23105.425204128176,
+    "shared_pool": false,
+    "settlement_cost_usd": 1.3901454938161249e-08,
+    "standalone_usd": 23105.42520415503,
+    "input": {
+     "symbol": "CASH",
+     "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+     "amount": 23556.502055999998,
+     "price_usd": 1.0032748467,
+     "nominal_usd": 23633.65,
+     "realizable_usd": 23105.43,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "3wijQvPKm6jHQrAkfPpok5o8WjCWPm1DGG17NmeW8q1w",
+       "name": "CASH / USDC",
+       "reserve_usd": 2661170.2204,
+       "price_usd": 1.001030803,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "4FXYufEqW2iFMLdfq5Z6PyvKHXrXT5nsNfWN92hTAbuw",
+       "name": "CASH / SOL",
+       "reserve_usd": 21786.3771,
+       "price_usd": 1.0021568916,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "FmXTEwVEy8cjoApSeBfbVgqtp8ysZ5GWoKhcbWjTNXBi",
+       "name": "CASH / SOL",
+       "reserve_usd": 670.6573,
+       "price_usd": 1.0012925209,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 26,
+    "symbol": "FDUSD",
+    "mint": "9zNQRsGLjNKwCUU5Gq5LR8beUCPzQMVMqKAi3SSZh54u",
+    "nominal_usd": 17897.2,
+    "amount": 17946.912796,
+    "price_usd": 0.997230061,
+    "sold_tokens": 8724.269817356426,
+    "sold_nominal_usd": 8700.104122142808,
+    "proceeds_usd": 4350.052061071404,
+    "residual_nominal_usd": 9197.095877857193,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 4350.052061071404,
+    "input": {
+     "symbol": "FDUSD",
+     "mint": "9zNQRsGLjNKwCUU5Gq5LR8beUCPzQMVMqKAi3SSZh54u",
+     "amount": 17946.912796,
+     "price_usd": 0.997230061,
+     "nominal_usd": 17897.2,
+     "realizable_usd": 5855.74,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "JCFBoXNyFu9eLaskXm11qxSdx6x7i3LK8pETJE2LRGt2",
+       "name": "FDUSD / USDC",
+       "reserve_usd": 14129.7573,
+       "price_usd": 1.0003860039,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "68soqftZg4HL1Dcis5hMgkLKU9qyC8qbn5JzLhrxhgi9",
+       "name": "FDUSD / USDT",
+       "reserve_usd": 2753.3136,
+       "price_usd": 0.997230061,
+       "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      },
+      {
+       "address": "4th1WFhr5bP4j2aVTmvzNtutVt2kc91TVfTF1zEvGjHY",
+       "name": "FDUSD / USDC",
+       "reserve_usd": 529.9266,
+       "price_usd": 0.9876543106,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 27,
+    "symbol": "UXD",
+    "mint": "7kbnvuGBxxj8AG9qp8Scn56muWGaRaFqxg1FsRp3PaFT",
+    "nominal_usd": 15423.41,
+    "amount": 15385.985838,
+    "price_usd": 1.0024324081,
+    "sold_tokens": 15385.985838,
+    "sold_nominal_usd": 15423.410834578837,
+    "proceeds_usd": 8922.86402356079,
+    "residual_nominal_usd": 0.0,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 8922.86402356079,
+    "input": {
+     "symbol": "UXD",
+     "mint": "7kbnvuGBxxj8AG9qp8Scn56muWGaRaFqxg1FsRp3PaFT",
+     "amount": 15385.985838,
+     "price_usd": 1.0024324081,
+     "nominal_usd": 15423.41,
+     "realizable_usd": 8922.86,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "4xqyRGWMRkfVo7GH74aryKjSLcpQiVHGAZY4u1n6wAbZ",
+       "name": "UXD / USDC",
+       "reserve_usd": 42312.9696,
+       "price_usd": 1.0025719836,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "GLNvG5Ly4cK512oQeJqnwLftwfoPZ4skyDwZWzxorYQ9",
+       "name": "UXD / USDC",
+       "reserve_usd": 176.8259,
+       "price_usd": 0.9997010804,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "39Tx61Za1sQ7tCGvqhuPPUV2m7s5u1rPpKGmfiLiCNCW",
+       "name": "UXD / USDT",
+       "reserve_usd": 19.7295,
+       "price_usd": 1.001173672,
+       "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      }
+     ]
+    }
+   },
+   {
+    "order": 28,
+    "symbol": "USD1",
+    "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+    "nominal_usd": 12087.28,
+    "amount": 12043.665265,
+    "price_usd": 1.0036216416,
+    "sold_tokens": 12043.665265,
+    "sold_nominal_usd": 12087.283104140197,
+    "proceeds_usd": 11946.812552998357,
+    "residual_nominal_usd": 0.0,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 11946.812552998357,
+    "input": {
+     "symbol": "USD1",
+     "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+     "amount": 12043.665265,
+     "price_usd": 1.0036216416,
+     "nominal_usd": 12087.28,
+     "realizable_usd": 11946.81,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "BCDdHonby65iduz3Ev3c9v5XjNkzyu5e56KRFHpBM4T9",
+       "name": "USD1 / USDC",
+       "reserve_usd": 9885414.3218,
+       "price_usd": 0.9971152243,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "AQAGYQsdU853WAKhXM79CgNdoyhrRwXvYHX6qrDyC1FS",
+       "name": "USD1 / SOL",
+       "reserve_usd": 3420023.5622,
+       "price_usd": 0.9941687467,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "HrWp3QR3hNeVy6tEZtcpsjwEiGgKJuL1NDP84EaaU2Nh",
+       "name": "USD1 / USDC",
+       "reserve_usd": 203731.9235,
+       "price_usd": 1.0010754936,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 29,
+    "symbol": "JTO",
+    "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+    "nominal_usd": 11564.86,
+    "amount": 73903.108107045,
+    "price_usd": 0.1564867374,
+    "sold_tokens": 73903.108107045,
+    "sold_nominal_usd": 11564.856271390961,
+    "proceeds_usd": 8.90481572413013e-09,
+    "residual_nominal_usd": 0.0037286090391717153,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 9889.262886781942,
+    "shared_pool": false,
+    "settlement_cost_usd": 9.557250269985857e-09,
+    "standalone_usd": 9889.262886800405,
+    "input": {
+     "symbol": "JTO",
+     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "amount": 73903.108107045,
+     "price_usd": 0.1564867374,
+     "nominal_usd": 11564.86,
+     "realizable_usd": 9889.26,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "2UhFnySoJi6c89aydGAGS7ZRemo2dbkFRhvSJqDX4gHJ",
+       "name": "JTO / SOL",
+       "reserve_usd": 108286.8826,
+       "price_usd": 0.1575776548,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "93MjUKNKxazKmgS3GBX2Gj2BttEjJUyi7NYeyDHdHSc2",
+       "name": "JTO / USDC",
+       "reserve_usd": 13950.2989,
+       "price_usd": 0.1573262403,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "JVoPtWWDsRcLvQosu5fWc2CaNF6jEtJzbxdPtcEuvZo",
+       "name": "JTO / SOL 1%",
+       "reserve_usd": 11884.7044,
+       "price_usd": 0.156228753,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 30,
+    "symbol": "bbSOL",
+    "mint": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+    "nominal_usd": 4258.77,
+    "amount": 60.797125512,
+    "price_usd": 70.0487986369,
+    "sold_tokens": 60.797125512,
+    "sold_nominal_usd": 4258.765602692424,
+    "proceeds_usd": 5.6667009153555015e-09,
+    "residual_nominal_usd": 0.004397307576255116,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 4222.732311997151,
+    "shared_pool": false,
+    "settlement_cost_usd": 6.081886535445543e-09,
+    "standalone_usd": 4222.7323120088995,
+    "input": {
+     "symbol": "bbSOL",
+     "mint": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+     "amount": 60.797125512,
+     "price_usd": 70.0487986369,
+     "nominal_usd": 4258.77,
+     "realizable_usd": 4222.73,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "87pbGHxigtjdMovzkAAFEe8XFVTETjDomoEFfpSFd2yD",
+       "name": "bbSOL / SOL",
+       "reserve_usd": 1541873.927,
+       "price_usd": 70.0487986369,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 31,
+    "symbol": "USDH",
+    "mint": "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX",
+    "nominal_usd": 3509.86,
+    "amount": 3527.509651,
+    "price_usd": 0.9949952183,
+    "sold_tokens": 3069.2391038133906,
+    "sold_nominal_usd": 3053.878232113701,
+    "proceeds_usd": 1526.9391160568505,
+    "residual_nominal_usd": 455.98176788629917,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": "paid under 50% of screen price",
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 1526.9391160568505,
+    "input": {
+     "symbol": "USDH",
+     "mint": "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX",
+     "amount": 3527.509651,
+     "price_usd": 0.9949952183,
+     "nominal_usd": 3509.86,
+     "realizable_usd": 1633.44,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "AiZa55wSymdzwU9VDoWBrjizFjHdzDJFRNks2enP35sw",
+       "name": "USDH / SOL",
+       "reserve_usd": 2507.2379,
+       "price_usd": 0.9923721189,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "3mZwVQFFngA4PugyLNEgN4b31QHGpX8z1rdBDKK1nW9f",
+       "name": "USDH / USDC",
+       "reserve_usd": 2093.5087,
+       "price_usd": 0.996956251,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "963Do8Jw6aKaRB7YLorAGrqAJqhWqVGAStkewfne1SX5",
+       "name": "USDH / USDT",
+       "reserve_usd": 1530.2061,
+       "price_usd": 0.993542681,
+       "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      }
+     ]
+    }
+   },
+   {
+    "order": 32,
+    "symbol": "tBTC",
+    "mint": "6DNSN2BJsaPFdFFc1zP37kkeNe4Usc1Sqkzr9C9vPWcU",
+    "nominal_usd": 1186.83,
+    "amount": 0.0272071,
+    "price_usd": 43622.0555235657,
+    "sold_tokens": 0.0272071,
+    "sold_nominal_usd": 1186.8296268352044,
+    "proceeds_usd": 1164.863802607004,
+    "residual_nominal_usd": 0.00037316479551918746,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 1164.863802607004,
+    "input": {
+     "symbol": "tBTC",
+     "mint": "6DNSN2BJsaPFdFFc1zP37kkeNe4Usc1Sqkzr9C9vPWcU",
+     "amount": 0.0272071,
+     "price_usd": 43622.0555235657,
+     "nominal_usd": 1186.83,
+     "realizable_usd": 1164.86,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "EpxDiydzsgryHuPr8bcYPcC6zMA1Hg3wPeE7GSjt7kE6",
+       "name": "tBTC / USDC",
+       "reserve_usd": 142256.0734,
+       "price_usd": 43622.0555235657,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "4sxoqoWAkBc1443t65746K9yoKLkLocbinNeQCLak6tX",
+       "name": "tBTC / SOL",
+       "reserve_usd": 5694.2957,
+       "price_usd": 43829.2141213186,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 33,
+    "symbol": "BLZE",
+    "mint": "BLZEEuZUBVqFhj8adcCFPJvPVCiCyVmh3hkJMrU8KuJA",
+    "nominal_usd": 273.28,
+    "amount": 3162754.818377003,
+    "price_usd": 8.640623172e-05,
+    "sold_tokens": 3162754.818377003,
+    "sold_nominal_usd": 273.28172571022986,
+    "proceeds_usd": 256.85330303696384,
+    "residual_nominal_usd": 0.0,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 256.85330303696384,
+    "input": {
+     "symbol": "BLZE",
+     "mint": "BLZEEuZUBVqFhj8adcCFPJvPVCiCyVmh3hkJMrU8KuJA",
+     "amount": 3162754.818377003,
+     "price_usd": 8.640623172e-05,
+     "nominal_usd": 273.28,
+     "realizable_usd": 256.85,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "8eoPffvvhYosGwbpa11UnQxBisCe6dD2HeLiJWUJb5x4",
+       "name": "BLZE / USDC",
+       "reserve_usd": 5111.3837,
+       "price_usd": 8.694404523e-05,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "9XzJpnEti2v4kSf1nGCC4gyysj5wumAve1Fza3sx5eei",
+       "name": "BLZE / USDC",
+       "reserve_usd": 2256.6475,
+       "price_usd": 8.660699764e-05,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "HGSV83KF86XPtwEY47owTWzFjtmqx6534VacUTX8bL74",
+       "name": "BLZE / USDC 1%",
+       "reserve_usd": 986.88,
+       "price_usd": 8.6422159e-05,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+     ]
+    }
+   },
+   {
+    "order": 34,
+    "symbol": "SOL",
+    "mint": "So11111111111111111111111111111111111111112",
+    "nominal_usd": 88.17,
+    "amount": 1.482568367,
+    "price_usd": 59.4732110766,
+    "sold_tokens": 1.482568367,
+    "sold_nominal_usd": 88.17310142608117,
+    "proceeds_usd": 1.2142930532904559e-08,
+    "residual_nominal_usd": 0.0,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 84.32227523057078,
+    "shared_pool": false,
+    "settlement_cost_usd": 1.3032614004526163e-08,
+    "standalone_usd": 84.32227525574632,
+    "input": {
+     "symbol": "SOL",
+     "mint": "So11111111111111111111111111111111111111112",
+     "amount": 1.482568367,
+     "price_usd": 59.4732110766,
+     "nominal_usd": 88.17,
+     "realizable_usd": 84.32,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "9wMeqFAU2S3ac9qkzgfiVcw2T6d8NsEhpwQWkpwmqh9b",
+       "name": "XRP / SOL",
+       "reserve_usd": 656265861.2126,
+       "price_usd": 57.0469645205212,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "3KXuv91j2EcrgvG4QZAEHeWMGMcJZMLG5tvuqucyS1mh",
+       "name": "INFINITE / SOL",
+       "reserve_usd": 143553549.1806,
+       "price_usd": 56.0439461520612,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "DXMg8yu8tWjmRLzCsSJZLnLyunLXwH1tVWAGz6Vki4Yv",
+       "name": "Blepp / SOL",
+       "reserve_usd": 124101086.6995,
+       "price_usd": 56.483520356997275,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 35,
+    "symbol": "GRND",
+    "mint": "GRNDYDpqwpCm6jVxpbh4xT5AM4r3p391qYsKTHqgaET2",
+    "nominal_usd": 24.85,
+    "amount": 1.645266,
+    "price_usd": 15.1011423499,
+    "sold_tokens": 1.645266,
+    "sold_nominal_usd": 24.845396069450572,
+    "proceeds_usd": 1.1333401830710811e-08,
+    "residual_nominal_usd": 0.004603930549428981,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 24.740980298328868,
+    "shared_pool": false,
+    "settlement_cost_usd": 1.2163773070891084e-08,
+    "standalone_usd": 24.740980321826044,
+    "input": {
+     "symbol": "GRND",
+     "mint": "GRNDYDpqwpCm6jVxpbh4xT5AM4r3p391qYsKTHqgaET2",
+     "amount": 1.645266,
+     "price_usd": 15.1011423499,
+     "nominal_usd": 24.85,
+     "realizable_usd": 24.74,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "4biQrAVeb65DeoANENdcqvRDMp8QZ8qhHoazLj4t6Uxb",
+       "name": "GRND / USDC",
+       "reserve_usd": 19418.0027,
+       "price_usd": 15.1011423499,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "7u6RmnxZ1xjagNt2PJ2yJQViCajtc4CAUGUR2zwwcNJy",
+       "name": "GRND / SOL",
+       "reserve_usd": 5340.7106,
+       "price_usd": 15.1403514675,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "5rt8xuz2wAEJbC4E65wGKDrK67VMMZjWP29ABf29fFqs",
+       "name": "GRND / SOL",
+       "reserve_usd": 1155.624,
+       "price_usd": 15.1106964336,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 36,
+    "symbol": "Bonk",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "nominal_usd": 14.66,
+    "amount": 8328147.7738,
+    "price_usd": 1.76074003e-06,
+    "sold_tokens": 8328147.7738,
+    "sold_nominal_usd": 14.663703161085046,
+    "proceeds_usd": 8.904815724129848e-09,
+    "residual_nominal_usd": 0.0,
+    "payout": "sol",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 14.607460701788384,
+    "shared_pool": false,
+    "settlement_cost_usd": 9.557250269985849e-09,
+    "standalone_usd": 14.60746072025045,
+    "input": {
+     "symbol": "Bonk",
+     "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "amount": 8328147.7738,
+     "price_usd": 1.76074003e-06,
+     "nominal_usd": 14.66,
+     "realizable_usd": 14.61,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+       "name": "Bonk / SOL",
+       "reserve_usd": 174919.7636,
+       "price_usd": 1.759558408e-06,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      },
+      {
+       "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+       "name": "Bonk / USDC",
+       "reserve_usd": 173877.485,
+       "price_usd": 1.757343328e-06,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+       "name": "Bonk / SOL",
+       "reserve_usd": 77549.2809,
+       "price_usd": 1.748841732e-06,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   },
+   {
+    "order": 37,
+    "symbol": "DOOD",
+    "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+    "nominal_usd": 10.01,
+    "amount": 9848.0,
+    "price_usd": 0.001015996311,
+    "sold_tokens": 9848.0,
+    "sold_nominal_usd": 10.005531670727999,
+    "proceeds_usd": 10.005531670727999,
+    "residual_nominal_usd": 0.004468329272000915,
+    "payout": "usdc",
+    "basis": "pool model",
+    "stopped": null,
+    "unconverted_usd": 0.0,
+    "shared_pool": false,
+    "settlement_cost_usd": 0.0,
+    "standalone_usd": 10.02674463870746,
+    "input": {
+     "symbol": "DOOD",
+     "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+     "amount": 9848.0,
+     "price_usd": 0.001015996311,
+     "nominal_usd": 10.01,
+     "realizable_usd": 10.01,
+     "sellable_pct": 100.0,
+     "method": "pool-model",
+     "pools": [
+      {
+       "address": "5KXE8RMF7iW9Ptn665AHfzsMFjYb4LV2Ta8eZEtsTwWC",
+       "name": "DOOD / USDC",
+       "reserve_usd": 422035.7168,
+       "price_usd": 0.001015951606,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "5wRj5DPdM6Jd84B7reRwUMmerEk4T2PFsZDJQ5boYsic",
+       "name": "DOOD / USDC",
+       "reserve_usd": 116151.8979,
+       "price_usd": 0.001021390333,
+       "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+       "address": "G756EBoowvTzgstJwZj7Z4W35doavq8FcYpRNVjvk9DK",
+       "name": "DOOD / SOL",
+       "reserve_usd": 1586.2867,
+       "price_usd": 0.001004028935,
+       "quote_mint": "So11111111111111111111111111111111111111112"
+      }
+     ]
+    }
+   }
+  ],
+  "method": "Positions are sold in one pass, largest screen value first, at the published live quote where one exists and on the pool curve otherwise. Pools are shared: a sale leaves less depth for the next one. A position stops selling when the sale pays less than 50% of its screen price, and what is left is reported as residual inventory. Proceeds paid in SOL are pushed through one shared SOL/USDC pool, because that is the market they all have to clear.",
+  "as_of": "2026-12-06T02:58:47Z",
+  "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
+  "build": {
+   "version": "0.7.0",
+   "id": "0.7.0-2026-12-06-sequence"
+  }
+ },
+ "note": "Estimates only: real fills depend on routing, fees and MEV."
+}

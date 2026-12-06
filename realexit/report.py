@@ -12,6 +12,7 @@ from .exit_model import (POOL_PRICE_TOLERANCE, counts_as_usd, ladder, realise, r
                          verdict)
 from .coingecko import pool_age_days
 from .http import HttpError, url_with_query
+from .simulate import build_simulation, settlement_needed
 
 log = logging.getLogger(__name__)
 
@@ -277,6 +278,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         return best
 
     rows = []
+    row_pools = {}
     for item in deep + pooled:
         mint = item["mint"]
         pools, risk, deep_check = analysed.get(mint, ([], {}, True))
@@ -305,6 +307,8 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         if price_disagreement:
             legs = _blank_legs(item["amount"])
             pool_result = {"out_usd": 0.0, "routes": [], "impact_pct": None, "unsold_tokens": 0.0}
+            model_pools = []
+            best_any = None
         else:
             model_pools = [] if too_shallow else pools
             legs = ladder(item["amount"], price, model_pools,
@@ -323,6 +327,11 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                 if repeat and repeat.get("out_usd"):
                     best_any = dict(best_any, out_usd=min(best_any["out_usd"], _round(repeat["out_usd"])),
                                     confirmed=True)
+                else:
+                    # The second quote did not come back. The value stays (it is
+                    # a real quote, from a minute ago) but it is labelled as a
+                    # single sample instead of passing for a confirmed one.
+                    best_any = dict(best_any, confirmed=False)
             if best_any:
                 # Every published value comes from the confirmed sale. A rung whose
                 # own single-sample quote came back above it is capped (that sample
@@ -350,6 +359,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                 leg["out_usd"] = _round(leg["out_usd"])
                 leg["haircut_pct"] = _round(leg["haircut_pct"], 1)
             pool_result = realise(item["amount"], model_pools)
+        row_pools[mint] = model_pools
         top_quote = quote_sizes.get(100)
         real = legs[-1]["out_usd"]
         method = legs[-1]["method"]
@@ -432,6 +442,10 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             reasons_list.append({"code": "pools_too_shallow",
                                  "text": f"The pools it can use hold only ${pool_depth:,.0f} against a "
                                          f"${nominal or 0:,.0f} position, so no pool-depth estimate is published."})
+        if best_any and best_any.get("confirmed") is False:
+            reasons_list.append({"code": "single_sample",
+                                 "text": "The winning sale was quoted again and the route did not answer, so "
+                                         "this value is one sample, not a confirmed one."})
         rows.append({
             "mint": mint, "symbol": (market.get(mint) or {}).get("symbol") or ("SOL" if mint == SOL_MINT else "UNKNOWN"),
             "name": (market.get(mint) or {}).get("name") or ("Solana" if mint == SOL_MINT else "Unknown token"),
@@ -455,6 +469,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             "pool_depth_usd": _round(pool_depth) if pools else None,
             "best_size_pct": floored_by if route_limited else None,
             "quote_available": bool(top_quote),
+            "confirmed": (best_any.get("confirmed") if best_any else None),
             "router": ({"out_usd": _round(top_quote["out_usd"]), "impact_pct": _round(top_quote.get("impact_pct"), 3),
                         "route": top_quote.get("route")} if top_quote else None),
             "pool_model": {"out_usd": _round(pool_result["out_usd"]) if pools and not too_shallow else None,
@@ -468,6 +483,38 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             "risk": {key: risk.get(key) for key in ("mint_authority", "freeze_authority", "top10_pct", "holders", "honeypot")},
             "ladder": legs,
         })
+
+    # The row values answer "what would this position get on its own". A wallet
+    # is not sold that way, so the covered book is sold once, in order, against
+    # shared pool state: the sequence is what the portfolio actually pays, and
+    # the difference is the liquidity the independent quotes would have claimed
+    # twice. It is a pure function of the rows below, so it can be replayed.
+    simulation_inputs = [{"symbol": row["symbol"], "mint": row["mint"], "amount": row["amount"],
+                          "price_usd": row["price_usd"], "nominal_usd": row["nominal_usd"],
+                          "realizable_usd": row["realizable_usd"], "sellable_pct": row["sellable_pct"],
+                          "method": row["method"], "pools": row_pools.get(row["mint"], [])}
+                         for row in rows if row["realizable_usd"] is not None]
+    sol_pools = []
+    if settlement_needed(simulation_inputs):
+        try:
+            sol_pools = deps.coingecko.pools(SOL_MINT) or []
+        except Exception:
+            sol_pools = []
+    simulation = build_simulation(simulation_inputs, sol_pools=sol_pools)
+    simulation["as_of"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    simulation["wallet"] = wallet
+    simulation["build"] = {"version": VERSION, "id": BUILD_ID}
+    by_mint = {step["mint"]: step for step in simulation["steps"]}
+    for row in rows:
+        step = by_mint.get(row["mint"])
+        if step is None:
+            continue
+        row["simulation"] = {"order": step["order"], "proceeds_usd": _round(step["proceeds_usd"]),
+                             "sold_nominal_usd": _round(step["sold_nominal_usd"]),
+                             "residual_nominal_usd": _round(step["residual_nominal_usd"]),
+                             "basis": step["basis"], "stopped": step["stopped"],
+                             "settlement_cost_usd": (None if step["settlement_cost_usd"] is None
+                                                     else _round(step["settlement_cost_usd"]))}
 
     # Matched coverage: a position contributes to both sides of the headline or
     # to neither. Everything else is counted and disclosed as unknown.
@@ -490,11 +537,19 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
     sold_nominal = sum((row["nominal_usd"] or 0) * (row["sellable_pct"] or 0) / 100 for row in estimated)
     unsold_nominal = max(0.0, nominal_total - sold_nominal)
     impact = max(0.0, sold_nominal - real_total)
+    portfolio_total = float(simulation["proceeds_usd"])
+    portfolio_gap = max(0.0, real_total - portfolio_total)
+    method_gap = max(0.0, real_total - float(simulation["independent_usd"]))
+    sequencing_cost = float(simulation["sequencing_cost_usd"])
     if nominal_total > 0:
         sentence = (f"Your wallet shows ${nominal_total:,.0f} across the holdings we could estimate. "
                     f"Today, buyers' best quotes would pay about ${real_total:,.0f} for ${sold_nominal:,.0f} of it — "
                     f"${impact:,.0f} of that screen value goes to price impact — and the other ${unsold_nominal:,.0f} "
-                    f"belongs to tokens no quote would buy at any size we tried, so they stay in the wallet.")
+                    f"is screen value that no quote we could get would pay for at any of the sizes we tried, so those "
+                    f"tokens stay in the wallet. Sold all at once instead of one position at a time, the same book "
+                    f"returns ${portfolio_total:,.0f}, ${portfolio_gap:,.0f} less: ${method_gap:,.0f} because a position "
+                    f"priced on the pool curve is valued below its own quote, and ${sequencing_cost:,.0f} because the "
+                    f"sales share one SOL/USDC settlement market and each leaves less depth behind.")
         if excluded_count:
             sentence += (f" Another {excluded_count} position(s) worth ${excluded_nominal:,.0f} could not be estimated."
                          if excluded_nominal > 0 else f" Another {excluded_count} position(s) could not be priced.")
@@ -506,6 +561,12 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         "currency": {"code": "usd", "symbol": "$", "rate": 1.0},
         "headline": {"label": "Covered holdings",
                      "sellable_usd": _round(real_total),
+                     "portfolio_usd": _round(portfolio_total),
+                     "portfolio_gap_usd": _round(portfolio_gap),
+                     "portfolio_gap_pct": _round(portfolio_gap / real_total * 100, 1) if real_total else None,
+                     "method_gap_usd": _round(method_gap),
+                     "sequencing_cost_usd": _round(sequencing_cost),
+                     "quote_sum_usd": _round(real_total),
                      "sold_nominal_usd": _round(sum((row["nominal_usd"] or 0) * (row["sellable_pct"] or 0) / 100
                                                     for row in estimated)),
                      "unsold_nominal_usd": _round(sum(row["unsold_nominal_usd"] or 0 for row in estimated)),
@@ -525,6 +586,7 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
                           "unpriced_count": unpriced_total, "skipped": total_accounts - len(balances)},
         "incomplete": bool(unpriced_total or excluded_count or truncated),
         "rows": rows, "sources": ["CoinGecko onchain API", "Solana RPC"] + (["Jupiter"] if any(quotes.values()) else []),
+        "simulation": simulation,
         "note": "Estimates only: real fills depend on routing, fees and MEV.",
     }
     stats = deps.cache.stats()
