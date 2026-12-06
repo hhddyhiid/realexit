@@ -45,9 +45,9 @@ The verifier also re-runs the arithmetic and asserts that
 - the five largest positions of each wallet are **re-quoted against Jupiter
   outside the app**, for the exact sale the report priced, and the deltas are
   recorded in the evidence file (`requote`). In this run dSOL −0.0 %,
-  dfdvSOL +0.0 %, JupSOL +0.0 %, JitoSOL +0.0 %, and USDG −50.2 % (the fresh quote
-  is 2.0x the published value — the report's min-of-two landed on the conservative
-  side). A seven-figure row with no fresh quote at all is a failure.
+  dfdvSOL +0.0 %, JupSOL +0.0 %, JitoSOL +0.0 %, and USDG −50.4 % (USDG had no live route when
+  the report was built, so its row used the pool model; the fresh quote is 2.0x that
+  model value — conservative, and the method is printed on the row). A seven-figure row with no fresh quote at all is a failure.
 
 It exits non-zero on any inconsistency, so the same command can be run against any
 deployment (`--base`) as an acceptance check.
