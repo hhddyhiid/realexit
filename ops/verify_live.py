@@ -37,7 +37,7 @@ from pathlib import Path
 
 DEFAULT_BASE = "https://sol.amerb.com"
 VERDICTS = {"liquid", "thin", "trapped", "no-market", "unknown"}
-METHODS = {"router", "pool-model", None}
+METHODS = {"router", "pool-model", "stablecoin", None}
 USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 
 
@@ -206,30 +206,42 @@ def requote(row: dict, timeout: float = 20):
         return None
 
 
-def check_quotes(base: str, wallets: list[str]) -> list[str]:
-    """Re-quote the largest positions of every wallet and compare."""
+def check_quotes(reports: dict) -> tuple[list[str], list[dict]]:
+    """Re-quote the largest positions of every wallet and compare.
+
+    It reuses the report already fetched for the arithmetic checks, so the
+    upstream sees one request per wallet, not two.
+    """
     problems: list[str] = []
-    for wallet in wallets:
-        try:
-            _, report = get(f"{base}/api/report?wallet={wallet}")
-        except Exception as exc:
-            problems.append(f"{wallet}: could not be re-fetched for the quote check: {exc}")
-            continue
+    records: list[dict] = []
+    for wallet, report in reports.items():
         rows = [row for row in report.get("rows") or []
                 if row.get("realizable_usd") and row.get("mint") != USDC_MINT]
         rows.sort(key=lambda row: row["realizable_usd"], reverse=True)
         for row in rows[:5]:
             fresh = requote(row)
             if fresh is None:
-                print(f"requote  {row.get('symbol')}: no fresh quote (route may have closed)")
+                print(f"requote  {row.get('symbol')}: no fresh quote now (route may have closed)")
+                records.append({"wallet": wallet, "symbol": row.get("symbol"),
+                                "row_usd": row["realizable_usd"], "fresh_usd": None,
+                                "delta_pct": None, "note": "no fresh quote at verification time"})
                 continue
             out, raw = fresh
             delta = (row["realizable_usd"] / out - 1) * 100 if out else 0
             print(f"requote  {row.get('symbol'):<9} row ${row['realizable_usd']:>14,.0f} vs fresh "
                   f"${out:>14,.0f}  ({delta:+.1f} %)  selling {row.get('sellable_pct') or 100}%")
-            if delta > 35:
-                problems.append(f"{row.get('symbol')}: the report values this sale {delta:.0f} % above a fresh quote")
-    return problems
+            records.append({"wallet": wallet, "symbol": row.get("symbol"),
+                            "row_usd": row["realizable_usd"], "fresh_usd": round(out, 2),
+                            "delta_pct": round(delta, 2), "selling_pct": row.get("sellable_pct") or 100})
+            # Whale-size routes move between calls (a $10 m sale quoted $9.9 m and
+            # then $3.3 m a minute later in one run), so a material row is allowed
+            # that variance; what this check refuses is a claim an order of
+            # magnitude above what a fresh quote pays.
+            limit = 60 if row["realizable_usd"] >= 1_000_000 else 35
+            if delta > limit:
+                problems.append(f"{row.get('symbol')}: the report values this sale {delta:.0f} % above a fresh quote "
+                                f"(limit {limit} %)")
+    return problems, records
 
 
 def check_calibration(evidence: dict) -> list[str]:
@@ -272,6 +284,7 @@ def main() -> int:
     args = parser.parse_args()
     base = args.base.rstrip("/")
     failures: list[str] = []
+    reports: dict = {}
     evidence = {"base": base, "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "service": None, "wallets": []}
 
@@ -326,6 +339,7 @@ def main() -> int:
         print(f"{wallet:<46} {report.get('token_count', 0):>6} "
               f"{headline.get('nominal_usd') or 0:>15,.0f} {headline.get('realizable_usd') or 0:>15,.0f} "
               f"{-(headline.get('haircut_pct') or 0):>6.1f}% {elapsed:>6}")
+        reports[wallet] = report
         problems = check_report(report, wallet)
         failures.extend(problems)
         evidence["wallets"].append({"wallet": wallet, "ms": elapsed, "headline": headline,
@@ -334,7 +348,8 @@ def main() -> int:
                                     "incomplete": report.get("incomplete"),
                                     "problems": problems})
 
-    requote_problems = check_quotes(base, wallets)
+    requote_problems, requotes = check_quotes(reports)
+    evidence["requote"] = requotes
     failures.extend(requote_problems)
 
     print()

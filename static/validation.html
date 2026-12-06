@@ -104,7 +104,7 @@ function card(token,rows,summary){
     ${summary.quotes} live quote(s), ${failures} route failure(s), model declined on ${declined} size(s), ${nm} non-monotonic pair(s).</p>
     ${chart(rows)}
     <div class="legend"><span><i style="background:#9fb3a8"></i>screen value</span><span><i style="background:#176947"></i>live Jupiter quote</span><span><i style="background:#d79533"></i>pool model</span></div>
-    ${band?`<p class="sub" style="margin-top:12px">In the executable band (quote impact ≤ 5 %): model within <b>${band.max_abs_pct.toFixed(1)} %</b> of the live quote (median ${band.median_abs_pct.toFixed(1)} %, n = ${band.n}).</p>`:`<p class="sub" style="margin-top:12px">No quote for this token landed under 5 % impact, so no model bound is claimed.</p>`}
+    ${band?`<p class="sub" style="margin-top:12px">In the executable band (quote impact ≤ 5 %): model within <b>${band.max_abs_pct.toFixed(1)} %</b> of the live quote (median ${band.median_abs_pct.toFixed(1)} %, n = ${band.n}).</p>`:(summary.model_unavailable_rows>=rows.length?`<p class="sub" style="margin-top:12px">The model published no estimate for this token at any size — the pools it can use are too thin — so there is no model-versus-quote bound to report. The quotes below are still live.</p>`:`<p class="sub" style="margin-top:12px">No quote/comparison for this token landed under 5 % impact, so no model bound is claimed.</p>`)}
     ${table(rows)}`;
   return el2;
 }

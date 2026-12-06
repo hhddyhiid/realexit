@@ -19,7 +19,7 @@ below existed. Everything that runs today was written inside the window.
 | Verdicts | verdict only | verdict + plain-language `reasons[]` (`thin_pool`, `single_pool`, `young_pool`, `dead_market`, `non_usd_pool`, `price_disagreement`, `mint_authority`, …) |
 | UI | table with mint prefixes | hero with two numbers and a coverage sentence, per-token cards, haircut bar, verdict pill, reason line, expandable pool/safety/ladder detail, wallet connect, deep link, loading/empty/error states, mobile layout |
 | Tests | 5 math tests | 56 offline tests: math, exact split, pair and price hygiene, ladder floors, parsers, report assembly, coverage, route-limited and price-suspect flags, routes |
-| Validation | none | `ops/calibrate_big.py`: 53 sells of a real whale wallet measured twice (pool model vs live Jupiter quote), evidence JSON with pool snapshots and quote slots, an offline `--verify`, `docs/CALIBRATION-BIG.md`, and a `/validation` page that draws the result |
+| Validation | none | `ops/calibrate_big.py`: 67 sells of a real whale wallet measured twice (pool model vs live Jupiter quote), evidence JSON with pool snapshots and quote slots, an offline `--verify`, `docs/CALIBRATION-BIG.md`, and a `/validation` page that draws the result |
 | Ops | none | SQLite + memory cache, RPC rotation, retries, `/api/health` with build id, `ops/verify_live.py` (checks the report arithmetic **and** the published calibration), `ops/calibrate.py`, `ops/calibrate_big.py` |
 
 ## Tests

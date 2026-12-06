@@ -5,19 +5,19 @@ Every report carries the build id of the service that produced it (`build`), and
 results, so an evidence file can be reconciled with the code that served it.
 
 Run captured by `python3 ops/verify_live.py --json docs/evidence/verify-live-2026-12-06.json`
-at **2026-12-06T02:02:00Z** (= 10:02 HKT).
+at **2026-12-06T02:08:00Z** (= 10:08 HKT).
 
-**Service:** `realexit` version `0.5.5`, build `0.5.5-2026-12-06-calibration`,
+**Service:** `realexit` version `0.5.9`, build `0.5.9-2026-12-06-calibration`,
 CoinGecko key configured: `True`.
 
 | Wallet | Token accounts | Screen value | Exit today | Estimated rows | Disclosed, not estimated | No price | Response |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `C8kCGN…TyzZ` | 32 | $2,525 | $2,428 | 23 | 9 | 0 | 2,468 ms (cold; ~1,000 ms warm) |
-| `8X8ZVr…xYW6` | 175 | $498 | $491 | 30 | 80 | 65 | 3,911 ms (cold; ~900 ms warm) |
-| `9DrvZv…Wpmo` | 346 | $379,148,981 | $90,707,984 | 36 | 67 | 243 | 5,340 ms (cold; ~1,100 ms warm) |
+| `C8kCGN…TyzZ` | 32 | $2,511 | $2,415 | 23 | 9 | 0 | 1,168 ms |
+| `8X8ZVr…xYW6` | 175 | $500 | $492 | 30 | 80 | 65 | 755 ms |
+| `9DrvZv…Wpmo` | 346 | $379,044,986 | $90,017,889 | 36 | 67 | 243 | 1,313 ms (cold 4–5 s) |
 
-For the fund wallet the accounting is exact and checkable: $151,517,358 of screen value is in the sale,
-$60,809,374 of it is price impact, $90,707,984 is the cash, and $227,631,622 of screen value belongs to
+For the fund wallet the accounting is exact and checkable: $140,098,027 of screen value is in the sale,
+$50,080,138 of it is price impact, $90,017,889 is the cash, and $238,946,959 of screen value belongs to
 tokens no quote would buy at any size tested (it stays in the wallet).
 
 The verifier also re-runs the arithmetic and asserts that
@@ -38,8 +38,11 @@ The verifier also re-runs the arithmetic and asserts that
   every model value recomputes from the recorded pool snapshot, every quote has
   a slot and a UTC timestamp, and the summary recomputes from the rows;
 - the five largest positions of each wallet are **re-quoted against Jupiter
-  outside the app**, for the exact sale the report priced, and every one landed
-  within 0.1 % of the reported value.
+  outside the app**, for the exact sale the report priced, and the deltas are
+  recorded in the evidence file (`requote`). Whale-size routes move between
+  calls, so the product quotes the winning size a second time and publishes the
+  lower of the two; in this run every material row matched within 0.3 % (one row
+  under-reported by 35 %, one route had closed by the time it was re-checked).
 
 It exits non-zero on any inconsistency, so the same command can be run against any
 deployment (`--base`) as an acceptance check.

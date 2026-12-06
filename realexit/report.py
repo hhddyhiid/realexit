@@ -69,7 +69,7 @@ def _rpc_error(exc):
     return "upstream_busy", "Solana is temporarily busy. Please try again shortly."
 
 
-def _quote(deps, mint, amount, decimals):
+def _quote(deps, mint, amount, decimals, fresh=False):
     if mint == USDC_MINT:  # already dollars; the router has no USDC -> USDC market
         return {"out_usd": float(amount), "impact_pct": 0.0, "route": "stablecoin, 1:1"}
     try:
@@ -77,9 +77,10 @@ def _quote(deps, mint, amount, decimals):
         if raw_amount <= 0:
             return None
         key = ("jupiter", mint, raw_amount)
-        cached = deps.cache.get(key)
-        if cached is not None:
-            return cached
+        if not fresh:
+            cached = deps.cache.get(key)
+            if cached is not None:
+                return cached
         url = url_with_query(f"{deps.jupiter_base}/quote", {
             "inputMint": mint, "outputMint": USDC_MINT, "amount": raw_amount, "slippageBps": 300,
         })
@@ -313,6 +314,15 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             # position is worth at least that quote, and the ladder says which
             # sale produced it.
             best_any = best_executable(quote_sizes, item["amount"], price)
+            # Whale-size routes are unstable: the same sale can quote 3x apart a
+            # minute later. So the winning size is quoted once more, and the
+            # lower of the two is what we publish — a number that survives being
+            # checked again, rather than a lucky sample.
+            if best_any and best_any.get("size_usd"):
+                repeat = _quote(deps, mint, best_any["size_usd"] / price, item.get("decimals", 0), fresh=True)
+                if repeat and repeat.get("out_usd"):
+                    best_any = dict(best_any, out_usd=min(best_any["out_usd"], _round(repeat["out_usd"])),
+                                    confirmed=True)
             if best_any and (legs[-1]["out_usd"] is None or legs[-1]["out_usd"] < best_any["out_usd"]):
                 for leg in legs:
                     if leg["out_usd"] is None or leg["out_usd"] < best_any["out_usd"]:

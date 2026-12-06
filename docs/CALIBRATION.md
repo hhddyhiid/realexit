@@ -3,7 +3,7 @@
 Two measurements live here:
 
 - **`docs/CALIBRATION-BIG.md`** — the large-position benchmark (dSOL, dfdvSOL,
-  JitoSOL and four controls, 53 sizes from $1 k to the whole position), with the
+  JitoSOL and four controls, 67 sizes from $100 to the whole position), with the
   quote slot and timestamp of every row. Regenerate with `ops/calibrate_big.py`,
   re-check offline with `--verify`. This is the file to read.
 - the small-size check below, kept because it is what first proved the pool model

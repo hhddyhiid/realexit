@@ -20,21 +20,21 @@ A portfolio screen multiplies your balance by the last traded price. That price 
 
 RealExit answers one question in a few seconds: **if this wallet tried to exit today, how much money would actually come out, and why is the rest stuck on the screen?**
 
-Three real wallets, measured live on 2026-12-06 02:02 UTC (10:02 HKT) against build `0.5.5-2026-12-06-calibration`, saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (reproduce with `ops/verify_live.py`):
+Three real wallets, measured live on 2026-12-06 02:08 UTC (10:08 HKT) against build `0.5.9-2026-12-06-calibration`, saved in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) (reproduce with `ops/verify_live.py`):
 
 | Demo wallet | Holdings | Screen value | Sellable today at quoted prices | Gap | Response |
 |---|---|---|---|---|---|
-| A memecoin bag `C8kCG…TyzZ` | 32 tokens | $2,525 | $2,428 | **−3.8 %** | 2.5 s (1 s warm) |
-| The dust drawer `8X8ZV…xYW6` | 175 tokens | $498 | $491 | −1.3 % (65 tokens have no price, 80 positions disclosed as not estimated) | 3.9 s (0.9 s warm) |
-| A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$379,148,981** | **$90,707,984** | **−76.1 %** | 5.3 s (1.1 s warm) |
+| A memecoin bag `C8kCG…TyzZ` | 32 tokens | $2,511 | $2,415 | **−3.8 %** | 1.2 s |
+| The dust drawer `8X8ZV…xYW6` | 175 tokens | $500 | $492 | −1.5 % (65 tokens have no price, 80 positions disclosed as not estimated) | 0.8 s |
+| A fund-sized wallet `9DrvZ…DWpmo` | 346 tokens | **$379,044,986** | **$90,017,889** | **−76.3 %** | 1.3 s (cold 4–5 s) |
 
-The third row is the product in one line: the wallet screen shows $379 M, and today's best quotes would pay $91 M — the other $228 M is what nobody is offering to buy at any size we could quote, so those tokens stay in the wallet. The dSOL position alone ($116.7 M on screen) is worth about **$6–10 M**: the best quote we could get at a size the market absorbs (a $5–10 M sale), never the collapsed quote for selling all of it ($85 k). Which size wins moves with the routes — the calibration run below had a $10 M sale at $9.81 M, the live check an hour later had a 5 % sale at $5.83 M.
+The third row is the product in one line: the wallet screen shows $379 M, and today's best quotes would pay $90 M — the other $239 M is what nobody is offering to buy at any size we could quote, so those tokens stay in the wallet. The dSOL position alone ($116.7 M on screen) is worth about **$6–10 M**: the best quote we could get at a size the market absorbs (a $5–10 M sale), never the collapsed quote for selling all of it ($85 k). Which size wins moves with the routes — the calibration run below had a $10 M sale at $9.81 M, the live check an hour later had a 5 % sale at $5.83 M.
 
-**The number moves with live routing, and we say so.** Checks minutes apart on the same wallet returned $87 M, $92 M and $95 M, because Jupiter's routes and prices change between them. Every report stamps its check time, every position names the size it was valued at, and `/validation` keeps the quote timestamps. A single number is a snapshot, not a promise.
+**The number moves with live routing, and we say so.** Checks minutes apart on the same wallet returned $87 M, $90 M, $92 M and $95 M, because Jupiter's routes and prices change between them. Every report stamps its check time, every position names the size it was valued at, and `/validation` keeps the quote timestamps. A single number is a snapshot, not a promise.
 
 ## What a report contains
 
-- **Two headline numbers, matched, with the cash and the inventory separated** — the same positions on both sides, and the arithmetic adds up to the penny: *“Your wallet shows $379,148,981 across the holdings we could estimate. Today, buyers' best quotes would pay about $90,707,984 for $151,517,358 of it — $60,809,374 of that screen value goes to price impact — and the other $227,631,622 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 67 position(s) worth $46,098,469 could not be estimated.”* (151.5 M + 227.6 M = 379.1 M; 151.5 M − 60.8 M = 90.7 M.)
+- **Two headline numbers, matched, with the cash and the inventory separated** — the same positions on both sides, and the arithmetic adds up to the penny: *“Your wallet shows $379,044,986 across the holdings we could estimate. Today, buyers' best quotes would pay about $90,017,889 for $140,098,027 of it — $50,080,138 of that screen value goes to price impact — and the other $238,946,959 belongs to tokens no quote would buy at any size we tried, so they stay in the wallet. Another 67 position(s) worth $46,218,303 could not be estimated.”* (140.1 M + 238.9 M = 379.0 M; 140.1 M − 50.1 M = 90.0 M.)
 - **A coverage sentence, always** — how many positions could not be estimated and how much they are worth, in the headline itself.
 - **A row per holding** — haircut bar, verdict (`liquid` / `thin` / `trapped` / `no market` / `unknown`), a badge when the router stops filling at a certain size, a badge when the screen price itself looks stale, one-line reasons in plain language, and the method actually used (`router` = live Jupiter quote, `pool-model` = depth model).
 - **Expandable detail per token** — deepest pool name, TVL, 24 h volume, pool age, mint and freeze authority, top-10 holder share, which price the value used, what a small live sale implies per token, and the sell ladder with the modelled output for 25 %, 50 % and 100 % of the position.
@@ -234,7 +234,7 @@ Errors are a stable contract: `400 bad_wallet`, `404 wallet_not_found`, `429 rat
 
 ## What changed in this version (0.5.2)
 
-- **A reproducible calibration benchmark** for the large positions: `ops/calibrate_big.py` + `docs/CALIBRATION-BIG.md` + `/validation`, 53 sizes, quote slot and timestamp on every row, route failures recorded, error bounds by size band, and an offline verifier.
+- **A reproducible calibration benchmark** for the large positions: `ops/calibrate_big.py` + `docs/CALIBRATION-BIG.md` + `/validation`, 67 sizes, quote slot and timestamp on every row, route failures recorded, error bounds by size band, and an offline verifier.
 - **Route-limited valuation.** A collapsed 100 % quote no longer drags the whole ladder down to its value; the best quote seen is carried forward and disclosed.
 - **A $1,000 probe on every top holding.** It turns “the price might be stale” into a number, and the row flags the token when a live sale disagrees with the screen price by more than 20 %. It is how the app now catches that dfdvSOL's screen value is roughly 2× its real price.
 - **Tighter pool-price hygiene (25 %)** and a stale-pool disclosure, both driven by dSOL's frozen 2025 pools.
