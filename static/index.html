@@ -61,7 +61,7 @@
 (()=>{
   const $=s=>document.querySelector(s), form=$('#search-form'), input=$('#wallet'), button=$('#submit'), status=$('#status'), loading=$('#loading'), results=$('#results'), examples=$('#examples'), connectBtn=$('#connect');
   const walletProvider=()=>(window.phantom&&window.phantom.solana)||window.solana||window.solflare||window.backpack||null;
-  const money=n=>n==null?'Unavailable':(Number(n)>=1000?'$'+Math.round(Number(n)).toLocaleString():'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:Number(n)<0.01?4:2,maximumFractionDigits:Number(n)<0.01?4:2}));
+  const money=n=>n==null?'Unavailable':(Number(n)===0?'$0':(Number(n)>=1000?'$'+Math.round(Number(n)).toLocaleString():'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:Number(n)<0.01?4:2,maximumFractionDigits:Number(n)<0.01?4:2})));
   const amount=n=>n==null?'Unknown':Number(n).toLocaleString(undefined,{maximumSignificantDigits:4});
   const VERDICT={liquid:'sells',thin:'thin market',trapped:'hard to sell','no-market':'no market',unknown:'unclear'};
   const safe=(value,fallback='—')=>value==null||value===''?fallback:String(value);
@@ -133,6 +133,7 @@
     for(const step of (sim.steps||[]).slice(0,10)){const r=el('tr');r.append(el('td','',String(step.order)),el('td','',safe(step.symbol,'?')),el('td','num',money(step.nominal_usd)),el('td','num',money(step.proceeds_usd)),el('td','num',money(step.residual_nominal_usd)),el('td','',step.basis+(step.stopped?' · '+step.stopped:'')));tbody.append(r);}
     table.append(thead,tbody);wrap.append(table);sec.append(wrap);
     if((sim.steps||[]).length>10)sec.append(el('p','pf-note','Showing the ten largest of '+(sim.steps||[]).length+' positions; the rest follow the same order and rules.'));
+    if(sim.caveat)sec.append(el('p','pf-note',sim.caveat));
     return sec;
   }
   async function run(wallet){if(!wallet)return;input.value=wallet;try{history.replaceState(null,'','?wallet='+encodeURIComponent(wallet));}catch(_){}status.hidden=true;results.hidden=true;loading.hidden=false;button.disabled=true;button.textContent='Reading chain…';const steps=['Reading chain…','Checking token prices…','Measuring pool depth…'];let i=0;$('#step').textContent=steps[0];stepTimer=setInterval(()=>{$('#step').textContent=steps[++i%steps.length];},1300);

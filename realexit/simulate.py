@@ -321,6 +321,13 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
                    f"less than {floor_pct:.0f}% of its screen price, and what is left is reported as "
                    "residual inventory. Proceeds paid in SOL are pushed through one shared SOL/USDC "
                    "pool, because that is the market they all have to clear."),
+        "caveat": ("What this establishes: the model's own shared state is honoured, so two positions "
+                   "that name the same pool cannot both sell into it, and every SOL payout is charged "
+                   "against one settlement market. What it does not establish: a live quote is a market "
+                   "observation, not a route we can re-run, and liquidity the router reaches outside "
+                   "CoinGecko's pool list (staking and perp venues) is not visible here — so a quoted "
+                   "sale is neither fully re-priced nor proven to coexist with the next one. The "
+                   "sequence is an accounting of the liquidity we can see, not a signed transaction."),
     }
 
 

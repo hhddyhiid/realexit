@@ -36,7 +36,8 @@ def compare(published: dict, again: dict) -> list[str]:
         a, b = published.get(key), again.get(key)
         if a is None or b is None:
             continue
-        if abs(float(a) - float(b)) > 0.01 * max(1.0, abs(float(a))):
+        # The replay is deterministic, so the published cents must come back.
+        if abs(float(a) - float(b)) > 0.05:
             problems.append(f"{key}: published {a}, replayed {b}")
     one = {step["symbol"]: step for step in published.get("steps") or []}
     two = {step["symbol"]: step for step in again.get("steps") or []}
@@ -47,7 +48,7 @@ def compare(published: dict, again: dict) -> list[str]:
             a, b = one[symbol].get(key), two[symbol].get(key)
             if a is None or b is None:
                 continue
-            if abs(float(a) - float(b)) > 0.01 * max(1.0, abs(float(a))):
+            if abs(float(a) - float(b)) > 0.01:
                 problems.append(f"{symbol} {key}: published {a}, replayed {b}")
     return problems
 
@@ -109,7 +110,7 @@ def main() -> int:
         for problem in problems:
             print(f"FAIL  {problem}")
         return 1
-    print("PASS  the published simulation replays exactly from its own inputs")
+    print("PASS  the published simulation replays to the cent from its own inputs")
     return 0
 
 

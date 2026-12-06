@@ -321,3 +321,17 @@ class PortfolioSimulationTests(unittest.TestCase):
         sim = report["simulation"]
         self.assertLess(sim["proceeds_usd"], sim["independent_usd"])
         self.assertTrue(any(step["shared_pool"] for step in sim["steps"]))
+
+
+class SimulationBreakdownTests(unittest.TestCase):
+    def test_the_headline_gap_is_its_parts(self):
+        balances = [token("MintA", 1_000), token("MintB", 2_000)]
+        market = {"MintA": {"symbol": "A", "name": "A", "price_usd": 1},
+                  "MintB": {"symbol": "B", "name": "B", "price_usd": 2, "reserve_usd": 800_000}}
+        report = build_report(WALLET, make_deps(balances, market, sol_amount=0))
+        headline, sim = report["headline"], report["simulation"]
+        parts = (headline["method_gap_usd"] + headline["sequencing_cost_usd"]
+                 + (sim.get("unconverted_usd") or 0))
+        self.assertAlmostEqual(parts, headline["portfolio_gap_usd"], delta=1.0)
+        self.assertTrue(sim.get("caveat"))
+        self.assertIn("does not establish", sim["caveat"])

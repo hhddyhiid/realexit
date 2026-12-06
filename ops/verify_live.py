@@ -119,10 +119,13 @@ def check_simulation(report: dict) -> list[str]:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from realexit.simulate import replay
         again = replay(sim)
-        if not close(again.get("proceeds_usd"), sim.get("proceeds_usd"), 0.005):
-            problems.append(f"the simulation does not replay: {sim.get('proceeds_usd')} vs {again.get('proceeds_usd')}")
+        if abs(float(again.get("proceeds_usd")) - float(sim.get("proceeds_usd"))) > 0.05:
+            problems.append(f"the simulation does not replay to the cent: {sim.get('proceeds_usd')} vs {again.get('proceeds_usd')}")
         if len(again.get("steps") or []) != len(steps):
             problems.append("the simulation replays to a different number of steps")
+        for before, after in zip(steps, again.get("steps") or []):
+            if abs(float(before.get("proceeds_usd") or 0) - float(after.get("proceeds_usd") or 0)) > 0.01:
+                problems.append(f"{before.get('symbol')}: replayed proceeds differ by more than a cent")
     except Exception as exc:  # pragma: no cover - only when the package is missing
         problems.append(f"the simulation could not be replayed offline: {exc}")
     return problems
@@ -357,6 +360,8 @@ def main() -> int:
     parser.add_argument("--base", default=DEFAULT_BASE, help="service base URL")
     parser.add_argument("--wallet", action="append", default=None, help="extra wallet to check")
     parser.add_argument("--json", default=None, help="write the collected evidence as JSON here")
+    parser.add_argument("--simulation-out", default=None,
+                        help="write the largest wallet's exit simulation here (same fetch)")
     args = parser.parse_args()
     base = args.base.rstrip("/")
     failures: list[str] = []
@@ -428,6 +433,22 @@ def main() -> int:
     requote_problems, requotes = check_quotes(reports)
     evidence["requote"] = requotes
     failures.extend(requote_problems)
+
+    # Publish the simulation from the same fetch as the headline it explains, so
+    # the two files cannot show two different minutes of the market.
+    largest = max(reports.values(), key=lambda item: (item.get("headline") or {}).get("nominal_usd") or 0,
+                  default=None)
+    if largest and largest.get("simulation"):
+        simulation = dict(largest["simulation"])
+        simulation["headline"] = {key: (largest.get("headline") or {}).get(key) for key in
+                                  ("nominal_usd", "realizable_usd", "portfolio_usd", "portfolio_gap_usd",
+                                   "portfolio_gap_pct", "method_gap_usd", "sequencing_cost_usd",
+                                   "sold_nominal_usd", "unsold_nominal_usd", "impact_usd", "sentence")}
+        evidence["simulation"] = simulation
+        if args.simulation_out:
+            with open(args.simulation_out, "w", encoding="utf-8") as handle:
+                json.dump(simulation, handle, indent=1)
+            print(f"simulation written to {args.simulation_out}")
 
     print()
     if failures:

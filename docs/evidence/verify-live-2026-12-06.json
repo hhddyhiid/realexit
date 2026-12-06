@@ -1,6 +1,6 @@
 {
   "base": "https://sol.amerb.com",
-  "checked_at": "2026-12-06T02:58:28Z",
+  "checked_at": "2026-12-06T03:25:22Z",
   "service": {
     "ok": true,
     "service": "realexit",
@@ -15,27 +15,27 @@
   "wallets": [
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
-      "ms": 1763,
+      "ms": 2554,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 2442.91,
-        "portfolio_usd": 2442.67,
-        "portfolio_gap_usd": 0.24,
+        "sellable_usd": 2461.61,
+        "portfolio_usd": 2461.36,
+        "portfolio_gap_usd": 0.25,
         "portfolio_gap_pct": 0.0,
-        "method_gap_usd": 0.2,
-        "sequencing_cost_usd": 0.04,
-        "quote_sum_usd": 2442.91,
-        "sold_nominal_usd": 2566.29,
-        "unsold_nominal_usd": 106.63,
-        "impact_usd": 123.38,
-        "nominal_usd": 2672.92,
-        "realizable_usd": 2442.91,
-        "haircut_usd": 230.01,
-        "haircut_pct": 8.6,
-        "sentence": "Your wallet shows $2,673 across the holdings we could estimate. Today, buyers' best quotes would pay about $2,443 for $2,566 of it \u2014 $123 of that screen value goes to price impact \u2014 and the other $107 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $2,443, $0 less: $0 because a position priced on the pool curve is valued below its own quote, and $0 because the sales share one SOL/USDC settlement market and each leaves less depth behind. Another 8 position(s) worth $0 could not be estimated.",
+        "method_gap_usd": 0.22,
+        "sequencing_cost_usd": 0.03,
+        "quote_sum_usd": 2461.61,
+        "sold_nominal_usd": 2563.53,
+        "unsold_nominal_usd": 110.14,
+        "impact_usd": 101.92,
+        "nominal_usd": 2673.67,
+        "realizable_usd": 2461.61,
+        "haircut_usd": 212.06,
+        "haircut_pct": 7.9,
+        "sentence": "Your wallet shows $2,674 across the holdings we could estimate. Today, buyers' best quotes would pay about $2,462 for $2,564 of it \u2014 $102 of that screen value goes to price impact \u2014 and the other $110 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $2,461, $0 less: $0 because a position priced on the pool curve is valued below its own quote, $0 because the sales share one SOL/USDC settlement market and each leaves less depth behind, and $0 of SOL left unconverted rather than sold under the floor. Another 8 position(s) worth $0 could not be estimated.",
         "biggest_offender": {
           "symbol": "BOBO",
-          "haircut_usd": 110.88
+          "haircut_usd": 115.0
         },
         "method": "mixed",
         "coverage": {
@@ -63,27 +63,27 @@
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
-      "ms": 2972,
+      "ms": 4856,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 472.59,
-        "portfolio_usd": 471.68,
-        "portfolio_gap_usd": 0.91,
+        "sellable_usd": 474.17,
+        "portfolio_usd": 473.25,
+        "portfolio_gap_usd": 0.92,
         "portfolio_gap_pct": 0.2,
         "method_gap_usd": 0.0,
-        "sequencing_cost_usd": 4.03,
-        "quote_sum_usd": 472.59,
-        "sold_nominal_usd": 483.94,
+        "sequencing_cost_usd": 3.44,
+        "quote_sum_usd": 474.17,
+        "sold_nominal_usd": 484.48,
         "unsold_nominal_usd": 0.0,
-        "impact_usd": 11.35,
-        "nominal_usd": 483.94,
-        "realizable_usd": 472.59,
-        "haircut_usd": 11.35,
-        "haircut_pct": 2.3,
-        "sentence": "Your wallet shows $484 across the holdings we could estimate. Today, buyers' best quotes would pay about $473 for $484 of it \u2014 $11 of that screen value goes to price impact \u2014 and the other $0 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $472, $1 less: $0 because a position priced on the pool curve is valued below its own quote, and $4 because the sales share one SOL/USDC settlement market and each leaves less depth behind. Another 80 position(s) worth $268 could not be estimated.",
+        "impact_usd": 10.31,
+        "nominal_usd": 484.48,
+        "realizable_usd": 474.17,
+        "haircut_usd": 10.31,
+        "haircut_pct": 2.1,
+        "sentence": "Your wallet shows $484 across the holdings we could estimate. Today, buyers' best quotes would pay about $474 for $484 of it \u2014 $10 of that screen value goes to price impact \u2014 and the other $0 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $473, $1 less: $0 because a position priced on the pool curve is valued below its own quote, $3 because the sales share one SOL/USDC settlement market and each leaves less depth behind, and $0 of SOL left unconverted rather than sold under the floor. Another 80 position(s) worth $268 could not be estimated.",
         "biggest_offender": {
           "symbol": "rape",
-          "haircut_usd": 2.97
+          "haircut_usd": 3.06
         },
         "method": "mixed",
         "coverage": {
@@ -91,7 +91,7 @@
           "deep": 12,
           "pools_checked": 36,
           "excluded_count": 80,
-          "excluded_nominal_usd": 268.31,
+          "excluded_nominal_usd": 267.6,
           "unpriced_count": 65,
           "skipped": 0
         }
@@ -102,7 +102,7 @@
         "deep": 12,
         "pools_checked": 36,
         "excluded_count": 80,
-        "excluded_nominal_usd": 268.31,
+        "excluded_nominal_usd": 267.6,
         "unpriced_count": 65,
         "skipped": 0
       },
@@ -111,27 +111,27 @@
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-      "ms": 6773,
+      "ms": 5054,
       "headline": {
         "label": "Covered holdings",
-        "sellable_usd": 89456898.62,
-        "portfolio_usd": 83198102.69,
-        "portfolio_gap_usd": 6258795.93,
-        "portfolio_gap_pct": 7.0,
-        "method_gap_usd": 4538334.54,
-        "sequencing_cost_usd": 932053.13,
-        "quote_sum_usd": 89456898.62,
-        "sold_nominal_usd": 147413573.22,
-        "unsold_nominal_usd": 253889698.05,
-        "impact_usd": 57956674.6,
-        "nominal_usd": 401303271.27,
-        "realizable_usd": 89456898.62,
-        "haircut_usd": 311846372.65,
-        "haircut_pct": 77.7,
-        "sentence": "Your wallet shows $401,303,271 across the holdings we could estimate. Today, buyers' best quotes would pay about $89,456,899 for $147,413,573 of it \u2014 $57,956,675 of that screen value goes to price impact \u2014 and the other $253,889,698 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $83,198,103, $6,258,796 less: $4,538,335 because a position priced on the pool curve is valued below its own quote, and $932,053 because the sales share one SOL/USDC settlement market and each leaves less depth behind. Another 65 position(s) worth $26,115,340 could not be estimated.",
+        "sellable_usd": 97633470.77,
+        "portfolio_usd": 91328794.09,
+        "portfolio_gap_usd": 6304676.68,
+        "portfolio_gap_pct": 6.5,
+        "method_gap_usd": 4590617.98,
+        "sequencing_cost_usd": 925603.73,
+        "quote_sum_usd": 97633470.77,
+        "sold_nominal_usd": 160391487.79,
+        "unsold_nominal_usd": 241870916.82,
+        "impact_usd": 62758017.02,
+        "nominal_usd": 402262404.61,
+        "realizable_usd": 97633470.77,
+        "haircut_usd": 304628933.84,
+        "haircut_pct": 75.7,
+        "sentence": "Your wallet shows $402,262,405 across the holdings we could estimate. Today, buyers' best quotes would pay about $97,633,471 for $160,391,488 of it \u2014 $62,758,017 of that screen value goes to price impact \u2014 and the other $241,870,917 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $91,328,794, $6,304,677 less: $4,590,618 because a position priced on the pool curve is valued below its own quote, $925,604 because the sales share one SOL/USDC settlement market and each leaves less depth behind, and $788,455 of SOL left unconverted rather than sold under the floor. Another 65 position(s) worth $26,155,485 could not be estimated.",
         "biggest_offender": {
           "symbol": "dSOL",
-          "haircut_usd": 110907763.7
+          "haircut_usd": 106769805.54
         },
         "method": "mixed",
         "coverage": {
@@ -139,7 +139,7 @@
           "deep": 12,
           "pools_checked": 36,
           "excluded_count": 65,
-          "excluded_nominal_usd": 26115340.02,
+          "excluded_nominal_usd": 26155485.39,
           "unpriced_count": 244,
           "skipped": 0
         }
@@ -150,7 +150,7 @@
         "deep": 12,
         "pools_checked": 36,
         "excluded_count": 65,
-        "excluded_nominal_usd": 26115340.02,
+        "excluded_nominal_usd": 26155485.39,
         "unpriced_count": 244,
         "skipped": 0
       },
@@ -162,41 +162,41 @@
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "STANK",
-      "row_usd": 976.66,
-      "fresh_usd": 979.57,
-      "delta_pct": -0.3,
+      "row_usd": 991.42,
+      "fresh_usd": 991.65,
+      "delta_pct": -0.02,
       "selling_pct": 100
     },
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "$HACHI",
-      "row_usd": 615.32,
-      "fresh_usd": 616.81,
-      "delta_pct": -0.24,
+      "row_usd": 614.06,
+      "fresh_usd": 614.15,
+      "delta_pct": -0.01,
       "selling_pct": 100
     },
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "Teary",
-      "row_usd": 352.01,
-      "fresh_usd": 352.86,
-      "delta_pct": -0.24,
+      "row_usd": 353.98,
+      "fresh_usd": 354.0,
+      "delta_pct": -0.0,
       "selling_pct": 100
     },
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "STONKS",
-      "row_usd": 306.16,
-      "fresh_usd": 306.91,
-      "delta_pct": -0.24,
+      "row_usd": 307.89,
+      "fresh_usd": 307.9,
+      "delta_pct": -0.0,
       "selling_pct": 100
     },
     {
       "wallet": "C8kCGN34YHUSNSFKd6zJgztwRtowLZHq5grpzZgcTyzZ",
       "symbol": "POOSTANK",
-      "row_usd": 149.6,
-      "fresh_usd": 150.02,
-      "delta_pct": -0.28,
+      "row_usd": 150.51,
+      "fresh_usd": 150.52,
+      "delta_pct": -0.01,
       "selling_pct": 100
     },
     {
@@ -210,17 +210,17 @@
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
       "symbol": "Blackout",
-      "row_usd": 32.39,
-      "fresh_usd": 32.48,
-      "delta_pct": -0.27,
+      "row_usd": 32.61,
+      "fresh_usd": 32.58,
+      "delta_pct": 0.1,
       "selling_pct": 100
     },
     {
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
       "symbol": "SANTA",
-      "row_usd": 24.94,
-      "fresh_usd": 25.01,
-      "delta_pct": -0.28,
+      "row_usd": 25.11,
+      "fresh_usd": 25.09,
+      "delta_pct": 0.08,
       "selling_pct": 100
     },
     {
@@ -235,49 +235,1875 @@
       "wallet": "8X8ZVrcdhoFXQv4PchfgSwed3uKpMdzPtT29yZNWxYW6",
       "symbol": "Chada",
       "row_usd": 24.32,
-      "fresh_usd": 24.95,
-      "delta_pct": -2.51,
-      "selling_pct": 100
-    },
-    {
-      "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-      "symbol": "dfdvSOL",
-      "row_usd": 9617314.45,
-      "fresh_usd": 9641235.47,
-      "delta_pct": -0.25,
-      "selling_pct": 25.0
-    },
-    {
-      "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-      "symbol": "JupSOL",
-      "row_usd": 9558759.0,
-      "fresh_usd": 9582534.38,
-      "delta_pct": -0.25,
-      "selling_pct": 50.0
-    },
-    {
-      "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
-      "symbol": "USDG",
-      "row_usd": 7126967.35,
-      "fresh_usd": 14325050.85,
-      "delta_pct": -50.25,
+      "fresh_usd": 25.03,
+      "delta_pct": -2.82,
       "selling_pct": 100
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
       "symbol": "dSOL",
-      "row_usd": 5837250.72,
-      "fresh_usd": 5859497.85,
-      "delta_pct": -0.38,
-      "selling_pct": 5.0
+      "row_usd": 9975208.88,
+      "fresh_usd": 9979269.57,
+      "delta_pct": -0.04,
+      "selling_pct": 8.57
+    },
+    {
+      "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
+      "symbol": "dfdvSOL",
+      "row_usd": 9671043.98,
+      "fresh_usd": 9670073.77,
+      "delta_pct": 0.01,
+      "selling_pct": 25.0
+    },
+    {
+      "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
+      "symbol": "JupSOL",
+      "row_usd": 9612161.4,
+      "fresh_usd": 9611197.1,
+      "delta_pct": 0.01,
+      "selling_pct": 50.0
     },
     {
       "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
       "symbol": "JitoSOL",
-      "row_usd": 5483803.16,
-      "fresh_usd": 5497442.95,
-      "delta_pct": -0.25,
-      "selling_pct": 10.0
+      "row_usd": 9320658.44,
+      "fresh_usd": 9319898.06,
+      "delta_pct": 0.01,
+      "selling_pct": 17.05
+    },
+    {
+      "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
+      "symbol": "USDG",
+      "row_usd": 7138593.59,
+      "fresh_usd": 14310813.53,
+      "delta_pct": -50.12,
+      "selling_pct": 100
     }
-  ]
+  ],
+  "simulation": {
+    "kind": "realexit-exit-simulation",
+    "order": "largest screen value first",
+    "price_floor_pct": 50.0,
+    "fee_bps": 30,
+    "covered_rows": 37,
+    "published_quotes_usd": 97633470.77,
+    "independent_usd": 93042852.79,
+    "proceeds_usd": 91328794.09,
+    "sequencing_cost_usd": 925603.73,
+    "sold_nominal_usd": 116650174.51,
+    "residual_nominal_usd": 285612230.09,
+    "impact_usd": 24532925.45,
+    "settlement_cost_usd": 925603.73,
+    "unconverted_usd": 788454.97,
+    "residual_total_usd": 286400685.06,
+    "pool_sharing_cost_usd": 0.0,
+    "settlement": {
+      "name": "SOL / USDC",
+      "reserve_usd": 13729535.3562,
+      "depth_usd": 13729535.3562,
+      "price_usd": 59.1821328167,
+      "sold_usd": 3017216.7052764967,
+      "received_usd": 2091612.9785315369,
+      "cost_usd": 925603.7267449602,
+      "unconverted_usd": 788454.9746481442,
+      "depth_after_usd": 9546309.399136933
+    },
+    "steps": [
+      {
+        "order": 1,
+        "symbol": "dSOL",
+        "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+        "nominal_usd": 116745014.42,
+        "amount": 1715690.361779227,
+        "price_usd": 68.0455034416,
+        "sold_tokens": 147034.66400447977,
+        "sold_nominal_usd": 10005047.735551327,
+        "proceeds_usd": 9975208.88,
+        "residual_nominal_usd": 106739966.68444867,
+        "payout": "usdc",
+        "basis": "live quote",
+        "stopped": "route stops at 8.57% of the position",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 9975208.88,
+        "input": {
+          "symbol": "dSOL",
+          "mint": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+          "amount": 1715690.361779227,
+          "price_usd": 68.0455034416,
+          "nominal_usd": 116745014.42,
+          "realizable_usd": 9975208.88,
+          "sellable_pct": 8.57,
+          "method": "router",
+          "pools": []
+        }
+      },
+      {
+        "order": 2,
+        "symbol": "dfdvSOL",
+        "mint": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+        "nominal_usd": 73393201.45,
+        "amount": 629714.298189888,
+        "price_usd": 116.55,
+        "sold_tokens": 157428.574547472,
+        "sold_nominal_usd": 18348300.363507863,
+        "proceeds_usd": 9671043.98,
+        "residual_nominal_usd": 55044901.086492136,
+        "payout": "usdc",
+        "basis": "live quote",
+        "stopped": "route stops at 25.00% of the position",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 9671043.98,
+        "input": {
+          "symbol": "dfdvSOL",
+          "mint": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+          "amount": 629714.298189888,
+          "price_usd": 116.55,
+          "nominal_usd": 73393201.45,
+          "realizable_usd": 9671043.98,
+          "sellable_pct": 25.0,
+          "method": "router",
+          "pools": []
+        }
+      },
+      {
+        "order": 3,
+        "symbol": "JitoSOL",
+        "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+        "nominal_usd": 58651312.07,
+        "amount": 751035.255062001,
+        "price_usd": 78.0939532126,
+        "sold_tokens": 128051.51098807117,
+        "sold_nominal_usd": 10000048.707905164,
+        "proceeds_usd": 9320658.44,
+        "residual_nominal_usd": 48651263.362094834,
+        "payout": "usdc",
+        "basis": "live quote",
+        "stopped": "route stops at 17.05% of the position",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 9320658.44,
+        "input": {
+          "symbol": "JitoSOL",
+          "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "amount": 751035.255062001,
+          "price_usd": 78.0939532126,
+          "nominal_usd": 58651312.07,
+          "realizable_usd": 9320658.44,
+          "sellable_pct": 17.05,
+          "method": "router",
+          "pools": [
+            {
+              "address": "Hp53XEtt4S8SvPCXarsLSdGfZBuUr5mMmZmX2DRNXQKp",
+              "name": "JitoSOL / SOL",
+              "reserve_usd": 2907003.2467,
+              "price_usd": 77.7673968407,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "ERgpKaq59Nnfm9YRVAAhnq16cZhHxGcDoDWCzXbhiaNw",
+              "name": "JitoSOL / SOL",
+              "reserve_usd": 1495481.0271,
+              "price_usd": 77.8069863244,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "2uoKbPEidR7KAMYtY4x7xdkHXWqYib5k4CutJauSL3Mc",
+              "name": "JitoSOL / SOL 0.01%",
+              "reserve_usd": 967243.878,
+              "price_usd": 77.7652173833,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 4,
+        "symbol": "USDC",
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "nominal_usd": 39345058.75,
+        "amount": 39354406.725397,
+        "price_usd": 0.9997624668,
+        "sold_tokens": 39354406.725397,
+        "sold_nominal_usd": 39345058.74723341,
+        "proceeds_usd": 39345058.74723341,
+        "residual_nominal_usd": 0.0,
+        "payout": "usdc",
+        "basis": "live quote",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 39345058.75,
+        "input": {
+          "symbol": "USDC",
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": 39354406.725397,
+          "price_usd": 0.9997624668,
+          "nominal_usd": 39345058.75,
+          "realizable_usd": 39345058.75,
+          "sellable_pct": 100.0,
+          "method": "router",
+          "pools": [
+            {
+              "address": "2ZE3oh9WBwXzkkm1buWw4xPbguADewaidt3RVTqUMoD2",
+              "name": "O / USDC",
+              "reserve_usd": 859382786.2691,
+              "price_usd": 1.0014262811475596,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "Dq3SzCzJDgh4HgSK2YsEF8ATqvuLJjQ4pPVRbDqpNGqQ",
+              "name": "MONERO / USDC",
+              "reserve_usd": 749049578.0917,
+              "price_usd": 0.9994251962065267,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+              "name": "SOL / USDC",
+              "reserve_usd": 13729535.3562,
+              "price_usd": 1.0022691507088046,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 5,
+        "symbol": "cbBTC",
+        "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "nominal_usd": 28124915.08,
+        "amount": 631.7727205799999,
+        "price_usd": 44517.4572539696,
+        "sold_tokens": 157.94318014499999,
+        "sold_nominal_usd": 7031228.770661057,
+        "proceeds_usd": 2809852.07,
+        "residual_nominal_usd": 21093686.309338942,
+        "payout": "usdc",
+        "basis": "live quote",
+        "stopped": "route stops at 25.00% of the position",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 2809852.07,
+        "input": {
+          "symbol": "cbBTC",
+          "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+          "amount": 631.7727205799999,
+          "price_usd": 44517.4572539696,
+          "nominal_usd": 28124915.08,
+          "realizable_usd": 2809852.07,
+          "sellable_pct": 25.0,
+          "method": "router",
+          "pools": [
+            {
+              "address": "CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN",
+              "name": "cbBTC / SOL",
+              "reserve_usd": 3776661.8498,
+              "price_usd": 44273.5051886278,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+              "name": "cbBTC / USDC",
+              "reserve_usd": 2722938.592,
+              "price_usd": 44278.9476468267,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r",
+              "name": "cbBTC / USDC",
+              "reserve_usd": 1443755.599,
+              "price_usd": 44287.2929807955,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 6,
+        "symbol": "JupSOL",
+        "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+        "nominal_usd": 20682198.76,
+        "amount": 284171.35531473,
+        "price_usd": 72.7807302514,
+        "sold_tokens": 142085.677657365,
+        "sold_nominal_usd": 10341099.378168056,
+        "proceeds_usd": 9612161.4,
+        "residual_nominal_usd": 10341099.381831946,
+        "payout": "usdc",
+        "basis": "live quote",
+        "stopped": "route stops at 50.00% of the position",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 9612161.4,
+        "input": {
+          "symbol": "JupSOL",
+          "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+          "amount": 284171.35531473,
+          "price_usd": 72.7807302514,
+          "nominal_usd": 20682198.76,
+          "realizable_usd": 9612161.4,
+          "sellable_pct": 50.0,
+          "method": "router",
+          "pools": []
+        }
+      },
+      {
+        "order": 7,
+        "symbol": "USDG",
+        "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+        "nominal_usd": 20534481.36,
+        "amount": 20475684.990427997,
+        "price_usd": 1.0028715213,
+        "sold_tokens": 10884017.43315555,
+        "sold_nominal_usd": 10915271.121044425,
+        "proceeds_usd": 5457635.560522213,
+        "residual_nominal_usd": 9619210.238955574,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 5457635.560522213,
+        "input": {
+          "symbol": "USDG",
+          "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+          "amount": 20475684.990427997,
+          "price_usd": 1.0028715213,
+          "nominal_usd": 20534481.36,
+          "realizable_usd": 7138593.59,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "9RqDTfwCx2SgxsvKpspQHc38HUo3B6hRd3oR9JR966Ps",
+              "name": "USDG / USDC",
+              "reserve_usd": 18669534.091,
+              "price_usd": 1.0004179925,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "5KqohoeGjTjyHAFJJywK4J7fkFuK82PfMyuseGgLKZu2",
+              "name": "USDG / SOL",
+              "reserve_usd": 3096642.8468,
+              "price_usd": 1.0014124293,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "7nMHv438MtcpATUgHeMEDgTxJFyAaDZSopHZBDdsgXq8",
+              "name": "USDG / USDC",
+              "reserve_usd": 181851.2036,
+              "price_usd": 0.9974274886,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 8,
+        "symbol": "mSOL",
+        "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+        "nominal_usd": 13259515.38,
+        "amount": 157240.515489446,
+        "price_usd": 84.3263285968,
+        "sold_tokens": 9780.077319138765,
+        "sold_nominal_usd": 824718.0137158063,
+        "proceeds_usd": 387891.6102062037,
+        "residual_nominal_usd": 12434797.366284195,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 24467.39665169944,
+        "standalone_usd": 412359.00685790315,
+        "input": {
+          "symbol": "mSOL",
+          "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "amount": 157240.515489446,
+          "price_usd": 84.3263285968,
+          "nominal_usd": 13259515.38,
+          "realizable_usd": 781163.64,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "HcjZvfeSNJbNkfLD4eEcRBr96AD3w1GpmMppaeRZf7ur",
+              "name": "mSOL / SOL",
+              "reserve_usd": 986720.2259,
+              "price_usd": 84.0053885939,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3",
+              "name": "mSOL / SOL 0.01%",
+              "reserve_usd": 460492.5486,
+              "price_usd": 83.9738208985,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "9EQMEzJdE2LDAY1hw1RytpufdwAXzatYfQ3M2UuT9b88",
+              "name": "mSOL / SOL",
+              "reserve_usd": 213632.8189,
+              "price_usd": 84.0548185415,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 9,
+        "symbol": "hSOL",
+        "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+        "nominal_usd": 10080974.63,
+        "amount": 141400.103677053,
+        "price_usd": 71.2939691568,
+        "sold_tokens": 6480.7962889866485,
+        "sold_nominal_usd": 462041.690738518,
+        "proceeds_usd": 198742.51260526702,
+        "residual_nominal_usd": 9618932.939261483,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 32278.332763991988,
+        "standalone_usd": 231020.845369259,
+        "input": {
+          "symbol": "hSOL",
+          "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+          "amount": 141400.103677053,
+          "price_usd": 71.2939691568,
+          "nominal_usd": 10080974.63,
+          "realizable_usd": 452883.2,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "9m6cYJ8dd26Smzh35qDvFjkyqvMWYw1CwG5R5F7xWg9Q",
+              "name": "hSOL / SOL",
+              "reserve_usd": 910104.068,
+              "price_usd": 69.5820214305,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "51V5bAPGaz3vj4SiJeoLGNzAQNxGr4Vps8gSBKmSZx71",
+              "name": "hSOL / SOL",
+              "reserve_usd": 39466.5416,
+              "price_usd": 70.9734795332,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 10,
+        "symbol": "PYUSD",
+        "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+        "nominal_usd": 4319243.14,
+        "amount": 4321563.463966,
+        "price_usd": 0.999463082,
+        "sold_tokens": 4321563.463966,
+        "sold_nominal_usd": 4319243.138754054,
+        "proceeds_usd": 2822955.0626785127,
+        "residual_nominal_usd": 0.0,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 2822955.0626785127,
+        "input": {
+          "symbol": "PYUSD",
+          "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+          "amount": 4321563.463966,
+          "price_usd": 0.999463082,
+          "nominal_usd": 4319243.14,
+          "realizable_usd": 2822955.06,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+              "name": "PYUSD / USDC",
+              "reserve_usd": 16267292.5911,
+              "price_usd": 1.0016002686,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "E1m2emUUjz3AQEVKfwzohFqyxyJeXDG2ybimsuhNQnmx",
+              "name": "PYUSD / USDT",
+              "reserve_usd": 28677.8471,
+              "price_usd": 1.0037066177,
+              "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+            },
+            {
+              "address": "9Vh6fqJjDkqSTZ8bDXseVxGb2yQEMkEhhtte2anQCHSf",
+              "name": "PYUSD / SOL",
+              "reserve_usd": 28376.1816,
+              "price_usd": 1.0016188517,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 11,
+        "symbol": "bSOL",
+        "mint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+        "nominal_usd": 4116696.03,
+        "amount": 52154.158400255,
+        "price_usd": 78.9332270679,
+        "sold_tokens": 3751.46849445206,
+        "sold_nominal_usd": 296115.5145106574,
+        "proceeds_usd": 121081.56005540576,
+        "residual_nominal_usd": 3820580.5154893426,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 26976.197199922943,
+        "standalone_usd": 148057.7572553287,
+        "input": {
+          "symbol": "bSOL",
+          "mint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+          "amount": 52154.158400255,
+          "price_usd": 78.9332270679,
+          "nominal_usd": 4116696.03,
+          "realizable_usd": 277934.83,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "8phK65jxmTPEN158xLgSr4oZvssw9SyTErpNZj3g7px4",
+              "name": "bSOL / SOL",
+              "reserve_usd": 337721.4475,
+              "price_usd": 78.5871265944,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "DvWpLaNUPqoCGn4foM6hekAPKqMtADJJbJWhwuMiT6vK",
+              "name": "bSOL / SOL",
+              "reserve_usd": 246759.348,
+              "price_usd": 78.6556403895,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "7j4Bq7SkbKEDJ9LjoDVFLbjpDaDxQNZKs8x2CvgcZRAY",
+              "name": "bSOL / USDC 0.25%",
+              "reserve_usd": 11938.2947,
+              "price_usd": 78.7477025623,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 12,
+        "symbol": "PSOL",
+        "mint": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+        "nominal_usd": 2966043.31,
+        "amount": 44990.635945066,
+        "price_usd": 65.9257920304,
+        "sold_tokens": 6617.252478738769,
+        "sold_nominal_usd": 436247.610725981,
+        "proceeds_usd": 170107.92914279937,
+        "residual_nominal_usd": 2529795.699274019,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 48015.87622019113,
+        "standalone_usd": 218123.8053629905,
+        "input": {
+          "symbol": "PSOL",
+          "mint": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+          "amount": 44990.635945066,
+          "price_usd": 65.9257920304,
+          "nominal_usd": 2966043.31,
+          "realizable_usd": 382424.39,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "3XLkRVg69AgwKAbnSjJpm3PB4QgVeXFEjiXfw5shWMBT",
+              "name": "PSOL / SOL",
+              "reserve_usd": 874979.3498,
+              "price_usd": 65.6469489312,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "7PQk1UditCxh5VC5fHQGgw67bmeuqknUF49MV2U5t23Z",
+              "name": "PSOL / SOL",
+              "reserve_usd": 4022.3202,
+              "price_usd": 63.3741689245,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "9sVQudtbw5vBVYgEhzrwdYnPXZFX6ZiprCi8eYjvwtM6",
+              "name": "PSOL / USDC",
+              "reserve_usd": 26.3014,
+              "price_usd": 65.6760190235,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 13,
+        "symbol": "JSOL",
+        "mint": "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn",
+        "nominal_usd": 2553702.53,
+        "amount": 31134.084381675,
+        "price_usd": 82.0227277297,
+        "sold_tokens": 376.3859377512034,
+        "sold_nominal_usd": 30872.201293454767,
+        "proceeds_usd": 15436.100646727384,
+        "residual_nominal_usd": 2522830.328706545,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 15436.100646727384,
+        "input": {
+          "symbol": "JSOL",
+          "mint": "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn",
+          "amount": 31134.084381675,
+          "price_usd": 82.0227277297,
+          "nominal_usd": 2553702.53,
+          "realizable_usd": 30544.09,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "GSbrZ9yiosQ3AjSL2e2imVi5XwesWrbKHJa4ueYqy1ar",
+              "name": "JSOL / SOL",
+              "reserve_usd": 58774.9839,
+              "price_usd": 82.1578653804,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "7e8GrkwsRm5sS5UaKobLJUNu9esmrzg37dqX6aQyuver",
+              "name": "JSOL / USDC",
+              "reserve_usd": 2923.8799,
+              "price_usd": 82.1524088404,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "EXGiDU6yqQVBWesCCvKf4NzzAkE4EaRmuCLeU9zkLy7e",
+              "name": "JSOL / USDC",
+              "reserve_usd": 129.844,
+              "price_usd": 82.1125867771,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 14,
+        "symbol": "USDT",
+        "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "nominal_usd": 1900901.98,
+        "amount": 1893741.214148,
+        "price_usd": 1.0037812802,
+        "sold_tokens": 0.0,
+        "sold_nominal_usd": 0.0,
+        "proceeds_usd": 0.0,
+        "residual_nominal_usd": 1900901.98,
+        "payout": null,
+        "basis": "no usable pool",
+        "stopped": "no pool paying dollars",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 0.0,
+        "input": {
+          "symbol": "USDT",
+          "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "amount": 1893741.214148,
+          "price_usd": 1.0037812802,
+          "nominal_usd": 1900901.98,
+          "realizable_usd": 1847744.94,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "DwqgAMW8pBuqfuP9pTqh9CgQFo4xkDhbsUMmJez2Y92E",
+              "name": "D\u039fGE / USDT",
+              "reserve_usd": 69794845.3449,
+              "price_usd": 1.0021642841386151,
+              "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+            },
+            {
+              "address": "4jB6gtBFRH6hXwktStzeoa8WVSUPdZZy2GFoPX6Gn49u",
+              "name": "\ua4d3\u039fGE / USDT",
+              "reserve_usd": 55139914.5717,
+              "price_usd": 0.9988350072661771,
+              "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+            },
+            {
+              "address": "TJUB4LVTubCpHhccmWZ44vWvchKYYt134mYrwGDgfoW",
+              "name": "DOGE / USDT",
+              "reserve_usd": 46211302.7867,
+              "price_usd": 0.9989274817189746,
+              "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+            }
+          ]
+        }
+      },
+      {
+        "order": 15,
+        "symbol": "WETH",
+        "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+        "nominal_usd": 1420449.58,
+        "amount": 1014.23056897,
+        "price_usd": 1400.5193881494,
+        "sold_tokens": 1014.23056897,
+        "sold_nominal_usd": 1420449.5758962822,
+        "proceeds_usd": 533415.986740985,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 238801.80463974422,
+        "standalone_usd": 772217.7913807292,
+        "input": {
+          "symbol": "WETH",
+          "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+          "amount": 1014.23056897,
+          "price_usd": 1400.5193881494,
+          "nominal_usd": 1420449.58,
+          "realizable_usd": 772217.79,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+              "name": "WETH / SOL",
+              "reserve_usd": 3144155.0943,
+              "price_usd": 1385.32102785,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "4yrHms7ekgTBgJg77zJ33TsWrraqHsCXDtuSZqUsuGHb",
+              "name": "WETH / SOL",
+              "reserve_usd": 169900.7049,
+              "price_usd": 1387.9779225395,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "AU971DrPyhhrpRnmEBp5pDTWL2ny7nofb5vYBjDJkR2E",
+              "name": "WETH / USDC",
+              "reserve_usd": 127237.99,
+              "price_usd": 1385.6072844541,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 16,
+        "symbol": "JLP",
+        "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+        "nominal_usd": 1299417.22,
+        "amount": 400342.458691,
+        "price_usd": 3.2457642007,
+        "sold_tokens": 185811.22623430172,
+        "sold_nominal_usd": 603099.4261994652,
+        "proceeds_usd": 183359.92212949885,
+        "residual_nominal_usd": 696317.7938005348,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 118189.79097023373,
+        "standalone_usd": 301549.7130997326,
+        "input": {
+          "symbol": "JLP",
+          "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+          "amount": 400342.458691,
+          "price_usd": 3.2457642007,
+          "nominal_usd": 1299417.22,
+          "realizable_usd": 412815.58,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "6a3m2EgFFKfsFuQtP4LJJXPcAe3TQYXNyHUjjZpUxYgd",
+              "name": "JLP / SOL",
+              "reserve_usd": 509145.8758,
+              "price_usd": 3.233840997,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "6NUiVmsNjsi4AfsMsEiaezsaV9N4N1ZrD4jEnuWNRvyb",
+              "name": "JLP / USDC",
+              "reserve_usd": 410426.9508,
+              "price_usd": 3.2335526323,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "8e8EiakqpXzeJoZ1h5ZrTSN6SsXXukP2JN2E9N6cFwKm",
+              "name": "JLP / SOL",
+              "reserve_usd": 293847.8164,
+              "price_usd": 3.2442864024,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 17,
+        "symbol": "HYPER",
+        "mint": "7DAXKXCnQ5TbkGB39hAtDs6arMANmjEJKL8f51kGkhm4",
+        "nominal_usd": 965659.78,
+        "amount": 4050000000.0,
+        "price_usd": 0.0002384345146,
+        "sold_tokens": 4050000000.0,
+        "sold_nominal_usd": 965659.78413,
+        "proceeds_usd": 497013.4576512536,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 436874.32829904376,
+        "standalone_usd": 933887.7859502974,
+        "input": {
+          "symbol": "HYPER",
+          "mint": "7DAXKXCnQ5TbkGB39hAtDs6arMANmjEJKL8f51kGkhm4",
+          "amount": 4050000000.0,
+          "price_usd": 0.0002384345146,
+          "nominal_usd": 965659.78,
+          "realizable_usd": 933887.79,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "85MbfBZmECa5iaUfCUZvowQzXgPbrpEbHoTCHjmdwxhV",
+              "name": "HYPER / SOL",
+              "reserve_usd": 62276144.6167,
+              "price_usd": 0.0002384345146,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 18,
+        "symbol": "USDS",
+        "mint": "USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+        "nominal_usd": 613614.52,
+        "amount": 613125.944637,
+        "price_usd": 1.0007968591,
+        "sold_tokens": 357617.85702409653,
+        "sold_nominal_usd": 357902.8280677887,
+        "proceeds_usd": 178951.41403389434,
+        "residual_nominal_usd": 255711.69193221134,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 178951.41403389434,
+        "input": {
+          "symbol": "USDS",
+          "mint": "USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+          "amount": 613125.944637,
+          "price_usd": 1.0007968591,
+          "nominal_usd": 613614.52,
+          "realizable_usd": 226230.66,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "AS5MV3ear4NZPMWXbCsEz3AdbCaXEnq4ChdaWsvLgkcM",
+              "name": "USDS / USDC",
+              "reserve_usd": 674610.3636,
+              "price_usd": 1.0007968591,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "AxqAWNZqozhTn2pkDPgpf5kc5DeBuhLKKNWnt3dLrxdi",
+              "name": "USDS / USDC",
+              "reserve_usd": 26296.6339,
+              "price_usd": 1.0007968884,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "DHXKB9fSff4LjubMFieKxaBrvNY6AzXVwaRLk5N2vs87",
+              "name": "USDS / USDC",
+              "reserve_usd": 17041.1724,
+              "price_usd": 1.0018402805,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 19,
+        "symbol": "IPO",
+        "mint": "44VNSchCkj54iAFPsNMNoGdkD621L6v81N8qvGokvTNY",
+        "nominal_usd": 456474.66,
+        "amount": 4290000000.0,
+        "price_usd": 0.0001064043491,
+        "sold_tokens": 4290000000.0,
+        "sold_nominal_usd": 456474.657639,
+        "proceeds_usd": 3.2110315568276355e-09,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 377469.9892390601,
+        "shared_pool": false,
+        "settlement_cost_usd": 3.4507453268608967e-09,
+        "standalone_usd": 377469.9892390667,
+        "input": {
+          "symbol": "IPO",
+          "mint": "44VNSchCkj54iAFPsNMNoGdkD621L6v81N8qvGokvTNY",
+          "amount": 4290000000.0,
+          "price_usd": 0.0001064043491,
+          "nominal_usd": 456474.66,
+          "realizable_usd": 377469.99,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "F7Q2i9ME83LWgSCwcyq7pw7RsoFBYCX2Vr6sM5V47Chh",
+              "name": "IPO / SOL",
+              "reserve_usd": 4425530.4127,
+              "price_usd": 0.0001064043491,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 20,
+        "symbol": "STKESOL",
+        "mint": "stke7uu3fXHsGqKVVjKnkmj65LRPVrqr4bLG2SJg7rh",
+        "nominal_usd": 336183.84,
+        "amount": 5474.083055762,
+        "price_usd": 61.4137271307,
+        "sold_tokens": 59.44112435327639,
+        "sold_nominal_usd": 3650.5009913741233,
+        "proceeds_usd": 1.0435852559690062e-08,
+        "residual_nominal_usd": 332533.3390086259,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 1825.2504956654109,
+        "shared_pool": false,
+        "settlement_cost_usd": 1.1214922312298243e-08,
+        "standalone_usd": 1825.2504956870616,
+        "input": {
+          "symbol": "STKESOL",
+          "mint": "stke7uu3fXHsGqKVVjKnkmj65LRPVrqr4bLG2SJg7rh",
+          "amount": 5474.083055762,
+          "price_usd": 61.4137271307,
+          "nominal_usd": 336183.84,
+          "realizable_usd": 3621.95,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "9ioPcpgwFCWiqeeY21Nt6VUtP7yr9LvfpiBi5Td6NqAK",
+              "name": "STKESOL / SOL",
+              "reserve_usd": 7323.0372,
+              "price_usd": 61.4137271307,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 21,
+        "symbol": "MAXI",
+        "mint": "3kT5t2SMd54c13XMU33m4VuEM72Cfd9wFWN8qJNnXNdU",
+        "nominal_usd": 211432.97,
+        "amount": 5000000000.0,
+        "price_usd": 4.228659463e-05,
+        "sold_tokens": 5000000000.0,
+        "sold_nominal_usd": 211432.97315,
+        "proceeds_usd": 6.422063113655316e-09,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 209416.1492874783,
+        "shared_pool": false,
+        "settlement_cost_usd": 6.901490653721927e-09,
+        "standalone_usd": 209416.14928749163,
+        "input": {
+          "symbol": "MAXI",
+          "mint": "3kT5t2SMd54c13XMU33m4VuEM72Cfd9wFWN8qJNnXNdU",
+          "amount": 5000000000.0,
+          "price_usd": 4.228659463e-05,
+          "nominal_usd": 211432.97,
+          "realizable_usd": 209416.15,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "5pHGSanRJ127PHLTg8Evn95RsFatxgjQnFojm3saMAA",
+              "name": "MAXI / SOL",
+              "reserve_usd": 63860904.4318,
+              "price_usd": 4.228659463e-05,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 22,
+        "symbol": "EURC",
+        "mint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+        "nominal_usd": 90902.16,
+        "amount": 83964.187252,
+        "price_usd": 1.0826301847,
+        "sold_tokens": 83964.187252,
+        "sold_nominal_usd": 90902.16355281815,
+        "proceeds_usd": 1.605515778413827e-08,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 64566.64979637812,
+        "shared_pool": false,
+        "settlement_cost_usd": 1.7253726634304953e-08,
+        "standalone_usd": 64566.64979641143,
+        "input": {
+          "symbol": "EURC",
+          "mint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+          "amount": 83964.187252,
+          "price_usd": 1.0826301847,
+          "nominal_usd": 90902.16,
+          "realizable_usd": 64566.65,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "ArisQNcbjXPJD7RgPRvysatX3xcfHPTbcTkfD8kDoZ9i",
+              "name": "EURC / USDC",
+              "reserve_usd": 411721.4146,
+              "price_usd": 1.0775048717,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "FgH1dEvyRQoAqJjbUzzKVoM1HYdxTqPwjEF82kDH1kVe",
+              "name": "EURC / SOL",
+              "reserve_usd": 32579.824,
+              "price_usd": 1.0770736297,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "AwaVyGAF3N6K4YRUJk55Ui1GquKhKdD6vTCmVvCzXpKf",
+              "name": "EURC / SOL",
+              "reserve_usd": 10046.9924,
+              "price_usd": 1.0809386314,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 23,
+        "symbol": "JUP",
+        "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "nominal_usd": 54311.5,
+        "amount": 280576.864304,
+        "price_usd": 0.1935708513,
+        "sold_tokens": 280576.864304,
+        "sold_nominal_usd": 54311.502478409864,
+        "proceeds_usd": 1.6857915673344964e-08,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 51203.400605392075,
+        "shared_pool": false,
+        "settlement_cost_usd": 1.8116412966020205e-08,
+        "standalone_usd": 51203.40060542705,
+        "input": {
+          "symbol": "JUP",
+          "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "amount": 280576.864304,
+          "price_usd": 0.1935708513,
+          "nominal_usd": 54311.5,
+          "realizable_usd": 51203.4,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+              "name": "JUP / SOL",
+              "reserve_usd": 1350299.2828,
+              "price_usd": 0.1935708513,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+              "name": "JUP / SOL",
+              "reserve_usd": 398113.24,
+              "price_usd": 0.1927547364,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+              "name": "JUP / USDC",
+              "reserve_usd": 175009.5506,
+              "price_usd": 0.1928185639,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 24,
+        "symbol": "WBTC",
+        "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "nominal_usd": 50686.42,
+        "amount": 1.13901986,
+        "price_usd": 44500.0286133396,
+        "sold_tokens": 1.13901986,
+        "sold_nominal_usd": 50686.41636116207,
+        "proceeds_usd": 3.2110315568275756e-09,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 46676.846688831734,
+        "shared_pool": false,
+        "settlement_cost_usd": 3.450745326860979e-09,
+        "standalone_usd": 46676.8466888384,
+        "input": {
+          "symbol": "WBTC",
+          "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "amount": 1.13901986,
+          "price_usd": 44500.0286133396,
+          "nominal_usd": 50686.42,
+          "realizable_usd": 46676.85,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+              "name": "WBTC / SOL",
+              "reserve_usd": 1182344.479,
+              "price_usd": 44143.9449182102,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "3sehQcVywWcFJZ1ri3NmJ7MRkrXbViJMRNN5b6kz8Mqn",
+              "name": "WBTC / USDC",
+              "reserve_usd": 90920.6403,
+              "price_usd": 44156.1197673903,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "4kdxjt8pKEW4qV4ji4HANixwswDJw3Egn8L4x2BEWQqT",
+              "name": "WBTC / SOL",
+              "reserve_usd": 81009.0049,
+              "price_usd": 44169.0029233343,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 25,
+        "symbol": "CASH",
+        "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+        "nominal_usd": 23644.16,
+        "amount": 23556.505459,
+        "price_usd": 1.0037210012,
+        "sold_tokens": 23556.505459,
+        "sold_nominal_usd": 23644.159244080744,
+        "proceeds_usd": 2.0871705119379115e-08,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 23102.116087149807,
+        "shared_pool": false,
+        "settlement_cost_usd": 2.2429844624596444e-08,
+        "standalone_usd": 23102.11608719311,
+        "input": {
+          "symbol": "CASH",
+          "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+          "amount": 23556.505459,
+          "price_usd": 1.0037210012,
+          "nominal_usd": 23644.16,
+          "realizable_usd": 23102.12,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "3wijQvPKm6jHQrAkfPpok5o8WjCWPm1DGG17NmeW8q1w",
+              "name": "CASH / USDC",
+              "reserve_usd": 2661050.1468,
+              "price_usd": 1.0008876933,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "4FXYufEqW2iFMLdfq5Z6PyvKHXrXT5nsNfWN92hTAbuw",
+              "name": "CASH / SOL",
+              "reserve_usd": 21742.4551,
+              "price_usd": 1.0017945558,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "FmXTEwVEy8cjoApSeBfbVgqtp8ysZ5GWoKhcbWjTNXBi",
+              "name": "CASH / SOL",
+              "reserve_usd": 665.3433,
+              "price_usd": 1.0012925209,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 26,
+        "symbol": "FDUSD",
+        "mint": "9zNQRsGLjNKwCUU5Gq5LR8beUCPzQMVMqKAi3SSZh54u",
+        "nominal_usd": 17897.2,
+        "amount": 17946.912796,
+        "price_usd": 0.997230061,
+        "sold_tokens": 8710.87149400866,
+        "sold_nominal_usd": 8686.742911333416,
+        "proceeds_usd": 4343.371455666708,
+        "residual_nominal_usd": 9210.457088666584,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 4343.371455666708,
+        "input": {
+          "symbol": "FDUSD",
+          "mint": "9zNQRsGLjNKwCUU5Gq5LR8beUCPzQMVMqKAi3SSZh54u",
+          "amount": 17946.912796,
+          "price_usd": 0.997230061,
+          "nominal_usd": 17897.2,
+          "realizable_usd": 5849.69,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "JCFBoXNyFu9eLaskXm11qxSdx6x7i3LK8pETJE2LRGt2",
+              "name": "FDUSD / USDC",
+              "reserve_usd": 14112.8559,
+              "price_usd": 1.0003860039,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "68soqftZg4HL1Dcis5hMgkLKU9qyC8qbn5JzLhrxhgi9",
+              "name": "FDUSD / USDT",
+              "reserve_usd": 2747.607,
+              "price_usd": 0.997230061,
+              "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+            },
+            {
+              "address": "4th1WFhr5bP4j2aVTmvzNtutVt2kc91TVfTF1zEvGjHY",
+              "name": "FDUSD / USDC",
+              "reserve_usd": 525.7447,
+              "price_usd": 0.9876543106,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 27,
+        "symbol": "UXD",
+        "mint": "7kbnvuGBxxj8AG9qp8Scn56muWGaRaFqxg1FsRp3PaFT",
+        "nominal_usd": 15437.87,
+        "amount": 15385.985838,
+        "price_usd": 1.0033724034,
+        "sold_tokens": 15385.985838,
+        "sold_nominal_usd": 15437.873588952423,
+        "proceeds_usd": 8916.25151870234,
+        "residual_nominal_usd": 0.0,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 8916.25151870234,
+        "input": {
+          "symbol": "UXD",
+          "mint": "7kbnvuGBxxj8AG9qp8Scn56muWGaRaFqxg1FsRp3PaFT",
+          "amount": 15385.985838,
+          "price_usd": 1.0033724034,
+          "nominal_usd": 15437.87,
+          "realizable_usd": 8916.25,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "4xqyRGWMRkfVo7GH74aryKjSLcpQiVHGAZY4u1n6wAbZ",
+              "name": "UXD / USDC",
+              "reserve_usd": 42194.9703,
+              "price_usd": 1.0033724034,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "GLNvG5Ly4cK512oQeJqnwLftwfoPZ4skyDwZWzxorYQ9",
+              "name": "UXD / USDC",
+              "reserve_usd": 174.6436,
+              "price_usd": 0.9951322631,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "39Tx61Za1sQ7tCGvqhuPPUV2m7s5u1rPpKGmfiLiCNCW",
+              "name": "UXD / USDT",
+              "reserve_usd": 19.603,
+              "price_usd": 1.001173672,
+              "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+            }
+          ]
+        }
+      },
+      {
+        "order": 28,
+        "symbol": "USD1",
+        "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+        "nominal_usd": 12087.91,
+        "amount": 12043.665425000001,
+        "price_usd": 1.0036736168,
+        "sold_tokens": 12043.665425000001,
+        "sold_nominal_usd": 12087.90923663886,
+        "proceeds_usd": 12001.713701276018,
+        "residual_nominal_usd": 0.0,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 12001.713701276018,
+        "input": {
+          "symbol": "USD1",
+          "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+          "amount": 12043.665425000001,
+          "price_usd": 1.0036736168,
+          "nominal_usd": 12087.91,
+          "realizable_usd": 12001.71,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "BCDdHonby65iduz3Ev3c9v5XjNkzyu5e56KRFHpBM4T9",
+              "name": "USD1 / USDC",
+              "reserve_usd": 9940503.7922,
+              "price_usd": 1.0011131934,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "AQAGYQsdU853WAKhXM79CgNdoyhrRwXvYHX6qrDyC1FS",
+              "name": "USD1 / SOL",
+              "reserve_usd": 3395834.1737,
+              "price_usd": 1.0017642309,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "HrWp3QR3hNeVy6tEZtcpsjwEiGgKJuL1NDP84EaaU2Nh",
+              "name": "USD1 / USDC",
+              "reserve_usd": 203704.5174,
+              "price_usd": 1.0012963581,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 29,
+        "symbol": "JTO",
+        "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+        "nominal_usd": 11542.31,
+        "amount": 73903.108107045,
+        "price_usd": 0.1561816904,
+        "sold_tokens": 73903.108107045,
+        "sold_nominal_usd": 11542.312349972231,
+        "proceeds_usd": 8.830336781275672e-09,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 9848.26999794075,
+        "shared_pool": false,
+        "settlement_cost_usd": 9.489549648867724e-09,
+        "standalone_usd": 9848.269997959069,
+        "input": {
+          "symbol": "JTO",
+          "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "amount": 73903.108107045,
+          "price_usd": 0.1561816904,
+          "nominal_usd": 11542.31,
+          "realizable_usd": 9848.27,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "2UhFnySoJi6c89aydGAGS7ZRemo2dbkFRhvSJqDX4gHJ",
+              "name": "JTO / SOL",
+              "reserve_usd": 107863.4361,
+              "price_usd": 0.1567847736,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "93MjUKNKxazKmgS3GBX2Gj2BttEjJUyi7NYeyDHdHSc2",
+              "name": "JTO / USDC",
+              "reserve_usd": 13869.0321,
+              "price_usd": 0.1573262403,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "JVoPtWWDsRcLvQosu5fWc2CaNF6jEtJzbxdPtcEuvZo",
+              "name": "JTO / SOL 1%",
+              "reserve_usd": 11773.4032,
+              "price_usd": 0.156228753,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 30,
+        "symbol": "bbSOL",
+        "mint": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+        "nominal_usd": 4258.77,
+        "amount": 60.797125512,
+        "price_usd": 70.0487986369,
+        "sold_tokens": 60.797125512,
+        "sold_nominal_usd": 4258.765602692424,
+        "proceeds_usd": 4.816547335241248e-09,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 4222.605259850533,
+        "shared_pool": false,
+        "settlement_cost_usd": 5.1761179902914844e-09,
+        "standalone_usd": 4222.605259860526,
+        "input": {
+          "symbol": "bbSOL",
+          "mint": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+          "amount": 60.797125512,
+          "price_usd": 70.0487986369,
+          "nominal_usd": 4258.77,
+          "realizable_usd": 4222.61,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "87pbGHxigtjdMovzkAAFEe8XFVTETjDomoEFfpSFd2yD",
+              "name": "bbSOL / SOL",
+              "reserve_usd": 1533450.3497,
+              "price_usd": 70.0487986369,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 31,
+        "symbol": "USDH",
+        "mint": "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX",
+        "nominal_usd": 3527.86,
+        "amount": 3527.509651,
+        "price_usd": 1.0000997615,
+        "sold_tokens": 3036.643766866902,
+        "sold_nominal_usd": 3036.94670700405,
+        "proceeds_usd": 1518.473353502025,
+        "residual_nominal_usd": 490.9132929959501,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": "paid under 50% of screen price",
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 1518.473353502025,
+        "input": {
+          "symbol": "USDH",
+          "mint": "USDH1SM1ojwWUga67PGrgFWUHibbjqMvuMaDkRJTgkX",
+          "amount": 3527.509651,
+          "price_usd": 1.0000997615,
+          "nominal_usd": 3527.86,
+          "realizable_usd": 1632.71,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "AiZa55wSymdzwU9VDoWBrjizFjHdzDJFRNks2enP35sw",
+              "name": "USDH / SOL",
+              "reserve_usd": 2494.625,
+              "price_usd": 0.9977944335,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "3mZwVQFFngA4PugyLNEgN4b31QHGpX8z1rdBDKK1nW9f",
+              "name": "USDH / USDC",
+              "reserve_usd": 2082.4304,
+              "price_usd": 0.9978109738,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "963Do8Jw6aKaRB7YLorAGrqAJqhWqVGAStkewfne1SX5",
+              "name": "USDH / USDT",
+              "reserve_usd": 1531.311,
+              "price_usd": 0.9965172643,
+              "quote_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+            }
+          ]
+        }
+      },
+      {
+        "order": 32,
+        "symbol": "tBTC",
+        "mint": "6DNSN2BJsaPFdFFc1zP37kkeNe4Usc1Sqkzr9C9vPWcU",
+        "nominal_usd": 1206.52,
+        "amount": 0.0272071,
+        "price_usd": 44345.9575403966,
+        "sold_tokens": 0.0272071,
+        "sold_nominal_usd": 1206.5249013973244,
+        "proceeds_usd": 1172.9210846613273,
+        "residual_nominal_usd": 0.0,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 1172.9210846613273,
+        "input": {
+          "symbol": "tBTC",
+          "mint": "6DNSN2BJsaPFdFFc1zP37kkeNe4Usc1Sqkzr9C9vPWcU",
+          "amount": 0.0272071,
+          "price_usd": 44345.9575403966,
+          "nominal_usd": 1206.52,
+          "realizable_usd": 1172.92,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "EpxDiydzsgryHuPr8bcYPcC6zMA1Hg3wPeE7GSjt7kE6",
+              "name": "tBTC / USDC",
+              "reserve_usd": 143374.607,
+              "price_usd": 43936.0185062958,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "4sxoqoWAkBc1443t65746K9yoKLkLocbinNeQCLak6tX",
+              "name": "tBTC / SOL",
+              "reserve_usd": 5651.3607,
+              "price_usd": 43829.2141213186,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 33,
+        "symbol": "BLZE",
+        "mint": "BLZEEuZUBVqFhj8adcCFPJvPVCiCyVmh3hkJMrU8KuJA",
+        "nominal_usd": 273.28,
+        "amount": 3162754.818377003,
+        "price_usd": 8.640623172e-05,
+        "sold_tokens": 3162754.818377003,
+        "sold_nominal_usd": 273.28172571022986,
+        "proceeds_usd": 256.72017011786664,
+        "residual_nominal_usd": 0.0,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 256.72017011786664,
+        "input": {
+          "symbol": "BLZE",
+          "mint": "BLZEEuZUBVqFhj8adcCFPJvPVCiCyVmh3hkJMrU8KuJA",
+          "amount": 3162754.818377003,
+          "price_usd": 8.640623172e-05,
+          "nominal_usd": 273.28,
+          "realizable_usd": 256.72,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "8eoPffvvhYosGwbpa11UnQxBisCe6dD2HeLiJWUJb5x4",
+              "name": "BLZE / USDC",
+              "reserve_usd": 5073.2349,
+              "price_usd": 8.694404523e-05,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "9XzJpnEti2v4kSf1nGCC4gyysj5wumAve1Fza3sx5eei",
+              "name": "BLZE / USDC",
+              "reserve_usd": 2239.0595,
+              "price_usd": 8.660699764e-05,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "HGSV83KF86XPtwEY47owTWzFjtmqx6534VacUTX8bL74",
+              "name": "BLZE / USDC 1%",
+              "reserve_usd": 972.2731,
+              "price_usd": 8.6422159e-05,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            }
+          ]
+        }
+      },
+      {
+        "order": 34,
+        "symbol": "SOL",
+        "mint": "So11111111111111111111111111111111111111112",
+        "nominal_usd": 87.47,
+        "amount": 1.482568367,
+        "price_usd": 58.997170874,
+        "sold_tokens": 1.482568367,
+        "sold_nominal_usd": 87.46733928028614,
+        "proceeds_usd": 4.013789446034359e-09,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 84.32227549428305,
+        "shared_pool": false,
+        "settlement_cost_usd": 4.3134316585762365e-09,
+        "standalone_usd": 84.32227550261027,
+        "input": {
+          "symbol": "SOL",
+          "mint": "So11111111111111111111111111111111111111112",
+          "amount": 1.482568367,
+          "price_usd": 58.997170874,
+          "nominal_usd": 87.47,
+          "realizable_usd": 84.32,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "9wMeqFAU2S3ac9qkzgfiVcw2T6d8NsEhpwQWkpwmqh9b",
+              "name": "XRP / SOL",
+              "reserve_usd": 658925937.2722,
+              "price_usd": 57.0469645205212,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "3KXuv91j2EcrgvG4QZAEHeWMGMcJZMLG5tvuqucyS1mh",
+              "name": "INFINITE / SOL",
+              "reserve_usd": 143892627.4112,
+              "price_usd": 56.0439461520612,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "DXMg8yu8tWjmRLzCsSJZLnLyunLXwH1tVWAGz6Vki4Yv",
+              "name": "Blepp / SOL",
+              "reserve_usd": 124335253.1984,
+              "price_usd": 56.483520356997275,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 35,
+        "symbol": "GRND",
+        "mint": "GRNDYDpqwpCm6jVxpbh4xT5AM4r3p391qYsKTHqgaET2",
+        "nominal_usd": 24.85,
+        "amount": 1.645266,
+        "price_usd": 15.1011423499,
+        "sold_tokens": 1.645266,
+        "sold_nominal_usd": 24.845396069450572,
+        "proceeds_usd": 2.4082736676206088e-09,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 24.71823660942157,
+        "shared_pool": false,
+        "settlement_cost_usd": 2.588058995145742e-09,
+        "standalone_usd": 24.718236614417904,
+        "input": {
+          "symbol": "GRND",
+          "mint": "GRNDYDpqwpCm6jVxpbh4xT5AM4r3p391qYsKTHqgaET2",
+          "amount": 1.645266,
+          "price_usd": 15.1011423499,
+          "nominal_usd": 24.85,
+          "realizable_usd": 24.72,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "4biQrAVeb65DeoANENdcqvRDMp8QZ8qhHoazLj4t6Uxb",
+              "name": "GRND / USDC",
+              "reserve_usd": 19190.7262,
+              "price_usd": 15.1011423499,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "7u6RmnxZ1xjagNt2PJ2yJQViCajtc4CAUGUR2zwwcNJy",
+              "name": "GRND / SOL",
+              "reserve_usd": 5290.0167,
+              "price_usd": 15.0819866708,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "5rt8xuz2wAEJbC4E65wGKDrK67VMMZjWP29ABf29fFqs",
+              "name": "GRND / SOL",
+              "reserve_usd": 1144.4675,
+              "price_usd": 15.1106964336,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 36,
+        "symbol": "Bonk",
+        "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "nominal_usd": 14.8,
+        "amount": 8328147.7738,
+        "price_usd": 1.776749443e-06,
+        "sold_tokens": 8328147.7738,
+        "sold_nominal_usd": 14.797031918320839,
+        "proceeds_usd": 2.6491010343826365e-08,
+        "residual_nominal_usd": 0.0,
+        "payout": "sol",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 14.656678293772938,
+        "shared_pool": false,
+        "settlement_cost_usd": 2.8468648946603138e-08,
+        "standalone_usd": 14.656678348732598,
+        "input": {
+          "symbol": "Bonk",
+          "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "amount": 8328147.7738,
+          "price_usd": 1.776749443e-06,
+          "nominal_usd": 14.8,
+          "realizable_usd": 14.66,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+              "name": "Bonk / SOL",
+              "reserve_usd": 175321.1308,
+              "price_usd": 1.765355747e-06,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            },
+            {
+              "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+              "name": "Bonk / USDC",
+              "reserve_usd": 173364.1525,
+              "price_usd": 1.765324268e-06,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+              "name": "Bonk / SOL",
+              "reserve_usd": 76940.5574,
+              "price_usd": 1.748841732e-06,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      },
+      {
+        "order": 37,
+        "symbol": "DOOD",
+        "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+        "nominal_usd": 10.07,
+        "amount": 9848.0,
+        "price_usd": 0.001022203735,
+        "sold_tokens": 9848.0,
+        "sold_nominal_usd": 10.06666238228,
+        "proceeds_usd": 10.004709123447565,
+        "residual_nominal_usd": 0.0,
+        "payout": "usdc",
+        "basis": "pool model",
+        "stopped": null,
+        "unconverted_usd": 0.0,
+        "shared_pool": false,
+        "settlement_cost_usd": 0.0,
+        "standalone_usd": 10.004709123447565,
+        "input": {
+          "symbol": "DOOD",
+          "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+          "amount": 9848.0,
+          "price_usd": 0.001022203735,
+          "nominal_usd": 10.07,
+          "realizable_usd": 10.0,
+          "sellable_pct": 100.0,
+          "method": "pool-model",
+          "pools": [
+            {
+              "address": "5KXE8RMF7iW9Ptn665AHfzsMFjYb4LV2Ta8eZEtsTwWC",
+              "name": "DOOD / USDC",
+              "reserve_usd": 421435.0464,
+              "price_usd": 0.001019018078,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "5wRj5DPdM6Jd84B7reRwUMmerEk4T2PFsZDJQ5boYsic",
+              "name": "DOOD / USDC",
+              "reserve_usd": 115759.6559,
+              "price_usd": 0.001017177409,
+              "quote_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            {
+              "address": "G756EBoowvTzgstJwZj7Z4W35doavq8FcYpRNVjvk9DK",
+              "name": "DOOD / SOL",
+              "reserve_usd": 1570.6685,
+              "price_usd": 0.001004028935,
+              "quote_mint": "So11111111111111111111111111111111111111112"
+            }
+          ]
+        }
+      }
+    ],
+    "method": "Positions are sold in one pass, largest screen value first, at the published live quote where one exists and on the pool curve otherwise. Pools are shared: a sale leaves less depth for the next one. A position stops selling when the sale pays less than 50% of its screen price, and what is left is reported as residual inventory. Proceeds paid in SOL are pushed through one shared SOL/USDC pool, because that is the market they all have to clear.",
+    "caveat": "What this establishes: the model's own shared state is honoured, so two positions that name the same pool cannot both sell into it, and every SOL payout is charged against one settlement market. What it does not establish: a live quote is a market observation, not a route we can re-run, and liquidity the router reaches outside CoinGecko's pool list (staking and perp venues) is not visible here \u2014 so a quoted sale is neither fully re-priced nor proven to coexist with the next one. The sequence is an accounting of the liquidity we can see, not a signed transaction.",
+    "as_of": "2026-12-06T03:25:35Z",
+    "wallet": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
+    "build": {
+      "version": "0.7.0",
+      "id": "0.7.0-2026-12-06-sequence"
+    },
+    "headline": {
+      "nominal_usd": 402262404.61,
+      "realizable_usd": 97633470.77,
+      "portfolio_usd": 91328794.09,
+      "portfolio_gap_usd": 6304676.68,
+      "portfolio_gap_pct": 6.5,
+      "method_gap_usd": 4590617.98,
+      "sequencing_cost_usd": 925603.73,
+      "sold_nominal_usd": 160391487.79,
+      "unsold_nominal_usd": 241870916.82,
+      "impact_usd": 62758017.02,
+      "sentence": "Your wallet shows $402,262,405 across the holdings we could estimate. Today, buyers' best quotes would pay about $97,633,471 for $160,391,488 of it \u2014 $62,758,017 of that screen value goes to price impact \u2014 and the other $241,870,917 is screen value that no quote we could get would pay for at any of the sizes we tried, so those tokens stay in the wallet. Sold all at once instead of one position at a time, the same book returns $91,328,794, $6,304,677 less: $4,590,618 because a position priced on the pool curve is valued below its own quote, $925,604 because the sales share one SOL/USDC settlement market and each leaves less depth behind, and $788,455 of SOL left unconverted rather than sold under the floor. Another 65 position(s) worth $26,155,485 could not be estimated."
+    }
+  }
 }
