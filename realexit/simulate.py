@@ -333,10 +333,18 @@ def build_simulation(rows, *, sol_pools=None, floor_pct=PRICE_FLOOR_PCT, fee_bps
 
 
 def _dominant_quote(items):
+    """What the sale actually pays out in, weighted by the depth it draws on.
+
+    Counting pools would call a $10 m SOL pool and a $1 k USDC pool a tie; the
+    money comes from the deep one, so the depth decides the payout asset.
+    """
     if not items:
         return None
-    sol = sum(1 for item in items if item.get("quote") == "sol")
-    return "sol" if sol * 2 > len(items) else "usdc"
+    total = sum(float(item.get("usd") or 0) for item in items)
+    if total <= 0:
+        return None
+    sol = sum(float(item.get("usd") or 0) for item in items if item.get("quote") == "sol")
+    return "sol" if sol * 2 > total else "usdc"
 
 
 def sol_quote_pools(report_rows, sol_pools):

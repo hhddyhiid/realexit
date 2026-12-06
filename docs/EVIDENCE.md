@@ -5,21 +5,21 @@ Every report carries the build id of the service that produced it (`build`), and
 results, so an evidence file can be reconciled with the code that served it.
 
 Run captured by `python3 ops/verify_live.py --json docs/evidence/verify-live-2026-12-06.json`
-at **2026-12-06T03:42:00Z** (= 11:42 HKT).
+at **2026-12-06T03:53:56Z** (= 11:53 HKT).
 
 **Service:** `realexit` version `0.7.0`, build `0.7.0-2026-12-06-sequence`,
 CoinGecko key configured: `True`.
 
 | Wallet | Token accounts | Screen value | Exit today (quotes) | Sold in one pass | Estimated rows | Disclosed, not estimated | No price | Response |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `C8kCGN…TyzZ` | 32 | $2,695 | $2,442 | $2,442 | 24 | 8 | 0 | 2,674 ms (0.9 s warm) |
-| `8X8ZVr…xYW6` | 175 | $487 | $477 | $476 | 30 | 80 | 65 | 4,569 ms (0.9 s warm) |
-| `9DrvZv…Wpmo` | 346 | $402,097,805 | $99,224,280 | **$93,273,526** | 37 | 65 | 244 | 6,410 ms cold (1.3 s warm) |
+| `C8kCGN…TyzZ` | 32 | $2,632 | $2,515 | $2,515 | 24 | 8 | 0 | 3,153 ms (0.9 s warm) |
+| `8X8ZVr…xYW6` | 175 | $486 | $475 | $474 | 30 | 80 | 65 | 5,495 ms (0.9 s warm) |
+| `9DrvZv…Wpmo` | 346 | $401,510,602 | $98,938,248 | **$93,035,711** | 37 | 65 | 244 | 6,573 ms cold (1.3 s warm) |
 
-For the fund wallet the accounting is exact and checkable: $162,001,094 of screen value is in
-the sale, $62,776,815 of it is price impact, $99,224,280 is the cash, and $240,096,711 is screen
+For the fund wallet the accounting is exact and checkable: $164,776,761 of screen value is in
+the sale, $65,838,513 of it is price impact, $98,938,248 is the cash, and $236,733,841 is screen
 value that no quote we could get would pay for at any size tried (it stays in the wallet). Under
-the one-pass simulation the same book returns $93,273,526.
+the one-pass simulation the same book returns $93,035,711.
 
 The verifier also re-runs the arithmetic and asserts that
 
@@ -55,21 +55,21 @@ deployment (`--base`) as an acceptance check.
 ## The portfolio exit simulation
 
 `docs/evidence/exit-simulation-latest.json`, captured from the same live service at
-**2026-12-06T03:42:14Z**, from the same fetch as the headline above, sells the fund
+**2026-12-06T03:54:12Z**, from the same fetch as the headline above, sells the fund
 wallet's 37 estimated positions once, largest first, against shared pool state:
 
 | | Amount |
 |---|---:|
-| Quoted one position at a time | $99,224,280 |
-| Each position sold alone, same floor and same settlement hop | $94,364,701 |
-| **Sold in one pass, in order** | **$93,273,526** |
-| Sequencing cost (what sharing adds) | $1,091,175 |
-| The sequence's own SOL/USDC hop (a standalone sale pays one too) | $1,373,471 |
-| Screen value left in the wallet | $283,801,003 |
+| Quoted one position at a time | $98,938,248 |
+| Each position sold alone, same floor and same settlement hop | $94,080,746 |
+| **Sold in one pass, in order** | **$93,035,711** |
+| Sequencing cost (what sharing adds) | $1,045,034 |
+| The sequence's own SOL/USDC hop (a standalone sale pays one too) | $1,324,950 |
+| Screen value left in the wallet | $280,337,546 |
 
 Rules, all printed in the file: largest screen value first; a 50 % price floor per
 position; one pool object shared by every position that lists it; SOL payouts pushed
-through the deepest SOL/USDC pool CoinGecko lists ($13,784,480 deep that minute); a
+through the deepest SOL/USDC pool CoinGecko lists ($13,798,789 deep that minute); a
 live quote is sold as published, not re-modelled, but still draws down its pool.
 
 The published block carries, for every step, the sale and the pool snapshot it used.
