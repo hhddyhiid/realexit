@@ -305,6 +305,13 @@ Errors are a stable contract: `400 bad_wallet`, `404 wallet_not_found`, `429 rat
 - Native SOL is priced from CoinGecko but not routed through Jupiter (it is already the quote asset).
 - The headline moves between runs when Jupiter's routing changes: a token that had a route a minute ago may fall back to the pool model, which is more conservative. The report says which method priced each row, and the evidence files keep the timestamps.
 
+## Hackathon entry
+
+Built for the CoinGecko × Superteam **Long Tail** hackathon, Consumer Apps track, 1–15 December
+2026. New work, started 5 December 2026 on a fresh repository — no earlier project was reused.
+The CoinGecko Analyst key lives only in the server's environment (see `.env.example`); nothing in
+the page or the repo carries it.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Market data is provided by CoinGecko under their API terms; RealExit is not affiliated with CoinGecko or Solana.
