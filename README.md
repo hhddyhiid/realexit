@@ -6,7 +6,7 @@ RealExit reads a public Solana wallet and estimates what its holdings would actu
 
 - Live demo → **https://sol.amerb.com**
 - How accurate is it? → **https://sol.amerb.com/validation** (the model measured against live quotes, size by size)
-- 3.5 minute demo video → **https://check.amerb.com/realexit/demo.mp4?v=5** (recorded against this build: the three wallets, the one-pass exit simulation and its per-sale order, a dSOL position whose route stops at a fraction of itself, and the validation page it is measured on)
+- 3-minute demo video (2:59) → **https://check.amerb.com/realexit/demo-3min.mp4** — the cut the Long Tail entry links; the longer 3:34 version, with the dust-wallet section, is **https://check.amerb.com/realexit/demo.mp4?v=5** (recorded against this build: the three wallets, the one-pass exit simulation and its per-sale order, a dSOL position whose route stops at a fraction of itself, and the validation page it is measured on)
 
 [![Landing page](docs/screenshots/laptop-empty.png)](https://sol.amerb.com)
 
