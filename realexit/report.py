@@ -71,7 +71,7 @@ def _rpc_error(exc):
 
 
 def _quote(deps, mint, amount, decimals, fresh=False):
-    if mint == USDC_MINT:  # already dollars; the router has no USDC -> USDC market
+    if mint in STABLE_MINTS:  # already dollars; the router has no USD -> USD market
         return {"out_usd": float(amount), "impact_pct": 0.0, "route": "stablecoin, 1:1"}
     try:
         raw_amount = int(round(amount * (10 ** decimals)))
@@ -373,6 +373,13 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
             pool_result = realise(item["amount"], model_pools)
         row_pools[mint] = model_pools
         top_quote = quote_sizes.get(100)
+        if mint in STABLE_MINTS and nominal is not None:
+            # A stablecoin is dollars: one USDT is one dollar, whether or not this row
+            # received a quote (only the deepest rows do) and whatever the pools pay.
+            for leg in legs:
+                leg["out_usd"] = leg["nominal_usd"]
+                leg["haircut_pct"] = 0.0
+                leg["method"] = "router"
         real = legs[-1]["out_usd"]
         method = legs[-1]["method"]
         if real is not None and nominal is not None and real > nominal:
