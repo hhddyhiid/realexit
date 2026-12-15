@@ -278,7 +278,19 @@ python3 ops/calibrate_big.py --verify out.json     # offline, no key, no network
 
 Errors are a stable contract: `400 bad_wallet`, `404 wallet_not_found`, `429 rate_limited`, `503 upstream_busy`, `500 internal`, each as `{"ok": false, "error": {"code", "message"}}`.
 
-## What changed in this version (0.7.0)
+## What changed in this version (0.7.1)
+
+- **A stablecoin is dollars, at 1:1 — including its screen value.** USDC and USDT rows used to be
+  valued at the market feed's peg price (0.9988 for USDC) and then, when a wallet held enough of
+  them to fall outside the quote budget, sold through a SOL/USDC pool for a 1.8 % haircut. One USDC
+  is one dollar: the row's price, its screen value and its exit are now the same number, the peg
+  wobble is no longer printed as a loss, and stables are quoted first so that 1:1 is never replaced
+  by pool depth. `python3 ops/verify_live.py` used to end on
+  `FAIL USDC: exit … should be 1:1 with its balance`; it now passes on all three demo wallets.
+  The recorded evidence files below are from the 0.7.0 run; the method is unchanged apart from
+  this, and the live deployment reports `0.7.1-2026-12-15-usdc-1to1`.
+
+## What changed in 0.7.0
 
 - **A one-pass exit simulation.** The covered book is sold once, largest first, against shared pool state, with a 50 % price floor and a shared SOL/USDC settlement market. The report publishes the quoted total, the one-pass total and the difference, the per-step order and the residual inventory; `/validation` publishes the whole run, and `ops/simulate_exit.py` replays it offline from its own inputs.
 - **The headline quotes the sequence, not just the sum.** The sentence now names what the difference is made of: the pool-model rows that are valued below their own quotes, and the settlement cost of selling in sequence.

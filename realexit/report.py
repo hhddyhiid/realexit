@@ -8,8 +8,8 @@ from datetime import datetime, timezone
 
 from .config import (ANALYZE_MAX, BUILD_ID, JUPITER_MAX_TOKENS, MAX_PRICE_TOKENS, POOLS_CHECK_MAX,
                      SOL_MINT, USDC_MINT, VERSION)
-from .exit_model import (POOL_PRICE_TOLERANCE, counts_as_usd, ladder, realise, reasons, select_pools,
-                         verdict)
+from .exit_model import (POOL_PRICE_TOLERANCE, STABLE_MINTS, counts_as_usd, ladder, realise, reasons,
+                         select_pools, verdict)
 from .coingecko import pool_age_days
 from .http import HttpError, url_with_query
 from .simulate import build_simulation, settlement_needed
@@ -168,6 +168,12 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
         item["price_usd"] = price
         item["price_source"] = "market" if price is not None else None
         item["nominal_usd"] = item["amount"] * price if price is not None else None
+        if item["mint"] in STABLE_MINTS and item["amount"] and price is not None:
+            # A stablecoin is dollars already. One USDC is one dollar whatever the
+            # market feed's 0.9988 says: the peg wobble is not a haircut, and the row
+            # would otherwise print a loss on money that never left dollars.
+            item["price_usd"] = 1.0
+            item["nominal_usd"] = float(item["amount"])
 
     ranked = sorted(balances, key=lambda b: (b["nominal_usd"] is not None, b["nominal_usd"] or 0), reverse=True)
     deep = ranked[:deps.analyze_max]
@@ -226,7 +232,13 @@ def build_report(wallet: str, deps: Dependencies) -> dict:
     # Re-sort if a missing batch price was recovered from pools.
     deep.sort(key=lambda b: (b["nominal_usd"] is not None, b["nominal_usd"] or 0), reverse=True)
     quote_candidates = [b for b in deep if b.get("amount", 0) > 0 and b.get("price_usd") is not None]
-    quote_candidates = quote_candidates[:deps.jupiter_max]
+    # A stablecoin is dollars already: its "quote" is 1:1 with the balance, not a swap
+    # through a pool. Asking about it first keeps that 1:1 out of the pool model, where
+    # a SOL/USDC pool's depth would otherwise charge a stable a haircut it cannot have
+    # (and our own verifier rejects: "USDC exit should be 1:1 with its balance").
+    stable_first = [b for b in quote_candidates if b.get("mint") in STABLE_MINTS]
+    _rest = [b for b in quote_candidates if b.get("mint") not in STABLE_MINTS]
+    quote_candidates = (stable_first + _rest)[:deps.jupiter_max]
 
     def quote_all(item):
         sizes = {pct: _quote(deps, item["mint"], item["amount"] * pct / 100,
