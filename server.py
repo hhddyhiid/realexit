@@ -73,6 +73,13 @@ def validation():
     return send_from_directory(app.static_folder, "validation.html")
 
 
+@app.get("/blog")
+@app.get("/blog/")
+def blog():
+    """The build-notes article (Long Tail Bonus Bounty entry). Assets live under static/blog/assets/."""
+    return send_from_directory(os.path.join(app.static_folder, "blog"), "index.html")
+
+
 @app.get("/api/validation")
 def api_validation():
     """The published calibration run. Served as-is so the page and the README

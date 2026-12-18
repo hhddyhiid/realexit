@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f5">
+<title>Your wallet says $404M. Today it is worth $81M. — RealExit build notes</title>
+<meta name="description" content="What we learned building RealExit, a read-only Solana exit-liquidity checker, on the CoinGecko API, Solana RPC and Jupiter: the traps in onchain wallet data, the stablecoin haircut we shipped by accident, and how a phone app went from 13 seconds to 0.2.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RealExit">
+<meta property="og:title" content="Your wallet says $404M. Today it is worth $81M. — RealExit build notes">
+<meta property="og:description" content="Field notes from building RealExit with the CoinGecko API, Solana RPC and Jupiter — real numbers, real bugs, and what we would tell the next builder.">
+<meta property="og:url" content="https://sol.amerb.com/blog/">
+<meta property="og:image" content="https://sol.amerb.com/blog/assets/realexit-live-report.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sol.amerb.com/blog/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23176947'/%3E%3Cpath d='M10 21l11-11M13 10h8v8' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#16241f;--muted:#53655e;--line:#dce5df;--paper:#fff;--bg:#f4f6f5;--green:#176947;--green-deep:#183c2c;--green-pale:#e6f2eb;--amber:#734900;--amber-bg:#fff1d2;--shadow:0 16px 50px #173d2b0d}
+*{box-sizing:border-box}html{min-width:320px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:19px;line-height:1.62}
+a{color:#145f43;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:#0c3d2a}
+.wrap{width:min(100% - 32px,820px);margin-inline:auto}
+.top{border-bottom:1px solid var(--line);background:rgba(244,246,245,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:16px 0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green);text-decoration:none}
+.brand-mark{width:25px;height:25px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:15px}
+.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:13px;font-weight:650}
+.top nav a{color:#145f43;text-decoration:none;border-bottom:1px solid #bcd6c7}
+.hero{padding:54px 0 8px}
+.kicker{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0 0 18px}
+h1{font-size:clamp(40px,6.6vw,68px);line-height:1.04;letter-spacing:-.045em;margin:0 0 22px;max-width:100%;font-weight:700}
+.lede{font-size:clamp(20px,2.4vw,25px);line-height:1.45;color:#2b3f37;max-width:780px;margin:0 0 26px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;color:var(--muted);padding:18px 0 0;border-top:1px solid var(--line);margin-top:30px}
+.tag{display:inline-block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:var(--green-pale);color:#145f43}
+.article{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding:30px 0 60px}
+.prose{max-width:100%;margin:0;width:100%}
+.wide{max-width:100%;margin:0;width:100%}
+.prose p{margin:0 0 1.15em}
+.prose h2{font-size:clamp(29px,4.2vw,42px);line-height:1.1;letter-spacing:-.035em;margin:2.6em 0 .55em;scroll-margin-top:90px}
+.prose h2:first-child{margin-top:0}
+.prose h2 .num{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--green);margin-bottom:10px}
+.prose h3{font-size:clamp(21px,2.6vw,26px);line-height:1.22;letter-spacing:-.02em;margin:1.9em 0 .45em}
+.prose ul,.prose ol{padding-left:1.25em;margin:.4em 0 1.2em}
+.prose li{margin:.35em 0}
+.prose strong{font-weight:700}
+.prose blockquote{margin:1.5em 0;padding:4px 0 4px 22px;border-left:3px solid var(--green);color:#2f463b;font-size:1.06em}
+.prose code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:.82em;background:#e9efeb;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
+.prose pre{margin:1.35em 0;background:#14241c;color:#e6f2eb;border-radius:14px;padding:18px 18px;overflow-x:auto;font-size:13.5px;line-height:1.55;box-shadow:0 10px 30px #173d2b14}
+.prose pre code{background:none;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal;white-space:pre}
+.pre-label{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9fc4ae;display:block;margin-bottom:10px}
+figure{margin:2em 0}
+figure img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+figcaption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;line-height:1.45;color:var(--muted);margin-top:10px}
+.callout{background:var(--green-pale);border:1px solid #c6ddcf;border-radius:16px;padding:18px 20px;margin:1.5em 0;font-size:17px;line-height:1.5}
+.callout p{margin:0 0 .5em}.callout p:last-child{margin-bottom:0}
+.callout .label{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.5em 0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.stat b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.tbl-wrap{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.45;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0f5f2;color:#31473b;font-weight:700}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:10px 0 6px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:var(--shadow)}
+.toc h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:800}
+.toc ol{margin:0;padding-left:1.4em;font-size:15px;columns:2;column-gap:34px}
+.toc li{margin:5px 0;break-inside:avoid}
+.toc a{text-decoration:none;color:#1c4b37;border-bottom:1px solid transparent}
+.toc a:hover{border-bottom-color:#bcd6c7}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.2em 0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.linkcard{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:var(--ink)}
+.linkcard:hover{border-color:#9fc4ae}
+.linkcard b{display:block;font-size:15px;color:#145f43;margin-bottom:2px}
+.linkcard span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+footer.site{border-top:1px solid var(--line);padding:26px 0 44px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;color:var(--muted);line-height:1.55}
+footer.site p{margin:6px 0}
+footer.site .attr{color:var(--ink);font-weight:600}
+@media(max-width:760px){
+  body{font-size:18px}
+  .toc ol{columns:1}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{grid-template-columns:1fr}
+  .top nav{gap:12px}
+  .top nav a.hide-m{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://sol.amerb.com/"><span class="brand-mark" aria-hidden="true">↗</span>RealExit</a>
+    <nav aria-label="RealExit links">
+      <a class="hide-m" href="https://sol.amerb.com/">Checker</a>
+      <a class="hide-m" href="https://sol.amerb.com/validation">Validation</a>
+      <a href="https://github.com/hhddyhiid/realexit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="kicker">RealExit build notes · 18 December 2026</p>
+    <h1>Your wallet says $404M. Today it is worth $81M.</h1>
+    <p class="lede">What we learned building RealExit — a read-only Solana exit-liquidity checker — on the CoinGecko API, Solana RPC and Jupiter: the traps in onchain wallet data, the stablecoin haircut we shipped by accident, and how the same question on a phone went from 13 seconds to 0.2.</p>
+    <div class="byline">
+      <span>By <strong>Shen He</strong> (@shenheinwife), builder of RealExit &amp; Lifeboat</span>
+      <span class="tag">Wallet &amp; Onchain Data</span>
+      <span class="tag">Open Web</span>
+      <span>≈ 14 min read</span>
+    </div>
+  </header>
+
+  <div class="article">
+    <div class="prose">
+
+      <p>On 18 December 2026, one of our demo wallets showed <strong>$404,737,361</strong> across the holdings CoinGecko could price. The same report said buyers' best quotes would pay about <strong>$81,359,555</strong> for it today. Sold all at once instead of one position at a time, the same book returns $79,892,980.</p>
+
+      <p>That wallet is the one we use as our "fund-sized" demo (a real public address, read-only — <code>9DrvZ…DWpmo</code>). A minute earlier the same check read $404,734,093 → $81,328,479; values move with live routing, so every report stamps its own check time.</p>
+
+      <p>Neither number is a glitch. A wallet screen multiplies every balance by a recent traded price — the price a small trade cleared at. It cannot tell you what happens when a position large enough to move the pool tries to leave. In that wallet, a single token showed <strong>$158.8M</strong> on screen and its best executable route stopped at 25% of the position, paying $19.2M. Another showed $96.2M and the route stopped at 50%.</p>
+
+      <p>We built <strong>RealExit</strong> so that gap is one paste away, explained position by position: pool depth, 24-hour volume, pool age, mint and freeze authority, holder concentration, and the exact size at which the route stops paying. This article is the build story: the stack we chose and why, what the data actually looks like once you trust it less, the mistakes we made, and what we would tell the next person building something similar.</p>
+
+      <div class="callout">
+        <span class="label">Live links from this build</span>
+        <p><strong>RealExit checker</strong> → <a href="https://sol.amerb.com/">sol.amerb.com</a> &nbsp;·&nbsp; <strong>How accurate is it</strong> → <a href="https://sol.amerb.com/validation">sol.amerb.com/validation</a><br>
+        <strong>Code</strong> → <a href="https://github.com/hhddyhiid/realexit">github.com/hhddyhiid/realexit</a> (MIT) &nbsp;·&nbsp; <strong>Lifeboat</strong> → <a href="https://check.amerb.com/lifeboat/">check.amerb.com/lifeboat</a></p>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#what">What RealExit does</a></li>
+          <li><a href="#stack">The stack: a map, a balance, a quote</a></li>
+          <li><a href="#traps">Seven traps in onchain wallet data</a></li>
+          <li><a href="#collapse">When the quote collapses at size</a></li>
+          <li><a href="#measure">Measure the estimate, don't assert it</a></li>
+          <li><a href="#sequence">Selling the book once, not row by row</a></li>
+          <li><a href="#usdc">The bug: one USDC is one dollar</a></li>
+          <li><a href="#lifeboat">The same question in your pocket</a></li>
+          <li><a href="#advice">What I'd tell the next builder</a></li>
+          <li><a href="#unsolved">What we have not solved</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="what"><span class="num">01</span>What RealExit does</h2>
+
+      <p>You paste a public Solana address (or connect a wallet read-only). RealExit fetches every SPL and Token-2022 balance, prices the bag through CoinGecko, and answers one question: <em>if this wallet tried to exit today, how much money would actually come out — and why is the rest stuck on the screen?</em></p>
+
+      <p>Three demo wallets were measured live on 6 December 2026 against build 0.7.0, and the evidence file is in the repository (<a href="https://github.com/hhddyhiid/realexit/blob/main/docs/EVIDENCE.md">docs/EVIDENCE.md</a>, reproduced with <code>ops/verify_live.py</code>):</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Demo wallet</th><th class="num">Holdings</th><th class="num">Screen value</th><th class="num">Sellable today<br>at quoted prices</th><th class="num">Sold in<br>one pass</th><th class="num">Gap</th></tr></thead>
+          <tbody>
+            <tr><td>A memecoin bag <code>C8kCG…TyzZ</code></td><td class="num">32 tokens</td><td class="num">$2,632</td><td class="num">$2,515</td><td class="num">$2,515</td><td class="num">−4.4%</td></tr>
+            <tr><td>The dust drawer <code>8X8ZV…xYW6</code></td><td class="num">175 tokens</td><td class="num">$486</td><td class="num">$475</td><td class="num">$474</td><td class="num">−2.3%</td></tr>
+            <tr><td>A fund-sized wallet <code>9DrvZ…DWpmo</code></td><td class="num">346 tokens</td><td class="num">$401,510,602</td><td class="num">$98,938,248</td><td class="num">$93,035,711</td><td class="num">−75.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="/blog/assets/realexit-live-report.png" alt="Live RealExit report for the fund-sized demo wallet, 18 December 2026" loading="eager" width="1920" height="912">
+        <figcaption>A live check on 18 December 2026 at 12:26 HKT (build 0.7.1): the screenshot shows $404,734,093 on screen → $81,328,479 sellable at quoted prices, $79.9M if the whole book is sold in one pass. A second load a minute later read $404,737,361 → $81,359,555 — the snapshot quoted in the text. Every report stamps its own check time because routes move.</figcaption>
+      </figure>
+
+      <p>The report is deliberately explicit about what it does and does not count. Positions with no price, no dollar-paying pool, or two price sources that disagree by more than half are reported as <em>unknown</em> and left out of both sides of the headline — never counted as zero. And the headline sentence always says how many positions could not be estimated and what they were worth: in the 18 December run above (347 token accounts), another 70 priced positions worth $24.46M were not estimated, and 241 tokens had no price anywhere. The 36 covered positions are the ones simulated.</p>
+
+      <p>Every row carries a verdict — <code>sells</code>, <code>thin market</code>, <code>hard to sell</code>, <code>no market</code>, <code>unclear</code> — a haircut bar, one-line reasons in plain language, and the method that priced it: <code>router</code> (a live Jupiter quote) or <code>pool-model</code> (the pool-depth model). RealExit is read-only: it never asks for a signature, never moves funds, never sends a transaction. It is an estimate, not a fill and not financial advice.</p>
+
+      <h2 id="stack"><span class="num">02</span>The stack: a map, a balance, a quote</h2>
+
+      <p>Three data sources do three different jobs, and the design falls out of that split:</p>
+
+      <ul>
+        <li><strong>CoinGecko API is the map.</strong> It supplies prices, every DEX pool with its dollar depth, volume, age and payout token, the token's safety fields (mint/freeze authority, holder concentration, honeypot flag) and a fallback price feed. CoinGecko knows where liquidity is listed.</li>
+        <li><strong>Solana JSON-RPC is the balance.</strong> <code>getTokenAccountsByOwner</code> for both the SPL Token program and Token-2022, plus <code>getBalance</code> for native SOL. Real decimals are read from the chain, not assumed.</li>
+        <li><strong>Jupiter is the quote.</strong> A live, route-aware sell quote is the best evidence of what a sale pays today. It also sees liquidity the pool list does not — staking and perp venues such as Sanctum and Perps — which is exactly why the two sources are measured against each other (section 05).</li>
+      </ul>
+
+      <p>Why this split? A price-only feed is not enough: a price without pool depth cannot explain why a $300k position in a $12k pool exits at a fraction of the screen number. CoinGecko's onchain endpoints put the token price, pool depth, 24-hour volume, pool age, payout token, mint/freeze authority and holder concentration behind one key and one schema — and the multi endpoint keeps call count low for a 300-token wallet. Jupiter is the second opinion that turns a depth model into today's executable evidence; Solana RPC is the ground truth for what the wallet actually holds.</p>
+
+      <p>The endpoint mix was chosen for the Analyst plan's 500 calls/min allowance, where one batched call prices up to 25 tokens at a time. Caches are layered per data type, in memory and in SQLite so they survive a restart:</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>CoinGecko endpoint</th><th>What RealExit uses it for</th><th class="num">Cache</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /onchain/networks/solana/tokens/multi/{mints}</code></td><td>Batched price, supply, reserve, 24h volume, symbol, name, logo, coin id — <strong>up to 25 mints per call</strong>; a 346-token wallet is priced in a handful of requests</td><td class="num">60 s</td></tr>
+            <tr><td><code>GET /onchain/networks/solana/tokens/{mint}/pools</code></td><td>Pool depth (<code>reserve_in_usd</code>), volume, age, pool price, and — from the pool's base/quote relationships — <strong>what the pool pays out in</strong>; up to three usable pools per holding</td><td class="num">10 min</td></tr>
+            <tr><td><code>GET /onchain/networks/solana/tokens/{mint}/info</code></td><td>Mint and freeze authority, top-10 holder share, holder count, honeypot flag, logo</td><td class="num">1 h</td></tr>
+            <tr><td><code>GET /onchain/networks/solana/tokens/{mint}/top_holders</code></td><td>Optional concentration cross-check; a 404 degrades to <code>null</code> instead of failing the report</td><td class="num">1 h</td></tr>
+            <tr><td><code>GET /simple/price</code></td><td>Fallback price by CoinGecko coin id when the batched USD price is missing</td><td class="num">60 s</td></tr>
+            <tr><td>GeckoTerminal public <code>/networks/solana/tokens/{mint}/pools</code></td><td>Keyless fallback when no API key is configured, including base/quote price orientation</td><td class="num">10 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The batching loop is small and does most of the quota work:</p>
+
+      <pre><code><span class="pre-label">realexit/coingecko.py</span>def tokens_multi(self, mints):
+    result = {}
+    unique = list(dict.fromkeys(mints))
+    for start in range(0, len(unique), 25):
+        chunk = unique[start:start + 25]
+        key = ("cg-multi", tuple(chunk))
+        cached = self.cache.get(key)
+        if cached is None:
+            url = (f"{self.base}/onchain/networks/solana/tokens/multi/"
+                   f"{','.join(quote(x, safe='') for x in chunk)}")
+            raw = self.client.get(url, headers=self._headers())
+            cached = [self._parse_multi(row) for row in raw.get("data", [])]
+            self.cache.set(key, cached, CACHE_TTLS["price"])
+        for row in cached:
+            if row.get("mint"):
+                result[row["mint"]] = row
+    return result</code></pre>
+
+      <p>With a key, every endpoint above is used. Without one the app still runs on GeckoTerminal's public API (symbols may read <code>UNKNOWN</code> and the public endpoint is rate-limited), which was useful while developing the parser without spending quota.</p>
+
+      <h3>What we asked Solana for</h3>
+
+      <p>Balances come from chain state, not from a cached portfolio API: <code>getTokenAccountsByOwner</code> across both token programs, <code>getBalance</code> for SOL, and the mint account's <code>decimals</code>. RPC endpoints rotate on failure, and a rate-limited RPC returns a clean 429/503 to the UI instead of a stack trace. Decimal handling sounds trivial until it is not: one test token uses 9 decimals, not 6; BONK uses 5. A decimals guess makes every later amount, every pool reserve conversion and every quote wrong.</p>
+
+      <h3>What we asked Jupiter for</h3>
+
+      <p>For the largest holdings, Jupiter's lite API returns a live quote at <strong>5%, 10%, 25%, 50% and 100% of the position, plus a $1,000 probe</strong>; whale-sized positions also get <strong>$1M and $10M round-dollar anchors</strong>, because a fixed $10M sale can quote better than any percentage rung. Each rung records whether it is an executable price or a model; the probe checks whether the screen price itself is stale. Rows priced by a live quote are shown as <code>router</code>; the rest use the pool model.</p>
+
+      <h2 id="traps"><span class="num">03</span>Seven traps in onchain wallet data</h2>
+
+      <p>None of these rules came from a spec. Each came from a number the app produced that was obviously wrong when we looked at it. They live in <code>realexit/exit_model.py</code> and run on every report.</p>
+
+      <h3>1. The $8 billion pool that wasn't</h3>
+      <p>CoinGecko prices a pool from both sides, so one fake-priced counterparty token can inflate <code>reserve_in_usd</code> into the billions — we saw an "$8bn MONERO/USDC pool". No honest long-tail pool is deeper than $1bn, so pools above <strong>$1,000,000,000</strong> TVL are ignored outright.</p>
+
+      <h3>2. A pool that pays another token is not a dollar exit</h3>
+      <p>A swap that hands you another speculative token is not cash, and the price of that token is exactly the number that cannot be trusted in a long-tail pool. We read the pool's <code>base_token</code> / <code>quote_token</code> relationships and count only pools that pay out in a stablecoin or SOL. On the live fund wallet, rows report "14 pool(s) pay out in another token, so their liquidity is not counted as cash." An unidentifiable payout asset fails closed.</p>
+
+      <h3>3. Stale pools quote yesterday's price</h3>
+      <p>A pool quoting more than <strong>25%</strong> away from the token's market price is ignored. We started at 50% — which let dSOL's "deepest" pools through. They are frozen at a 2025 SOL price, <strong>2.5×</strong> today's market (149% away), and at a 50% band a <strong>$98</strong> estimate was produced for a <strong>$116M</strong> position. Tightening the band to 25% is what killed it.</p>
+
+      <h3>4. Zero volume is a signal, not a rounding error</h3>
+      <p>CoinGecko reports <code>reserve_in_usd</code> for pools that have not traded in 24 hours, and for long-tail tokens those numbers can be meaningless. A pool with volume is preferred; but some tokens (dSOL again) list their deep pool with zero 24h volume while a tiny side pool carries all the trades. So quiet pools are dropped only when a trade-capable pool is at least 5% of the deepest one — otherwise both are shown, with the reason text naming them.</p>
+
+      <h3>5. When two prices disagree, the answer is "unknown"</h3>
+      <p>If the batch price and the pool price disagree beyond tolerance, the token is reported as unknown instead of turning the disagreement into a fake gain or a fake loss. A token with <em>no</em> market price falls back to its deepest pool's price — and the row is labelled <em>"price used: from a pool, no market feed"</em>, because a price read off a dead pool is a weaker number. A live sale is also compared to the screen price: if a $1,000 sale implies more than 20% less per token than the screen says, the row is flagged <code>screen price suspect</code>. That is how the app caught dfdvSOL, whose screen value is roughly twice what a live sale implies ($132.15 screen vs $64.59 implied, −51.1%).</p>
+
+      <h3>6. Decimals come from the chain</h3>
+      <p>See above: 9, 6 and 5 decimals all exist in the same wallet. Read <code>decimals</code> from the mint account and use it when converting an amount to the raw integer units a router quote expects.</p>
+
+      <h3>7. Refuse rather than invent a dust-pool number</h3>
+      <p>A pool-side estimate is refused when the usable pools hold less than <strong>$1,000</strong>, or less than <strong>1%</strong> of the sale. dSOL's deepest pools are frozen; the only pool with a live price held <strong>$99</strong> against a $116.7M position. The model declined all 13 sizes rather than print a $98 "estimate", and the production report says: <em>"the pools it can use hold only $99 against a $116,745,014 position."</em></p>
+
+      <pre><code><span class="pre-label">realexit/exit_model.py — the pool filter</span>POOL_TVL_CEILING_USD = 1_000_000_000.0
+POOL_PRICE_TOLERANCE = 0.25
+
+clean = [p for p in pools
+         if 0 &lt; float(p.get("reserve_usd") or 0) &lt;= POOL_TVL_CEILING_USD
+         and float(p.get("price_usd") or 0) &gt; 0 and counts_as_usd(p)
+         and (reference_price is None
+              or abs(float(p["price_usd"]) / float(reference_price) - 1)
+                 &lt;= POOL_PRICE_TOLERANCE)]</code></pre>
+
+      <h2 id="collapse"><span class="num">04</span>When the quote collapses at size</h2>
+
+      <p>Here are selected rows from the dSOL named position in the published calibration run (1,715,690 tokens, $116,745,014 on screen), quoted in the same minute at sizes from $100 to the whole position:</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Size sold</th><th class="num">Screen value</th><th class="num">Jupiter quote</th><th class="num">Quote impact</th></tr></thead>
+          <tbody>
+            <tr><td>$100</td><td class="num">$100</td><td class="num">$104.96</td><td class="num">0.00%</td></tr>
+            <tr><td>$10,000</td><td class="num">$10,000</td><td class="num">$10,498</td><td class="num">0.00%</td></tr>
+            <tr><td>$1,000,000</td><td class="num">$1,000,000</td><td class="num">$1,038,618</td><td class="num">0.00%</td></tr>
+            <tr><td>5% of position</td><td class="num">$5,837,251</td><td class="num">$5,777,066</td><td class="num">2.10%</td></tr>
+            <tr><td>$10,000,000</td><td class="num">$10,000,000</td><td class="num">$9,806,882</td><td class="num">2.99%</td></tr>
+            <tr><td>10% of position</td><td class="num">$11,674,501</td><td class="num">$3,403,861</td><td class="num">71.16%</td></tr>
+            <tr><td>25% of position</td><td class="num">$29,186,254</td><td class="num">$4,087,487</td><td class="num">86.15%</td></tr>
+            <tr><td>50% of position</td><td class="num">$58,372,507</td><td class="num">$85,800</td><td class="num">99.86%</td></tr>
+            <tr><td>100% of position</td><td class="num">$116,745,014</td><td class="num">$85,799</td><td class="num">99.93%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>A few small rows quote slightly above screen value: Jupiter's live price was a little higher than the CoinGecko batch snapshot in that minute, which is exactly why both sources are shown rather than blended. And the quotes are not monotonic. Selling 25% quoted <strong>$4.08M</strong>; selling 50% quoted <strong>$85.8k</strong>; selling all of it quoted <strong>$85.8k</strong>; but a fixed <strong>$10M</strong> sale quoted <strong>$9.81M</strong>. That last line is the point: the best executable sale is not always the largest percentage rung. Quoting only 25/50/100% would have valued the position at $4.08M; in this run the best quote was the $10M anchor ($9.81M, 8.6% of the position); and trusting the 100% quote would have valued it at $85k. In later live runs the same position was valued between $3.3M and $9.9M depending on which size quoted best and what the confirming quote returned.</p>
+
+      <p>So a position is worth the best quote observed at <em>any</em> size across the production grid: the percentage rungs (5/10/25/50/100%) and, for whale positions, $1M and $10M round-dollar anchors (the $1,000 probe is there to test the screen price, not to set the exit value). When the best sale is smaller than the position, the row is marked <code>route_limited</code> with the <code>best_size_pct</code> that won, and the UI says <em>"route stops at 25%"</em> when that is the rung that paid best. The winning size is then quoted a second time, and the <strong>lower</strong> of the two quotes is published — because the same sale can quote differently a minute later. If that confirming quote fails to come back, the row keeps the first quote but is labelled a single sample (<code>confirmed: false</code>). It is never valued at the collapsed full-size quote.</p>
+
+      <p>On the live 18 December check, the fund wallet's rows showed the same pattern: dSOL route stops at 25% ($158.8M → $19.2M), dfdvSOL at 50% ($96.2M → $14.7M), JitoSOL at 25% ($59.0M → $13.7M), cbBTC at 25% ($26.7M → $3.4M). Four positions were route-limited; two showed a stale screen price.</p>
+
+      <h2 id="measure"><span class="num">05</span>Measure the estimate, don't assert it</h2>
+
+      <p>The headline uses a live Jupiter quote where one exists, so the pool model is not the number most users see — but the model still drives the price, the depth story, the verdicts and every explanation. So we measured it: <code>ops/calibrate_big.py</code> sells one real wallet's dSOL, dfdvSOL and JitoSOL positions at 1%, 5%, 10%, 25%, 50% and 100% of the position plus round-dollar anchors from $100 up to $10M, computes the pool model on the same CoinGecko snapshot, and asks Jupiter for the same raw amount at the same moment. mSOL, hSOL, jupSOL and BONK run as controls. Every row stores the pool snapshot, raw amount, quote slot and UTC timestamp.</p>
+
+      <figure>
+        <img src="/blog/assets/realexit-validation.png" alt="RealExit validation page: 67 sizes measured, 0.6% median error under $10k" loading="lazy" width="1920" height="912">
+        <figcaption>The validation page at <a href="https://sol.amerb.com/validation">sol.amerb.com/validation</a>: 67 live quotes, each compared at the same moment with the pool model; on 22 of the 67 sizes the model declined to publish a number (leaving 45 comparable rows), and 8 quote pairs were non-monotonic. It is rendered from the same JSON that <code>ops/calibrate_big.py --verify</code> replays offline.</figcaption>
+      </figure>
+
+      <div class="stats">
+        <div class="stat"><b>67</b><span>sizes quoted live and compared with the model</span></div>
+        <div class="stat"><b>22</b><span>sizes where the model declined to publish a number</span></div>
+        <div class="stat"><b>0.6%</b><span>median model error under $10k, market-priced rows</span></div>
+        <div class="stat"><b>5.0%</b><span>worst error in that band (15 sales, five tokens)</span></div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Size band</th><th>Model error, median / worst — all rows</th><th>Market-priced rows only</th><th class="num">Sizes</th></tr></thead>
+          <tbody>
+            <tr><td>&lt; $10k</td><td>0.8% / 100.6%</td><td><strong>0.6% / 5.0%</strong></td><td class="num">18</td></tr>
+            <tr><td>$10k – $1M</td><td>11.0% / 87.6%</td><td>7.1% / 62.5%</td><td class="num">13</td></tr>
+            <tr><td>&gt; $1M</td><td>68.5% / 409.4%</td><td>68.5% / 409.4%</td><td class="num">14</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>What the numbers say, in the order that matters:</p>
+
+      <ol>
+        <li><strong>Under $10k the model is a model.</strong> On the 15 market-priced sales below $10k the median error is 0.6% and the worst is 5.0% — a fair explanation of depth for the long tail it was built for. ("Market-priced" keeps only rows whose reference price came from the CoinGecko market feed; a row priced off a dead pool cannot judge the model — dfdvSOL's pool quotes 2× what a live sale implies.)</li>
+        <li><strong>At size it is conservative, and you can see why.</strong> CoinGecko lists DEX pools; Jupiter also routes through staking and perp liquidity (Sanctum, Perps) that is not a pool at all. On a $1M JitoSOL sale the model says $722k where the route says $995k (−27.4%). When a router quote exists for a size, the quote wins.</li>
+        <li><strong>Where it cannot see a live pool, it refuses.</strong> dSOL's only live pool held $99 against a $116.7M position, so all 13 sizes were declined rather than invented.</li>
+        <li><strong>The screen price can be wrong, not only the exit.</strong> dfdvSOL's $1,000 sale implied $64.59 per token vs a $132.15 screen price (−51.1%); the token has no market price and its pool has not traded in 24h.</li>
+        <li><strong>Whale sizes break the route itself.</strong> dSOL quoted $4.08M at 25%, $85k at 100%, and $9.81M for a $10M sale. That is why the product quotes round dollar sizes as well as percentage rungs.</li>
+      </ol>
+
+      <p>Everything is re-checkable without a key or a network: every model value is recomputed from the pool snapshot stored in the file, every quote carries its slot and UTC timestamp, and the summary is recomputed from the rows. The full table is in <a href="https://github.com/hhddyhiid/realexit/blob/main/docs/CALIBRATION-BIG.md">docs/CALIBRATION-BIG.md</a>.</p>
+
+      <h2 id="sequence"><span class="num">06</span>Selling the book once, not row by row</h2>
+
+      <p>Every row above answers "what would <em>this</em> position get today". Summing the rows quietly assumes each position gets a pool to itself. A wallet is not sold that way.</p>
+
+      <p>So the same report also sells the whole covered book once, largest screen value first, against shared state, with every rule printed in the output so a reader can disagree with it:</p>
+
+      <ul>
+        <li><strong>Shared pools.</strong> A pool is one object: if two positions list it, the second sale prices off the reserves the first one left.</li>
+        <li><strong>Shared settlement.</strong> Proceeds paid out in SOL are pushed through one shared SOL/USDC pool — the deepest one CoinGecko lists, $13.84M deep on 18 December — so every SOL-paid sale after the first is worth less.</li>
+        <li><strong>A price floor.</strong> A pool-priced position stops selling when its average sale price would fall under 50% of its screen price; a quoted row sells only the size its quote absorbed. What is left is reported as <em>residual inventory</em>, never as money.</li>
+        <li><strong>Evidence first.</strong> A quoted position is sold at its published quote — but it still draws down its own pools.</li>
+      </ul>
+
+      <figure>
+        <img src="/blog/assets/realexit-simulation.png" alt="RealExit one-pass exit simulation panel: quoted one at a time $81,359,555 vs sold in a single pass $79,892,980" loading="lazy" width="1920" height="912">
+        <figcaption>The one-pass simulation on the live 18 December report: quoted one position at a time $81,359,555 → sold in a single pass $79,892,980. The $1.47M difference is $1.04M because pool-model rows are valued below their own quotes and $425k because the sales share one SOL/USDC settlement market. The SOL/USDC hop itself moves $2.24M for $1.69M; any standalone sale pays its own hop too, so only the extra $425k is the cost of sharing. The panel also shows the per-step order.</figcaption>
+      </figure>
+
+      <p>On 18 December the fund wallet read: $81,359,555 quoted one position at a time; $79,892,980 sold in one pass; $1,466,575 less, split into $1,041,158 of pool-curve valuation and $425,416 of shared-settlement cost; $261,243,872 of screen value (at screen prices, not proceeds) left in the wallet as inventory; 36 positions simulated. In this wallet no two positions shared a pool, and the simulation says so rather than inventing an interaction — when two positions do share a pool, the model handles it (there is a test for it) but the live wallets did not contain such a pair on the day.</p>
+
+      <p>The simulation's limits are printed with it, not left for a reader to discover: it is one pass with a stated order, not a schedule; it does not model OTC, splitting across venues outside CoinGecko's pool list, or a price that moves while you sell. Crucially it is not a signed transaction — it is an accounting of the liquidity we can see. Every step carries the sale and the pool snapshot it used, and this replays offline from the repository:</p>
+
+      <pre><code>python3 ops/simulate_exit.py --verify docs/evidence/exit-simulation-latest.json
+python3 ops/simulate_exit.py --report docs/evidence/fund-report-2026-12-06.json</code></pre>
+
+      <p>The live verifier (<code>ops/verify_live.py</code>) also re-runs the sequence from the served report on every run, so the page cannot show a simulation the model does not reproduce. It also re-quotes the five largest positions of every wallet against Jupiter directly, outside the app, for exactly the sale the report says it priced. In the saved run JitoSOL, dfdvSOL, jupSOL and dSOL matched within 0.5%, small rows within 0.8%; USDG came back 2.0× higher because it had no live route when the report was built and fell back to the pool model — the conservative direction.</p>
+
+      <h2 id="usdc"><span class="num">07</span>The bug: one USDC is one dollar</h2>
+
+      <p>The most useful bug we hit was not in a pool or a route. It was in our treatment of money that has no price risk at all.</p>
+
+      <p>USDC and USDT rows were valued at the market feed's peg price — 0.9988 for USDC — and then, when a wallet held enough stables to fall outside the quote budget, they were priced through a SOL/USDC pool model. That charged a <strong>1.8% haircut</strong> on money that never left dollars. For example, a wallet showing $5,000,000 in USDC would have been told $4,910,000 is what you'd get today. The peg wobble was printed as a loss; pool depth was applied to a stablecoin.</p>
+
+      <p>Our own verifier rejected it:</p>
+
+      <pre><code>FAIL USDC: exit … should be 1:1 with its balance</code></pre>
+
+      <p>The fix shipped in 0.7.1 (<code>0.7.1-2026-12-15-usdc-1to1</code>): a stablecoin is dollars at 1:1 — in the row, in the screen value and in the exit — whether or not the row received a quote. Stables are also quoted first so the 1:1 is never replaced by pool depth, and the simulation treats a stablecoin's route as dollars rather than a swap into a pool.</p>
+
+      <pre><code><span class="pre-label">realexit/report.py — 0.7.1</span>STABLE_MINTS = {USDC_MINT, USDT_MINT}
+
+if item["mint"] in STABLE_MINTS and item["amount"] and price is not None:
+    # A stablecoin is dollars already. One USDC is one dollar whatever the
+    # market feed's 0.9988 says: the peg wobble is not a haircut.
+    item["price_usd"] = 1.0
+    item["nominal_usd"] = float(item["amount"])
+
+def _quote(deps, mint, amount, decimals, fresh=False):
+    if mint in STABLE_MINTS:  # already dollars; the router has no USD -> USD market
+        return {"out_usd": float(amount), "impact_pct": 0.0,
+                "route": "stablecoin, 1:1"}</code></pre>
+
+      <p>After the fix, <code>ops/verify_live.py</code> ends on <code>PASS 3 wallet(s) verified</code> instead of a failure. On the live 18 December report: 5,043,000 USDC — wallet shows $5,042,628, sellable today $5,042,628 (0.0% haircut); 1,840,000 USDT — $1,840,019 and $1,840,019. The 69 offline tests, which need no network, no API key and no wallet, are all green.</p>
+
+      <p>Two lessons from it. First: data hygiene is not only for the long tail. A stablecoin is the one token in the wallet whose exit you know without asking anyone. Second: the verifier earned its keep. Unit tests were happy; the end-to-end check — "if this row is USDC, its exit must equal its balance" — caught it. If you are building something like this, write down the identities your output must satisfy and assert them against the live product.</p>
+
+      <h2 id="lifeboat"><span class="num">08</span>The same question in your pocket</h2>
+
+      <p>The same team also built <strong>Lifeboat</strong> (<a href="https://check.amerb.com/lifeboat/">check.amerb.com/lifeboat</a>), a native Android app for Seeker and any Android phone: connect a Solana wallet and every long-tail token you hold gets a card with an <strong>Exit Risk</strong> from 0 to 100, the six signals behind it, and the share of the position the covered SOL pools would absorb in the model inside a 3% price floor. It was built on the official Solana Mobile Kotlin template with the Mobile Wallet Adapter library: one tap connects and signs a Sign-In-With-Solana message — no transaction, no approval, no token moves.</p>
+
+      <figure>
+        <img src="/blog/assets/lifeboat-home.png" alt="Lifeboat Android app watchlist with Exit Risk cards and sellable-at-3% numbers" loading="lazy" width="920" height="2000" style="max-width:420px;margin-inline:auto">
+        <figcaption>Lifeboat on Android: one card per holding — Exit Risk, the share sellable inside a 3% floor, price and pool depth. The app calls our proxy; the CoinGecko Analyst key stays server-side and is never in the APK.</figcaption>
+      </figure>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Signal</th><th class="num">Weight</th><th>How it is scored</th></tr></thead>
+          <tbody>
+            <tr><td>Mint &amp; freeze authority</td><td class="num">0.20</td><td>both live 1.0, one live 0.55, neither 0.0 (CoinGecko's <code>"no"</code> is read as absent)</td></tr>
+            <tr><td>Top-10 holder share</td><td class="num">0.20</td><td>0 at 25%, 1.0 at 70%</td></tr>
+            <tr><td>Pool liquidity</td><td class="num">0.20</td><td>1.0 under $10k, 0.8 under $25k, 0.5 under $100k, 0.25 under $500k, 0 above</td></tr>
+            <tr><td>Exit capacity</td><td class="num">0.20</td><td>1.0 when the position cannot be sold inside a 3% floor at all, 0 above 80% absorbable</td></tr>
+            <tr><td>Recent sell pressure</td><td class="num">0.10</td><td>0 until 10% of window volume is net selling, 1.0 at 45%</td></tr>
+            <tr><td>24h move</td><td class="num">0.10</td><td>0 under 15%, 1.0 at 60%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The exit estimate sells the position across every SOL pool at the same marginal price (constant product, 30 bps fee), starting from each pool's own price and the dollar depth CoinGecko reports, and bisects for the largest size whose average price stays inside the floor.</p>
+
+      <h3>Two data bugs that looked like UI bugs</h3>
+
+      <p><strong>The wallet that always looked empty.</strong> The wallet-balances endpoint returns <em>flat</em> rows — <code>address</code>, <code>symbol</code>, <code>balance</code>, <code>value_usd</code> sit directly on each item — but our first parser expected an older nested <code>attributes.token</code> shape. The result: every wallet came back with zero priced holdings, the app fell back to the demo book, and it looked like a working demo. It was not; real wallets were broken. The parser now reads the flat shape and still accepts the nested one, and a test pins both shapes so it cannot regress silently.</p>
+
+      <pre><code><span class="pre-label">lifeboat/coingecko.py — accept both shapes</span># The endpoint returns flat rows (address / symbol / balance / value_usd on the item
+# itself); an older shape nested a `token` object under `attributes`. Accept both.
+attrs = item.get("attributes") if isinstance(item.get("attributes"), dict) else item
+token = attrs.get("token") or {}
+rows.append({
+    "mint": token.get("address") or attrs.get("address", ""),
+    "symbol": token.get("symbol") or attrs.get("symbol", ""),
+    "value_usd": _f(attrs.get("value_usd")),
+    ...
+})</code></pre>
+
+      <p><strong>A price of $0.00 next to a real value.</strong> When the price endpoint could not answer for a token, the card printed a price of $0.00 beside a holding the wallet read had just valued — dSOL showed up this way. A card that shows a value and a zero price is lying to its reader. Now the proxy falls back to the implied price from the wallet read (<code>value_usd / amount</code>) rather than a zero:</p>
+
+      <pre><code>if not price and value_usd and amount:
+    # A holding the price endpoint could not answer for still has a value from the
+    # wallet read; publish the implied price rather than a zero next to that value.
+    price = value_usd / amount</code></pre>
+
+      <h3>Fast enough to open, on the first click</h3>
+
+      <p>Building a card is six CoinGecko reads; building the demo is four cards. Read one after another, the landing page's demo cards took <strong>13.2 s</strong> and a fresh wallet took <strong>18.8 s</strong> — a spinner where a first impression should be. The fix was to read the data the way it allows:</p>
+
+      <ul>
+        <li>Price, pools and holders have no dependency on each other and are fetched together; then the two busiest pools' trades together — two rounds instead of six.</li>
+        <li>Holdings are built in parallel (<code>CARD_WORKERS</code>, default 4; 6 on the deployment).</li>
+        <li>A background thread keeps the demo snapshot warm and rebuilds it just before <code>DEMO_TTL</code> (300 s) expires, so a visitor never waits on it; a wallet's cards are reused for <code>WALLET_TTL</code> (180 s).</li>
+      </ul>
+
+      <pre><code><span class="pre-label">lifeboat/engine.py — two rounds instead of six</span>with ThreadPoolExecutor(max_workers=3) as pool:
+    f_price = pool.submit(gecko.token_price, mint)
+    f_pools = pool.submit(gecko.token_pools, mint)
+    f_holders = pool.submit(safe_holders)
+    price = f_price.result()
+    pools = f_pools.result()
+    holders = f_holders.result()</code></pre>
+
+      <p>Measured on the deployment: <strong>demo 13.2 s → 0.22 s</strong>, a fresh six-card wallet <strong>18.8 s → 6.9 s</strong>, the same wallet again <strong>0.24 s</strong>. Caching is per mint at 60 s because the app re-reads while you scroll, and the proxy returns a compact card, not the raw payloads: the phone gets what it draws.</p>
+
+      <h2 id="advice"><span class="num">09</span>What I'd tell the next builder</h2>
+
+      <ol>
+        <li><strong>Pick your endpoint mix around your quota, then batch.</strong> One <code>tokens/multi</code> call prices 25 mints. A 346-token wallet needs a handful of calls, not 346. Cache by data type: prices 60 s, pools 10 min, token info and holders 1 h.</li>
+        <li><strong>Treat <code>reserve_in_usd</code> as a claim, not a fact.</strong> Check the payout asset, a TVL ceiling, a price band against the market price, and 24h volume. A long-tail pool list is full of numbers that are true in the database and wrong in the market.</li>
+        <li><strong>Never price a whale from the 100% quote.</strong> Quote multiple sizes — both percentage rungs and round dollar anchors — and value the position at its best executable sale. Quote the winning size twice and publish the lower number.</li>
+        <li><strong>Make refusal a first-class output.</strong> "Unknown", "could not be estimated", "route stops at 25%" are answers. A zero, a fake gain or a dust-pool estimate is a lie the reader cannot see through.</li>
+        <li><strong>Measure your model against the live route, and make it replayable.</strong> Store the pool snapshot, the raw amount and the quote timestamp on every row. Then a sceptic — including you, a week later — can re-run it offline.</li>
+        <li><strong>Write down the identities your output must satisfy and assert them on the live product.</strong> "USDC exit equals its balance" caught a 1.8% haircut that 69 unit tests had passed.</li>
+        <li><strong>Stablecoins are dollars, at 1:1.</strong> Do not send them through a pool model, and quote them first so nothing else does either.</li>
+        <li><strong>Latency is part of the data quality.</strong> A correct number 19 seconds later is a number nobody reads. Parallelise independent reads and pre-warm what every visitor sees first.</li>
+        <li><strong>Keep the key server-side.</strong> The web app and the phone app both talk to a proxy; the Analyst key is never in a page, a repository or an APK.</li>
+        <li><strong>Say what you did not establish.</strong> The simulation caveat, the unestimated positions, the excluded tokens — printing them is what makes the rest of the report credible.</li>
+      </ol>
+
+      <h2 id="unsolved"><span class="num">10</span>What we have not solved</h2>
+
+      <ul>
+        <li>Token-2022 transfer-fee extensions are not decoded yet, so a transfer-fee token reads slightly better than reality.</li>
+        <li>The simulation is one pass with a stated order, not a schedule: it does not model selling over days, OTC, or venues outside CoinGecko's pool list. It is not a signed transaction.</li>
+        <li>Liquidity the router reaches outside CoinGecko's pool list (staking and perp venues such as Sanctum) is invisible to the pool model; that is why the model is deliberately conservative at size and why a live quote wins when one exists.</li>
+        <li>Only the largest 48 positions are checked at pool level per request; the rest are disclosed as not estimated, not guessed. A background job that warms the whole wallet is the natural next step.</li>
+        <li>Native SOL is priced from CoinGecko but not routed through Jupiter — it is already the quote asset.</li>
+        <li>Numbers move: in one minute on 18 December the same fund wallet returned $404,734,093 and $404,737,361 while routes shifted. Every report stamps its check time for that reason.</li>
+      </ul>
+
+      <h2 id="try"><span class="num">11</span>Try it, check it, read the code</h2>
+
+      <div class="links">
+        <a class="linkcard" href="https://sol.amerb.com/"><b>RealExit — live checker</b><span>Paste a Solana address; see screen value vs sellable today.</span></a>
+        <a class="linkcard" href="https://sol.amerb.com/validation"><b>Validation page</b><span>The pool model measured against 67 live Jupiter quotes, size by size.</span></a>
+        <a class="linkcard" href="https://github.com/hhddyhiid/realexit"><b>github.com/hhddyhiid/realexit</b><span>MIT. 69 offline tests, calibration and simulation verifiers.</span></a>
+        <a class="linkcard" href="https://check.amerb.com/realexit/demo-3min.mp4"><b>3-minute demo video</b><span>The cut the Long Tail entry links (2:59).</span></a>
+        <a class="linkcard" href="https://check.amerb.com/lifeboat/"><b>Lifeboat — Android app</b><span>Exit Risk for every long-tail token, in your pocket. APK 8.8 MB, Android 8.0+.</span></a>
+        <a class="linkcard" href="https://github.com/hhddyhiid/lifeboat"><b>github.com/hhddyhiid/lifeboat</b><span>Android app + proxy; 14 proxy tests, key stays server-side.</span></a>
+      </div>
+
+      <p style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;color:#53655e;line-height:1.55;margin-top:26px">
+        <strong>Disclosure.</strong> This article is our entry to the CoinGecko API × Superteam Long Tail Bonus Bounty (Open Web track; topic: Wallet &amp; Onchain Data). RealExit and Lifeboat were built during the Long Tail hackathon, 1–15 December 2026. All figures were captured from the live products or the published evidence files on the dates shown; live values move with the market. Market and pool data provided by the CoinGecko API; on-chain data provided by GeckoTerminal. RealExit and Lifeboat are not affiliated with CoinGecko or Solana. Estimates only — not a fill, not financial advice.
+      </p>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="attr">Market prices and pool data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> · On-chain data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a>.</p>
+    <p>Built for the CoinGecko × Superteam <strong>Long Tail</strong> hackathon · Published 18 December 2026 · <a href="https://sol.amerb.com/">RealExit</a> · <a href="https://sol.amerb.com/validation">Validation</a> · <a href="https://github.com/hhddyhiid/realexit">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
